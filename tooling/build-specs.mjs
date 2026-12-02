@@ -23,6 +23,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /* readme — источник; css — путь к ядру из папки пакета; mockup — живой макет; back — витрина пакета */
 export const SPECS = [
   { dir: 'site/handoff/account', css: '../../../ds-core-r14.css', mockup: '../../account.html', back: 'index.html', eyebrow: 'Handoff · спецификация' },
+  { dir: 'site/handoff/assistant', css: '../../../ds-core-r14.css', mockup: '../../manager-widget-demo.html', back: '', eyebrow: 'Handoff · спецификация' },
 ];
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -159,7 +160,7 @@ body { margin: 0; background: var(--ink); color: var(--n100); font-family: var(-
     <div class="t-eyebrow">${esc(spec.eyebrow)}</div>
     <h1 class="t-display">${esc(name)}</h1>
 ${sub ? `    <p class="sp-sub">${esc(sub)}</p>\n` : ''}    <div class="sp-links">
-      <a class="btn btn-ghost btn-md" href="${spec.back}">← Кадры и сценарии</a>
+      ${spec.back ? `<a class="btn btn-ghost btn-md" href="${spec.back}">← Кадры и сценарии</a>` : ''}
       <a class="btn btn-primary btn-md" href="${spec.mockup}">Открыть живой макет</a>
       <a class="t-link sp-dl" href="README.md" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Скачать README.md</a>
     </div>

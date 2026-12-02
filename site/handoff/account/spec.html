@@ -73,6 +73,7 @@ body { margin: 0; background: var(--ink); color: var(--n100); font-family: var(-
     <nav class="sp-toc" aria-label="Разделы спецификации">
       <span class="t-caption">Разделы</span>
       <a href="#s-0">0. Покрытие задачи из трекера</a>
+      <a href="#s-1">Изменения с 3 ноября</a>
       <a href="#s-1">1. Вход</a>
       <a href="#s-2">2. Шапка профиля</a>
       <a href="#s-3">3. Предстоящие</a>
@@ -88,6 +89,7 @@ body { margin: 0; background: var(--ink); color: var(--n100); font-family: var(-
         <summary><span class="t-caption">Разделы</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <nav aria-label="Разделы спецификации">
           <a href="#s-0">0. Покрытие задачи из трекера</a>
+          <a href="#s-1">Изменения с 3 ноября</a>
           <a href="#s-1">1. Вход</a>
           <a href="#s-2">2. Шапка профиля</a>
           <a href="#s-3">3. Предстоящие</a>
@@ -99,14 +101,15 @@ body { margin: 0; background: var(--ink); color: var(--n100); font-family: var(-
           <a href="#s-9">9. Открытые вопросы</a>
         </nav>
       </details>
-<p>Основа — DS TTS R14. Состояние на 26 октября 2026. Задача из трекера: вход по коду или паролю, профиль, история покупок, избранное, смена данных по именным билетам, возврат заказа.</p>
+<p>Основа — DS TTS R14. Состояние на 2 декабря 2026. Задача из трекера: вход по коду или паролю, профиль, история покупок, избранное, смена данных по именным билетам, возврат заказа.</p>
 <ul>
 <li><strong>Живой макет:</strong> <code>site/account.html</code> — кнопка «Открыть живой макет» на витрине пакета и в спецификации. Внизу экрана — переключатель состояний макета: «Обычное», «Много событий», «Пусто», «Не вошёл». Кнопка темы в шапке переключает тёмную и светлую.</li>
 <li><strong>Презентация с кадрами:</strong> <code>index.html</code> в этой папке.</li>
 <li><strong>Спецификация:</strong> <code>spec.html</code> — этот README в оформленном виде; собирается из него (<code>npm run build</code>).</li>
 <li><strong>Кадры:</strong> <code>screens/</code> — десктоп 1440, телефон 390, обе темы, ретина 2×.</li>
 </ul>
-<p>Компоненты ядра (<code>ds-core-r14.css</code>, <code>ds-core-r14-light.css</code>, <code>tokens.json</code>) этим пакетом <strong>не менялись</strong>: новое живёт в <code>&lt;style&gt;</code> макета. В ядро и редизайн v2 переносится после утверждения макета.</p>
+<p><strong>Что уже в ядре</strong> (<code>ds-core-r14.css</code>, <code>ds-core-r14-light.css</code>, <code>tokens.json</code>, решения №36–38): меню профиля в шапке (<code>.pm</code>, <code>.hdr-profile</code>, «Туман»), футер <code>.site-footer</code> с «Рампой» и токенами <code>--foot-*</code>, ссылка <code>.t-link</code>, крестик поиска <code>.search-clear</code>, кнопка «В избранное» <code>.fav</code>, знак ₽ из Source Serif 4 (решение №40). Остальное — вкладки, карточки показов, возврат, вход — в <code>&lt;style&gt;</code> макета: переносится в вёрстку сайта из <code>site/account.html</code>.</p>
+<p><strong>Что входит в передачу целиком:</strong> страница профиля со входом (<code>site/account.html</code>), меню профиля в шапке на всех страницах, кнопка «В избранное» на странице события и площадки, ссылка «Возврат билетов» в футере (ведёт в профиль), поиск в шапке, оценка в шапке. Пункт «Персональный ассистент» в меню профиля — отдельный пакет <code>site/handoff/assistant/</code>.</p>
 <h2 class="t-h2" id="s-0"><a class="sp-anchor" href="#s-0">0. Покрытие задачи из трекера</a></h2>
 <div class="sp-table"><table>
 <thead><tr><th>Требование</th><th>Где в макете</th><th>Кадры</th></tr></thead>
@@ -123,6 +126,14 @@ body { margin: 0; background: var(--ink); color: var(--n100); font-family: var(-
 </table></div>
 <p><strong>Сверх задачи (решение владельца):</strong> избранные площадки — полка «Площадки» с логотипами. Нужна новая связь «пользователь — площадка».</p>
 <p><strong>Кнопка «В избранное»</strong> (решение №30, пересмотрено 26.10.2026): на странице события — под «Выбрать места», на странице площадки — в шапке рядом с адресом (на телефоне — иконка). Повторное нажатие убирает из избранного. Макеты: редизайн v2 (страница события) и стенд <code>site/handoff/redesign-2026-10/lab-venues.html</code>.</p>
+<h2 class="t-h2" id="s-1"><a class="sp-anchor" href="#s-1">Изменения с 3 ноября</a></h2>
+<ul>
+<li><strong>Карточки «Избранного»</strong> — класс <code>.fav-card</code> вместо <code>.fav</code>. Имя <code>.fav</code> в ядре занято кнопкой «В избранное», её стили сжимали карточки. В вёрстке профиля — только <code>.fav-card</code>.</li>
+<li><strong>Оценка в шапке</strong> (решение №44): после пункта «Отзывы» — звезда и средняя оценка (Manrope 600, 12px). На экране до 1180px — компактная оценка перед кнопкой темы, до 1080px она прижимается вправо.</li>
+<li><strong>Кэш на телефоне.</strong> Ядро подключается с меткой версии <code>?v=20261106</code> — только с сервера; при каждом выпуске метку менять. Без неё Safari на iPhone держит старый CSS.</li>
+<li><strong>Соцсети в футере</strong> — настоящие адреса (Instagram <code>tickettoshow.ru</code>).</li>
+<li><strong>Знак ₽</strong> — из Source Serif 4, файл вшит в ядро и не зависит от сети (решение №40).</li>
+</ul>
 <h2 class="t-h2" id="s-1"><a class="sp-anchor" href="#s-1">1. Вход</a></h2>
 <ul>
 <li>Шаг 1 — почта, кнопка «Получить код». Шаг 2 — «Код отправлен на …», поле на 6 цифр (<code>autocomplete=&quot;one-time-code&quot;</code>), «Отправить ещё раз через 0:59», «Изменить почту». Код действует 10 минут.</li>

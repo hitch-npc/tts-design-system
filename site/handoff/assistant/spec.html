@@ -1,0 +1,219 @@
+<!doctype html>
+<!-- Собрано из README.md скриптом tooling/build-specs.mjs. Руками не править: правка README → npm run build. -->
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTS — персональный ассистент: пакет для фронтенда и бэкенда — спецификация</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Oranienbaum&family=Forum&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../ds-core-r14.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--ink); color: var(--n100); font-family: var(--font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.wrap { max-width: var(--content-max); margin: 0 auto; padding: var(--sp-12) var(--page-pad) var(--sp-20); }
+.sp-top h1 { margin: var(--sp-2) 0 var(--sp-4); }
+.sp-sub { margin: 0; font-size: 15px; line-height: 1.6; color: var(--n300); }
+.sp-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: var(--sp-6) 0 0; }
+.sp-dl { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; margin-left: 4px; }
+.sp-dl svg { flex: none; }
+.sp-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--sp-12); margin-top: var(--sp-12); align-items: start; }
+.sp-toc { position: sticky; top: var(--sp-6); display: flex; flex-direction: column; gap: 2px; padding-left: 0; border-left: 1px solid var(--n850); }
+.sp-toc .t-caption { padding: 0 0 var(--sp-3) var(--sp-4); }
+.sp-toc a { display: block; padding: 6px var(--sp-4); margin-left: -1px; border-left: 1px solid transparent; font-size: 13px; line-height: 1.45; color: var(--n300); text-decoration: none; transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.sp-toc a:hover { color: var(--n100); }
+.sp-toc a.is-act { color: var(--n100); border-left-color: var(--accent); }
+.sp-toc-m { display: none; }
+.sp { max-width: 820px; min-width: 0; font-size: 15px; line-height: 1.75; color: var(--n200); }
+.sp h2 { margin: var(--sp-16) 0 var(--sp-4); padding-bottom: var(--sp-3); border-bottom: 1px solid var(--n850); color: var(--n100); scroll-margin-top: var(--sp-6); }
+.sp > :first-child { margin-top: 0; }
+.sp-anchor { color: inherit; text-decoration: none; }
+.sp p { margin: 0 0 var(--sp-4); }
+.sp ul { margin: 0 0 var(--sp-5); padding-left: 20px; display: flex; flex-direction: column; gap: var(--sp-2); }
+.sp li::marker { color: var(--n600); }
+.sp strong { font-weight: 600; color: var(--n100); }
+.sp code { padding: 1px 5px; border-radius: var(--r-sm); background: var(--n900); border: 1px solid var(--n850); color: var(--n100); font-size: .86em; word-break: break-word; }
+.sp-table { margin: var(--sp-2) 0 var(--sp-6); overflow-x: auto; border: 1px solid var(--n800); border-radius: var(--r-sm); background: var(--n950); }
+.sp table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.6; }
+.sp th { text-align: left; padding: 12px 16px; font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--n500); border-bottom: 1px solid var(--n800); white-space: nowrap; }
+.sp td { padding: 12px 16px; vertical-align: top; color: var(--n200); border-top: 1px solid var(--n850); min-width: 140px; }
+.sp tr:first-child td { border-top: 0; }
+.sp td:first-child { color: var(--n100); }
+@media (max-width: 1023px) {
+  .sp-grid { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: var(--sp-8); }
+  .sp-toc { display: none; }
+  .sp-toc-m { display: block; margin-bottom: var(--sp-8); border: 1px solid var(--n800); border-radius: var(--r-sm); background: var(--n950); }
+  .sp-toc-m summary { padding: 14px var(--sp-4); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  .sp-toc-m summary::-webkit-details-marker { display: none; }
+  .sp-toc-m summary svg { transition: transform var(--dur-base) var(--ease-out); }
+  .sp-toc-m[open] summary svg { transform: rotate(180deg); }
+  .sp-toc-m nav { display: flex; flex-direction: column; padding: 0 var(--sp-4) var(--sp-3); }
+  .sp-toc-m a { padding: 8px 0; font-size: 14px; color: var(--n200); text-decoration: none; border-top: 1px solid var(--n850); }
+  .sp { font-size: 14px; }
+  .sp h2 { margin-top: var(--sp-12); }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="sp-top">
+    <div class="t-eyebrow">Handoff · спецификация</div>
+    <h1 class="t-display">Персональный ассистент</h1>
+    <p class="sp-sub">Пакет для фронтенда и бэкенда</p>
+    <div class="sp-links">
+      
+      <a class="btn btn-primary btn-md" href="../../manager-widget-demo.html">Открыть живой макет</a>
+      <a class="t-link sp-dl" href="README.md" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Скачать README.md</a>
+    </div>
+  </header>
+  <div class="sp-grid">
+    <nav class="sp-toc" aria-label="Разделы спецификации">
+      <span class="t-caption">Разделы</span>
+      <a href="#s-0">0. Что это</a>
+      <a href="#s-1">1. Где на сайте</a>
+      <a href="#s-2">2. Статусы</a>
+      <a href="#s-3">3. Будка</a>
+      <a href="#s-4">4. Подсказка</a>
+      <a href="#s-5">5. Заявка</a>
+      <a href="#s-6">6. Письмо Валерии</a>
+      <a href="#s-7">7. Данные для бэкенда</a>
+      <a href="#s-8">8. Следующий этап (не сейчас)</a>
+      <a href="#s-9">9. Открытые вопросы</a>
+    </nav>
+    <article class="sp">
+      <details class="sp-toc-m">
+        <summary><span class="t-caption">Разделы</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <nav aria-label="Разделы спецификации">
+          <a href="#s-0">0. Что это</a>
+          <a href="#s-1">1. Где на сайте</a>
+          <a href="#s-2">2. Статусы</a>
+          <a href="#s-3">3. Будка</a>
+          <a href="#s-4">4. Подсказка</a>
+          <a href="#s-5">5. Заявка</a>
+          <a href="#s-6">6. Письмо Валерии</a>
+          <a href="#s-7">7. Данные для бэкенда</a>
+          <a href="#s-8">8. Следующий этап (не сейчас)</a>
+          <a href="#s-9">9. Открытые вопросы</a>
+        </nav>
+      </details>
+<p>Основа — DS TTS R14. Состояние на 2 декабря 2026. Утверждён вид «Будка» и сон в антракте.</p>
+<ul>
+<li><strong>Живой макет:</strong> <code>site/manager-widget-demo.html</code> — кнопка «Открыть живой макет» выше. Сверху переключатели: вид («Будка» — утверждённый), экран (афиша, событие, схема зала), ширина (компьютер, телефон), статус Валерии (на связи, на линии, антракт, заявка отправлена). Кнопки «Сыграть сценку» и «Показать подсказку» запускают их сразу, без ожидания сигнала. Под стендом — правила показа и письмо, которое получает Валерия.</li>
+<li>Всё в одном файле: стили в <code>&lt;style&gt;</code>, логика в <code>&lt;script&gt;</code>. Цвета только из токенов ядра, новых токенов нет. В ядро (<code>ds-core-r14*.css</code>) виджет не переносился.</li>
+</ul>
+<h2 class="t-h2" id="s-0"><a class="sp-anchor" href="#s-0">0. Что это</a></h2>
+<p>Валерия — реальный сотрудник, персональный ассистент TTS. Виджет помогает посетителю за несколько нажатий оставить заявку: по какому вопросу, как связаться и когда. Заявка приходит Валерии письмом, и она сама звонит или пишет. Все тексты в окне — от лица Валерии: «я позвоню», «заявка у меня».</p>
+<p>Живого чата и ИИ на этом этапе нет. Подсказки в окне — общие для всех страниц, без анализа поведения.</p>
+<h2 class="t-h2" id="s-1"><a class="sp-anchor" href="#s-1">1. Где на сайте</a></h2>
+<ul>
+<li><strong>Афиша, главная, площадки, профиль</strong> — будка в правом нижнем углу: 112×144 на компьютере (24px от края, 28px снизу), 84×108 на телефоне (16px и 24px). Рядом подпись «Спросить Валерию / Связаться с персональным ассистентом».</li>
+<li><strong>При прокрутке</strong> подпись сворачивается, будка уменьшается до 0,618 (φ) от правого нижнего угла, 420 мс <code>cubic-bezier(.16,1,.3,1)</code>. Наведение или фокус возвращают полный размер.</li>
+<li><strong>Событие, схема зала, заказ</strong> — строка в колонке покупки над главной кнопкой, в углу будки нет. Окно открывается в той же колонке, схема и кнопка покупки остаются видны.</li>
+<li><strong>Телефон</strong> — окно открывается нижней шторкой на 88 % высоты, под ней затемнение.</li>
+<li><strong>Меню профиля</strong> — пункт «Персональный ассистент» с глазом и статусом для тех, кто вошёл.</li>
+<li><strong>Всегда можно найти</strong> — в футере, окне «Помощь» и меню на телефоне.</li>
+</ul>
+<h2 class="t-h2" id="s-2"><a class="sp-anchor" href="#s-2">2. Статусы</a></h2>
+<p>Статус берётся из расписания Валерии (условно 10:00–22:00 по Москве) и её отметки «на линии».</p>
+<div class="sp-table"><table>
+<thead><tr><th>Статус</th><th>Подпись</th><th>Будка</th><th>Подсказки</th></tr></thead>
+<tbody><tr><td>На связи</td><td>«Спросить Валерию» / «Связаться с персональным ассистентом»</td><td>Занавес открыт, глаз следит за курсором</td><td>Да</td></tr>
+<tr><td>На линии</td><td>«Спросить Валерию» / «Валерия на линии, перезвонит»</td><td>Занавес приоткрыт, глаз смотрит в сторону</td><td>Нет</td></tr>
+<tr><td>Антракт</td><td>«Оставить заявку» / «Антракт до 10:00 · заявку примем»</td><td>Занавес закрыт, будка выцветает, над ней поднимаются «z»</td><td>Нет</td></tr>
+<tr><td>Заявка отправлена</td><td>«Заявка у Валерии» / «Свяжется в выбранное время»</td><td>Глаз улыбается, будка не уменьшается при прокрутке</td><td>Нет</td></tr></tbody>
+</table></div>
+<p>Цифры на кнопке нет ни в одном статусе: новых сообщений в виджете не бывает.</p>
+<h2 class="t-h2" id="s-3"><a class="sp-anchor" href="#s-3">3. Будка</a></h2>
+<ul>
+<li><strong>Портал</strong> — арка по золотому сечению, бархатный занавес с физикой ткани и ступени. Рисуется WebGL-шейдером (<code>&lt;canvas class=&quot;bo-gl&quot;&gt;</code>), кадр перерисовывается только при изменении, в покое — ни одного кадра. Без WebGL или при потере контекста — плоский SVG той же геометрии, после восстановления контекста снова WebGL.</li>
+<li><strong>Свет.</strong> В покое будка тёмная: бархат и подсветка — <code>--n850</code> и <code>--n800</code>, кобальт только в глазу. При наведении, открытом окне и подсказке включается синий свет: бархат и боковой свет — <code>--accent</code>, свечение — <code>--rampa-violet</code> (в светлой теме — <code>--blob-core</code> и <code>--blob-purple</code>). Переход плавный, постоянная времени 360 мс. В антракте синий свет не включается.</li>
+<li><strong>Глаз</strong> — SVG поверх портала, зрачок — точка схода перспективы. Радужка лежит на шаре и сужается при взгляде вбок, веки идут за взглядом, блик держится на месте. Глаз следит за курсором по всей странице: чем дальше курсор, тем сильнее повёрнут взгляд; если курсор замер, через 2,4 с (рядом — через 6 с) глаз возвращается в покой. Рядом с курсором расширяется зрачок. На телефоне глаз смотрит туда, где коснулись экрана.</li>
+<li><strong>Валерия</strong> — при наведении занавес расходится, и вместо глаза появляется её портрет. Портрет в макете условный.</li>
+<li><strong>Сценки</strong> — короткие, до 3 с. Пауза после каждой в φ раз длиннее предыдущей (6 с, 9,7 с, 15,7 с…), после шестой — только моргание раз в 40 с. Сценки не идут, пока курсор рядом с будкой или на ней, открыто окно, видна подсказка или вкладка скрыта.</li>
+<li><strong>Антракт</strong> — будка выцветает (<code>saturate(.15) brightness(.72)</code>, при наведении <code>.35</code> и <code>.86</code>), над аркой по очереди поднимаются три «z»: Forum 13, 18 и 24px, <code>--n300</code>, цикл 4,2 с со сдвигом 1,4 с. Глаз спит, при наведении сонно приоткрывается.</li>
+<li><strong><code>prefers-reduced-motion</code></strong> — без сценок, слежения, физики ткани и анимации «z»; смена состояний мгновенная.</li>
+<li><strong>Код</strong> — функции <code>makeEye</code> (глаз и портрет), <code>booth</code> (WebGL-портал и плоский вариант), <code>curtain</code> (ткань) и <code>gaze</code> (физика взгляда) в макете самостоятельны. Их можно вынести модулем без переделки.</li>
+</ul>
+<h2 class="t-h2" id="s-4"><a class="sp-anchor" href="#s-4">4. Подсказка</a></h2>
+<p>Не больше одной за визит и двух за неделю. Показывается после 2 с паузы без прокрутки, ввода и нажатий: глаз подмигивает, через 0,5 с появляется подсказка на 12 с. Пока курсор на подсказке, время не идёт.</p>
+<div class="sp-table"><table>
+<thead><tr><th>Где</th><th>Когда</th><th>Текст</th></tr></thead>
+<tbody><tr><td>Афиша</td><td>Три поиска или фильтра подряд, ни одно событие не открыто</td><td>«Глаза разбегаются? Расскажите, какого вечера хочется.»</td></tr>
+<tr><td>Событие</td><td>Второй визит на страницу, сеанс не выбран</td><td>«Рассказать, какой он на самом деле?»</td></tr>
+<tr><td>Схема зала</td><td>За минуту ни одного места в заказе или три места выбраны и сняты</td><td>«Показать, откуда лучше видно?»</td></tr></tbody>
+</table></div>
+<ul>
+<li>Под текстом — «Валерия перезвонит сама», кнопки «Спросить» и крестик.</li>
+<li>После крестика — 14 дней без подсказок. Две подсказки подряд без ответа — 30 дней без подсказок.</li>
+<li>Не показывается, когда Валерия на линии или в антракте, когда открыто окно, идёт оплата или висит вопрос о cookie.</li>
+<li><strong>Никогда</strong> — окно не открывается само, без звука, пульсации и ложной цифры «1».</li>
+</ul>
+<h2 class="t-h2" id="s-5"><a class="sp-anchor" href="#s-5">5. Заявка</a></h2>
+<p>Окно: 376×560 в углу (на событии и схеме — во всю колонку, на телефоне — шторка). В шапке портрет, «Валерия» и строка статуса: «Персональный ассистент · до 22:00», «Сейчас на линии, перезвоню» или «Вернусь в 10:00».</p>
+<p>Разговор идёт сообщениями. Ответ выбирается кнопкой-чипом (<code>.filter-chip</code>) или пишется в поле внизу. Любой отправленный ответ можно изменить нажатием — разговор возвращается к этому шагу, остальные ответы сохраняются (при смене способа связи сбрасываются контакт и время).</p>
+<div class="sp-table"><table>
+<thead><tr><th>Шаг</th><th>Вопрос Валерии</th><th>Варианты</th><th>Поле</th></tr></thead>
+<tbody><tr><td>1. Повод</td><td>Приветствие (зависит от статуса) и «По какому вопросу?»</td><td>Подобрать спектакль · Вопрос по заказу или билетам · Возврат или обмен · Места для компании · Другой вопрос</td><td>«Или опишите своими словами»; «Другой вопрос» ставит фокус в поле</td></tr>
+<tr><td>2. Способ</td><td>«Как с вами удобнее связаться?»</td><td>Позвонить · Написать в Telegram · Написать на почту · Другой способ</td><td>Нет</td></tr>
+<tr><td>3. Контакт</td><td>«Оставьте номер, я позвоню.» / «Напишите ник в Telegram, я напишу вам.» / «Напишите почту, я отвечу на неё.» / «Напишите, как и где с вами связаться.»</td><td>—</td><td><code>tel</code>, <code>text</code>, <code>email</code>, <code>text</code></td></tr>
+<tr><td>4. Время</td><td>«Когда вам удобно, чтобы я позвонила?» (для другого способа — «…чтобы я связалась?»)</td><td>В ближайшее время · Сегодня после полудня · Вечером, после 18:00 · Завтра · Своё время; в антракте — Утром, с 10:00 · После полудня · Вечером, после 18:00 · Своё время</td><td>«Например, завтра с 12 до 14»</td></tr>
+<tr><td>5. Проверка</td><td>«Всё верно? Любой ответ можно изменить, нажав на него.»</td><td>Сводка, «Отправить заявку» (<code>.btn-primary</code>), согласие на обработку персональных данных со ссылкой</td><td>Нет</td></tr></tbody>
+</table></div>
+<ul>
+<li>Шаг «Время» — только для звонка и другого способа. Для Telegram и почты он пропускается.</li>
+<li><strong>Проверка контакта:</strong> телефон — не меньше 10 цифр («Нужен номер из 10 цифр, например +7 (999) 000-00-00»); почта — формат адреса («Похоже, в почте опечатка»); Telegram — 5–32 латинских буквы, цифры или <code>_</code>, <code>@</code> добавляется сам («Ник в Telegram — от 5 латинских букв, цифр или _»). Ошибка — строкой над полем и красной рамкой.</li>
+<li><strong>Страница в заявке.</strong> С события или схемы зала в заявку сама попадает страница («Вишнёвый сад, 14 мая, 19:00 · партер, ряд 3, место 10»). Сверху карточка «Валерия увидит» с крестиком: страницу можно не передавать.</li>
+<li><strong>После отправки:</strong> «Готово, заявка у меня. Позвоню сегодня после полудня.» (Telegram — «Напишу вам в Telegram», почта — «Отвечу на почту»; в антракте — «утром, после 10:00»). Кнопки «Новая заявка» и «Закрыть». После закрытия будка переходит в статус «Заявка отправлена».</li>
+<li><strong>Приветствие:</strong> на связи — «Здравствуйте, я Валерия, ваш персональный ассистент. Расскажите, что нужно, и я сама позвоню или напишу, как вам удобно.» На линии — «Сейчас я говорю с другим гостем, но заявка не потеряется: свяжусь с вами, как только освобожусь.» В антракте — «Сейчас антракт, я вернусь в 10:00. Оставьте заявку, и утром я с вами свяжусь.»</li>
+<li><strong>Фокус.</strong> На компьютере поле при вводе не подсвечивается — рамка <code>--n800</code>, фон <code>--n950</code>; ошибка остаётся красной. На телефоне клавиатура открывается только там, где без ввода не обойтись (контакт, «Другой вопрос», «Своё время»).</li>
+<li><strong>Клавиатура:</strong> <code>Esc</code> закрывает окно и возвращает фокус на будку; сообщения в <code>aria-live=&quot;polite&quot;</code>.</li>
+<li>Новые сообщения появляются снизу вверх (10px, 520 мс <code>cubic-bezier(.16,1,.3,1)</code>), ответ Валерии — через 160 мс после ответа посетителя.</li>
+</ul>
+<h2 class="t-h2" id="s-6"><a class="sp-anchor" href="#s-6">6. Письмо Валерии</a></h2>
+<p>Пример — под стендом, обновляется после отправки заявки на стенде.</p>
+<ul>
+<li><strong>Тема:</strong> что сделать и повод — «Позвонить сегодня после полудня · Возврат или обмен», «Написать в Telegram · Подобрать спектакль».</li>
+<li><strong>Поля:</strong> вопрос, контакт (с подписью способа: звонок, Telegram, почта, другое), когда (для звонка и другого способа), страница, время отправки (с пометкой «вне рабочих часов» для антракта).</li>
+<li><strong>Кнопки:</strong> «Позвонить» (<code>tel:</code>), «Открыть Telegram» (<code>https://t.me/&lt;ник&gt;</code>), «Ответить» (<code>mailto:</code>) или «Связаться»; «Взять в работу» — отметка в списке заявок, если он будет.</li>
+<li>Отправитель и адрес Валерии — настройки сервера; в макете заглушки <code>no-reply@example.com</code> и <code>valeria@example.com</code>.</li>
+</ul>
+<h2 class="t-h2" id="s-7"><a class="sp-anchor" href="#s-7">7. Данные для бэкенда</a></h2>
+<div class="sp-table"><table>
+<thead><tr><th>Что</th><th>Поля</th><th>Заметки</th></tr></thead>
+<tbody><tr><td>Заявка</td><td><code>id</code>, <code>topic</code> (текст), <code>via</code> (<code>phone</code> / <code>tg</code> / <code>mail</code> / <code>other</code>), <code>contact</code>, <code>when</code> (текст, null для <code>tg</code> и <code>mail</code>), <code>when_custom</code> (bool), <code>page</code> (<code>type</code>, <code>title</code>, <code>url</code>, <code>show_id</code>, <code>seats</code>), <code>created_at</code>, <code>off_hours</code> (bool)</td><td><code>POST /api/assistant/requests</code> → 201 и <code>id</code>. Проверка контакта — та же, что в окне</td></tr>
+<tr><td>Статус Валерии</td><td><code>state</code> (<code>on</code> / <code>busy</code> / <code>off</code>), <code>back_at</code> («10:00»)</td><td><code>GET /api/assistant/status</code> при загрузке страницы и раз в минуту, пока вкладка открыта</td></tr>
+<tr><td>Защита</td><td>Скрытое поле-ловушка, не больше 5 заявок в час с одного адреса</td><td>Без капчи: заявка короткая, капча её убьёт</td></tr>
+<tr><td>Согласие</td><td>Версия текста согласия, время</td><td>Требование 152-ФЗ; ссылка «обработку персональных данных» ведёт на политику</td></tr></tbody>
+</table></div>
+<h2 class="t-h2" id="s-8"><a class="sp-anchor" href="#s-8">8. Следующий этап (не сейчас)</a></h2>
+<p>Умный ассистент: ответы на частые вопросы прямо на сайте, а если нужен человек — подключение Валерии или продавца через внутренний софт, с очередью. Будка, статусы и окно рассчитаны на это: в окно добавятся живые сообщения, а статус «Заявка отправлена» станет «Новый ответ» с цифрой на кнопке.</p>
+<h2 class="t-h2" id="s-9"><a class="sp-anchor" href="#s-9">9. Открытые вопросы</a></h2>
+<ul>
+<li><strong>Расписание.</strong> Часы работы, выходные и праздники. Кто и где ставит отметку «на линии».</li>
+<li><strong>Портрет.</strong> Иллюстрация в макете условная. Нужен утверждённый портрет Валерии или её согласие на фото.</li>
+<li><strong>Куда ещё дублировать заявку.</strong> Только почта или ещё Telegram-бот или CRM.</li>
+<li><strong>Если Валерия в отпуске.</strong> Кто получает заявки и что видит посетитель.</li>
+<li><strong>Метрики.</strong> Открытия окна, отказ на каждом шаге, отправленные заявки, время до звонка.</li>
+</ul>
+    </article>
+  </div>
+</main>
+<script>
+/* оглавление: подсветка текущего раздела, на телефоне — свернуть после выбора */
+(() => {
+  const links = [...document.querySelectorAll('.sp-toc a')];
+  const heads = links.map(a => document.getElementById(a.hash.slice(1)));
+  const mark = () => {
+    let k = 0;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 120) k = i; });
+    links.forEach((a, i) => a.classList.toggle('is-act', i === k));
+  };
+  addEventListener('scroll', mark, { passive: true }); mark();
+  document.querySelectorAll('.sp-toc-m a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
+})();
+</script>
+</body>
+</html>
