@@ -143,7 +143,6 @@ button { font-family: inherit; }
 .bo-gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--shadow-color) 42%, transparent)); }
 .mgr[data-look="booth"] .mgr-btn { transform-origin: 100% 100%; transition: transform 420ms var(--mgr-in); }
 .mgr[data-look="booth"][data-fresh="false"]:not([data-hint="true"]) .mgr-btn:not(:hover, :focus-visible, [aria-expanded="true"]) { transform: scale(.618); }
-.stage[data-state="new"] .mgr[data-look="booth"][data-fresh="false"] .mgr-btn { transform: none; }
 @media (prefers-reduced-motion: reduce) { .mgr[data-look="booth"] .mgr-btn { transition: none; } }
 /* Антракт: будка выцветает, над ней сонные «z» */
 .mgr-zz { display: none; position: absolute; right: 26px; bottom: calc(100% - 22px); width: 1px; height: 1px; pointer-events: none; font-family: var(--f-head); color: var(--n300); }
@@ -340,7 +339,7 @@ button.msg:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px
 
   <section class="mp-mail">
     <h2 class="t-h2">Письмо Валерии</h2>
-    <p>Заявка приходит Валерии письмом. По теме сразу видно, как и когда связаться, а страница, с которой пришёл посетитель, уже в письме. Отправьте заявку на стенде, и письмо обновится.</p>
+    <p>Заявка приходит Валерии письмом. По теме сразу видно, как и когда связаться, а страница, с которой пришёл посетитель, уже в письме. Отправьте заявку на стенде, и письмо обновится. Вёрстка письма — <a class="t-link" href="../emails/assistant-requests.html">три варианта заявки</a>.</p>
     <div class="mail" id="mail"></div>
   </section>
 
@@ -367,7 +366,7 @@ button.msg:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px
     <section>
       <h2>Когда молчит</h2>
       <ul>
-        <li><b>Валерия на линии</b> — подсказок нет. Подсказка обещает быстрый звонок.</li>
+        <li><b>Антракт</b> — подсказок нет. Подсказка обещает быстрый звонок.</li>
         <li><b>Посетитель занят</b> — прокручивает страницу, печатает, платит, открыл окно или ещё не ответил на вопрос о cookie.</li>
         <li><b>Подсказка уже была</b> — не больше одной за визит и двух за неделю. После закрытия крестиком — 14 дней без подсказок, кнопка остаётся.</li>
         <li><b>Никогда</b> — окно не открывается само, без звука, пульсации и ложной цифры «1».</li>
@@ -384,6 +383,8 @@ function saveHash() { try { history.replaceState(null, '', '#' + new URLSearchPa
 const stage = $('#stage'), scr = $('#scr'), mgr = $('#mgr'), btn = $('#btn'), hint = $('#hint'), panel = $('#panel'), cap = $('#cap');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const st = Object.assign({ look: 'booth', screen: 'afisha', w: innerWidth < 900 ? 'phone' : 'desk', state: 'on', theme: 'dark' }, Object.fromEntries(new URLSearchParams(location.hash.slice(1))));
+/* Статусов два: на связи и антракт. Старые ссылки с другими статусами открываются «на связи» */
+if (st.state !== 'off') st.state = 'on';
 if (!['gaze', 'booth', 'menu'].includes(st.look)) st.look = 'booth';
 const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const CH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -688,8 +689,8 @@ void main() {
 })();
 
 /* ═══ Тексты ═══ */
-const TITLE = { on: 'Спросить Валерию', busy: 'Спросить Валерию', off: 'Оставить заявку', new: 'Заявка у Валерии' };
-const STATUS = { on: 'Связаться с персональным ассистентом', busy: 'Валерия на линии, перезвонит', off: 'Антракт до 10:00 · заявку примем', new: 'Свяжется в выбранное время' };
+const TITLE = { on: 'Спросить Валерию', off: 'Оставить заявку' };
+const STATUS = { on: 'Связаться с персональным ассистентом', off: 'Антракт до 10:00 · заявку примем' };
 const SCR = {
   afisha: { hint: 'Глаза разбегаются? Расскажите, какого вечера хочется.',
     sig: 'Сигнал: три поиска подряд, ни одно событие не открыто.' },
@@ -700,13 +701,12 @@ const SCR = {
 };
 const LOOKS = {
   gaze: '<b>Взгляд.</b> У глаза есть радужка и зрачок. Глаз смотрит туда, где курсор: чем дальше курсор, тем сильнее повёрнут взгляд и тем спокойнее реакция. Рядом зрачок расширяется, а когда курсор замер, глаз теряет к нему интерес. При наведении веки смыкаются, и вместо глаза появляется Валерия. После прокрутки подпись сворачивается.',
-  booth: '<b>Будка.</b> Маленький театр: портал по золотому сечению, бархатный занавес и персонаж, который выглядывает в зал. Занавес показывает статус: открыт — Валерия на связи, приоткрыт — на линии, закрыт — антракт. В покое будка тёмная, кобальт только в глазу; при наведении она подрастает и загорается синим. Ткань качается, когда её трогают. При наведении занавес расходится, и выходит Валерия. Время от времени идёт короткая сценка. Пауза после каждой в φ раз длиннее, поэтому со временем виджет затихает.',
+  booth: '<b>Будка.</b> Маленький театр: портал по золотому сечению, бархатный занавес и персонаж, который выглядывает в зал. Занавес показывает статус: открыт — Валерия на связи, закрыт — антракт до 10:00. В покое будка тёмная, кобальт только в глазу; при наведении она подрастает и загорается синим. Ткань качается, когда её трогают. При наведении занавес расходится, и выходит Валерия. Время от времени идёт короткая сценка. Пауза после каждой в φ раз длиннее, поэтому со временем виджет затихает.',
   menu: '<b>В меню профиля.</b> Пункт с глазом и статусом видят только те, кто вошёл в аккаунт. Гостю и тем, кто меню не открывал, он не виден, поэтому лучше сочетать его с кнопкой. В видах «Взгляд» и «Будка» этот пункт тоже есть.'
 };
 const STATES = {
-  on: '', busy: '<b>На линии.</b> Глаз смотрит в сторону, подсказок нет. Заявку оставить можно: Валерия сразу говорит, что перезвонит чуть позже.',
-  off: '<b>Антракт.</b> Глаз спит, будка выцветает, над ней сонные «z». При наведении глаз сонно приоткрывается. Подсказок нет. Заявка принимается, звонок — с утра, после 10:00.',
-  new: '<b>Заявка отправлена.</b> Глаз улыбается, подпись напоминает, когда ждать звонка. Цифры на кнопке нет: нового сообщения не приходило.'
+  on: '',
+  off: '<b>Антракт.</b> Глаз спит, будка выцветает, над ней сонные «z». При наведении глаз сонно приоткрывается. Подсказок нет. Заявка принимается, звонок — с утра, после 10:00.'
 };
 
 /* ═══ Экраны ═══ */
@@ -759,12 +759,12 @@ function pose() {
   if (!eye) return;
   const s = st.state, online = s !== 'off', face = online && (hover || open());
   const own = eye !== pmEye;
-  const rest = { p: 0, open: s === 'off' ? 0 : s === 'busy' ? .86 : 1, gx: s === 'busy' ? 6 : 0, gy: s === 'busy' ? -1.5 : 0 };
+  const rest = { p: 0, open: s === 'off' ? 0 : 1, gx: 0, gy: 0 };
   if (own && pmEye) pmEye.set(rest);
-  eye.set({ p: face ? 2 : 0, open: s === 'off' ? (hover ? .42 : 0) : s === 'busy' ? .86 : 1, s: hintOn || s === 'new' ? .5 : .12, dil: hintOn || s === 'new' ? 1 : 0,
-    gx: s === 'busy' ? (st.look === 'booth' ? 4 : 6) : st.look === 'booth' && trigger === btn || st.look === 'menu' ? 0 : st.screen === 'afisha' ? -3 : 3, gy: s === 'busy' ? -1.5 : st.screen === 'afisha' && st.look === 'gaze' ? -1.5 : 0, tilt: 0 });
+  eye.set({ p: face ? 2 : 0, open: s === 'off' ? (hover ? .42 : 0) : 1, s: hintOn ? .5 : .12, dil: hintOn ? 1 : 0,
+    gx: st.look === 'booth' && trigger === btn || st.look === 'menu' ? 0 : st.screen === 'afisha' ? -3 : 3, gy: st.screen === 'afisha' && st.look === 'gaze' ? -1.5 : 0, tilt: 0 });
   const lit = hover || hintOn || open();
-  booth.set({ blue: s !== 'off' && lit ? 1 : 0, w: s === 'off' ? (hover || open() ? .3 : 0) : face ? .95 : hintOn || s === 'new' ? .88 : s === 'busy' ? .42 : REST, lamp: s === 'off' ? (hover ? .12 : 0) : s === 'busy' ? (lit ? .8 : .4) : lit ? 2.2 : s === 'new' ? 1.4 : .9 });
+  booth.set({ blue: s !== 'off' && lit ? 1 : 0, w: s === 'off' ? (hover || open() ? .3 : 0) : face ? .95 : hintOn ? .88 : REST, lamp: s === 'off' ? (hover ? .12 : 0) : lit ? 2.2 : .9 });
 }
 function bind(el) {
   el.onpointerenter = e => { if (e.pointerType === 'mouse') { hover = true; pose(); } };
@@ -777,7 +777,7 @@ function bind(el) {
    Вблизи глаз следит за курсором плавно, зрачок расширяется. Издалека он только бросает взгляд в сторону
    курсора: на мелкие движения не реагирует, а когда курсор замер, теряет интерес и смотрит прямо. */
 let anchor = null, bored = 0, hush = 0;
-const free = () => eye && !hover && !open() && st.state !== 'off' && st.state !== 'busy' && !calm.matches && performance.now() > hush;
+const free = () => eye && !hover && !open() && st.state !== 'off' && !calm.matches && performance.now() > hush;
 function lose() { clearTimeout(bored); if (eye) eye.look(); if (near0) { near0 = false; pose(); } booth.set({ lx: 0, ly: 0 }); }
 function calmDown() { lose(); anchor = null; }
 function notice(e) {
@@ -788,7 +788,7 @@ function notice(e) {
   eye.look(dx, dy);
   clearTimeout(bored); bored = setTimeout(lose, mix(6000, 2400, far));
   const near = ease(1 - d / 260);
-  if (near > 0 || near0) { eye.set({ open: 1, s: hintOn || st.state === 'new' ? .5 : .12 + .3 * near, dil: hintOn || st.state === 'new' ? 1 : near, tilt: dx / (d || 1) * -3 * near }); booth.set({ w: Math.max(hintOn || st.state === 'new' ? .88 : REST, REST + .12 * near) }); }
+  if (near > 0 || near0) { eye.set({ open: 1, s: hintOn ? .5 : .12 + .3 * near, dil: hintOn ? 1 : near, tilt: dx / (d || 1) * -3 * near }); booth.set({ w: Math.max(hintOn ? .88 : REST, REST + .12 * near) }); }
   near0 = near > 0;
   /* Портал поворачивается только рядом с курсором и к краю этой зоны плавно возвращается */
   if (st.look === 'booth' && st.screen === 'afisha') { const x = dx / 340, y = -dy / 340, k = 1 - ease(Math.hypot(x, y)); booth.set({ lx: x * 2.2 * k, ly: y * 1.6 * k }); }
@@ -799,7 +799,7 @@ addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') notice(e);
 document.documentElement.addEventListener('pointerleave', calmDown);
 
 /* ═══ Подсказка ═══ */
-const lineText = () => st.state === 'new' || st.state === 'off' ? TITLE[st.state] : SCR[st.screen].line;
+const lineText = () => st.state === 'off' ? TITLE[st.state] : SCR[st.screen].line;
 function say(t) { cap.innerHTML = t; }
 function base() { say([LOOKS[st.look], STATES[st.state]].filter(Boolean).join(' ')); }
 function endHint(text) {
@@ -810,7 +810,7 @@ function endHint(text) {
 function startHint() {
   clearTimeout(seqTimer); endHint();
   if (st.look === 'menu') return say('<b>В этом виде подсказки нет.</b> Меню закрыто, а после прокрутки уходит и сама шапка.');
-  if (st.state === 'busy' || st.state === 'off') return say('<b>Подсказка не показывается.</b> Валерия на линии, а подсказка обещает быстрый звонок.');
+  if (st.state === 'off') return say('<b>Подсказка не показывается.</b> Сейчас антракт, а подсказка обещает быстрый звонок.');
   if (open()) return say('<b>Подсказка не показывается.</b> Диалог уже открыт.');
   const s = SCR[st.screen]; say(`<b>${s.sig}</b> Ждём паузу: 2 секунды без прокрутки, ввода и нажатий.`);
   seqTimer = setTimeout(() => {
@@ -845,7 +845,6 @@ const VIA = {
 const WHEN = () => st.state === 'off' ? ['Утром, с 10:00', 'После полудня', 'Вечером, после 18:00'] : ['В ближайшее время', 'Сегодня после полудня', 'Вечером, после 18:00', 'Завтра'];
 const INTRO = {
   on: 'Здравствуйте, я Валерия, ваш персональный ассистент. Расскажите, что нужно, и я сама позвоню или напишу, как вам удобно. По какому вопросу?',
-  busy: 'Здравствуйте, я Валерия. Сейчас я говорю с другим гостем, но заявка не потеряется: свяжусь с вами, как только освобожусь. По какому вопросу?',
   off: 'Здравствуйте, я Валерия. Сейчас антракт, я вернусь в 10:00. Оставьте заявку, и утром я с вами свяжусь. По какому вопросу?'
 };
 const PAGE = { event: 'Вишнёвый сад, страница события', hall: 'Вишнёвый сад, 14 мая, 19:00 · партер, ряд 3, место 10' };
@@ -870,7 +869,7 @@ function render() {
   const bot = t => items.push(`<div class="msg msg-mg">${t}</div>`);
   const me = (t, k) => items.push(req.sent ? `<div class="msg msg-me">${esc(t)}</div>` : `<button class="msg msg-me" type="button" data-edit="${k}" title="Изменить ответ">${esc(t)}</button>`);
   const chips = (k, list) => items.push(`<div class="mp-chips" role="group">${list.map(([v, t]) => `<button class="filter-chip" type="button" data-${k}="${esc(v)}">${t}</button>`).join('')}</div>`);
-  bot(INTRO[st.state === 'new' ? 'on' : st.state]);
+  bot(INTRO[st.state]);
   if (s === 'topic') chips('topic', TOPICS.map(t => [t, t]));
   else {
     me(req.topic, 'topic'); bot('Как с вами удобнее связаться?');
@@ -896,7 +895,7 @@ function render() {
   const foot = s === 'topic' || s === 'contact' || s === 'when';
   const ph = s === 'topic' ? (req.ask === 'topic' ? 'Коротко опишите вопрос' : 'Или опишите своими словами') : s === 'contact' ? V[2] : 'Например, завтра с 12 до 14';
   const attr = s !== 'contact' ? 'type="text" autocomplete="off"' : req.via === 'phone' ? 'type="tel" inputmode="tel" autocomplete="tel"' : req.via === 'mail' ? 'type="email" autocomplete="email"' : 'type="text" autocomplete="off"';
-  panel.innerHTML = `<header class="mp-h">${off ? '' : '<span class="mgr-face"><svg aria-hidden="true"></svg></span>'}<div><div class="mp-name">Валерия</div><span class="mgr-s">${off ? 'Вернусь в 10:00' : st.state === 'busy' ? 'Сейчас на линии, перезвоню' : 'Персональный ассистент · до 22:00'}</span></div><button class="mgr-x" type="button" aria-label="Закрыть" data-x>${X}</button></header>
+  panel.innerHTML = `<header class="mp-h">${off ? '' : '<span class="mgr-face"><svg aria-hidden="true"></svg></span>'}<div><div class="mp-name">Валерия</div><span class="mgr-s">${off ? 'Вернусь в 10:00' : 'Персональный ассистент · до 22:00'}</span></div><button class="mgr-x" type="button" aria-label="Закрыть" data-x>${X}</button></header>
     <div class="mp-b">${ctx}<div class="mp-log" aria-live="polite">${log}</div></div>
     ${foot ? `<form class="mp-f" novalidate><p class="form-error" hidden></p><div class="mp-row"><input class="form-input" name="q" ${attr} placeholder="${ph}" aria-label="${s === 'contact' ? V[1] : s === 'when' ? 'Удобное время' : 'Ваш вопрос'}"><button class="mp-send" type="submit" aria-label="Отправить">${SEND}</button></div></form>` : ''}`;
   const f = $('.mp-h .mgr-face svg', panel); if (f) makeEye(f, TILE).jump({ p: 2 });
@@ -934,8 +933,8 @@ panel.addEventListener('click', e => {
   if (d.via) { req.via = d.via; return next(); }
   if (d.when) { if (d.when === 'Своё время') { req.ask = 'when'; return $('[name=q]', panel).focus(); } req.when = d.when; req.own = false; return next(); }
   if (d.edit) { const k = d.edit; req[k] = ''; if (k === 'via') { req.contact = ''; req.when = ''; } if (k === 'when') req.own = false; req.seen = 0; return next(); }
-  if ('send' in d) { req.sent = Date.now(); req.off = st.state === 'off'; mail(); next(); return say('<b>Заявка отправлена.</b> Письмо Валерии под стендом обновилось. После закрытия окна глаз улыбается, а подпись напоминает, когда ждать звонка.'); }
-  if ('again' in d) { req = fresh(); if (st.state === 'new') { st.state = 'on'; relabel(); } return next(); }
+  if ('send' in d) { req.sent = Date.now(); req.off = st.state === 'off'; mail(); next(); return say('<b>Заявка отправлена.</b> Письмо Валерии под стендом обновилось. Пока страница открыта, окно показывает итог и «Новая заявка». После перезагрузки — снова чистая заявка: без входа в профиль ничего не запоминается.'); }
+  if ('again' in d) { req = fresh(); return next(); }
 });
 /* Письмо Валерии: собирается из той же заявки */
 function mail() {
@@ -945,13 +944,6 @@ function mail() {
   $('#mail').innerHTML = `<div class="mail-h"><span>От: <b>Сайт Ticket to Show</b> &lt;no-reply@example.com&gt;</span><span>Кому: valeria@example.com</span><p class="mail-s">${how} · ${esc(m.topic)}</p></div>
     <div class="mail-b">${row('Вопрос', esc(m.topic))}${row(V[1], esc(m.contact))}${m.via === 'phone' || m.via === 'other' ? row('Когда', esc(m.when)) : ''}${row('Страница', esc(m.ctx || 'Афиша'))}${row('Отправлено', `сегодня в ${hhmm(m.sent)}${off ? ', вне рабочих часов' : ''}`)}
     <div class="mp-acts"><button class="btn btn-primary btn-sm" type="button">${m.via === 'phone' ? 'Позвонить' : m.via === 'tg' ? 'Открыть Telegram' : m.via === 'mail' ? 'Ответить' : 'Связаться'}</button><button class="btn btn-ghost btn-sm" type="button">Взять в работу</button></div></div>`;
-}
-function relabel() {
-  stage.dataset.state = st.state;
-  stage.querySelectorAll('[data-status]').forEach(n => n.textContent = STATUS[st.state]);
-  $('[data-ttl]', btn).textContent = TITLE[st.state];
-  const l = $('.mgr-line', scr); if (l) $('[data-line]', l).textContent = lineText();
-  controls(); saveHash(); pose(); base();
 }
 function place() {
   const p = st.w === 'phone' ? 'sheet' : st.look === 'menu' ? 'top' : st.screen === 'afisha' ? 'corner' : 'column';
@@ -964,14 +956,13 @@ function show(from) {
   clearTimeout(seqTimer); endHint(); place(); render(); panel.offsetWidth;
   panel.dataset.open = 'true'; st.look !== 'menu' && trigger.setAttribute('aria-expanded', 'true'); panel.focus({ preventScroll: true }); pose(); base();
 }
-function shut() { if (req && req.sent && (st.state === 'on' || st.state === 'busy')) { st.state = 'new'; relabel(); }
-  panel.dataset.open = 'false'; st.look !== 'menu' && trigger.setAttribute('aria-expanded', 'false'); hover = false; back.focus({ preventScroll: true }); pose(); }
+function shut() { panel.dataset.open = 'false'; st.look !== 'menu' && trigger.setAttribute('aria-expanded', 'false'); hover = false; back.focus({ preventScroll: true }); pose(); }
 $('#scrim').onclick = shut;
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (open()) shut(); else if ($('.pm.open', scr)) { pmSet(false); $('.hdr-profile', scr).focus(); } else if (hintOn) endHint(); });
 
 /* ═══ Сборка сцены ═══ */
 function build() {
-  clearTimeout(seqTimer); clearTimeout(hintTimer); hintOn = hover = false; req = st.state === 'new' ? sample() : fresh(); mail();
+  clearTimeout(seqTimer); clearTimeout(hintTimer); hintOn = hover = false; req = fresh(); mail();
   stage.appendChild(panel); panel.dataset.open = 'false'; panel.innerHTML = ''; btn.setAttribute('aria-expanded', 'false');
   Object.assign(stage.dataset, { look: st.look, screen: st.screen, w: st.w, state: st.state });
   mgr.dataset.look = st.look; mgr.dataset.hint = 'false'; mgr.dataset.fresh = 'true';
@@ -1018,7 +1009,7 @@ const ACTS = [
   () => { if (st.look !== 'booth' || trigger !== btn) return eye.blink(() => eye.blink()); booth.set({ w: .3 }); eye.set({ gx: 5, open: 1.1 }); beat(700, () => eye.set({ gx: -5 })); beat(1500, () => { eye.set({ gx: 0 }); eye.blink(); }); beat(1750, pose); },
   () => { booth.draught(); eye.set({ gy: 2.4, open: .7 }); beat(900, () => { eye.blink(); pose(); }); }
 ];
-function act() { if (st.state === 'busy') { eye.set({ gx: st.look === 'booth' ? 3 : 4, gy: 1.6 }); beat(800, () => { eye.blink(); pose(); }); } else ACTS[acts % ACTS.length](); }
+function act() { ACTS[acts % ACTS.length](); }
 function life(reset) {
   if (reset) acts = 0;
   clearTimeout(lifeTimer); beats.forEach(clearTimeout); beats = [];
@@ -1026,7 +1017,7 @@ function life(reset) {
 }
 
 const CTL = [['look', 'Вид', { booth: 'Будка', gaze: 'Взгляд', menu: 'В меню профиля' }], ['screen', 'Экран', { afisha: 'Афиша', event: 'Событие', hall: 'Схема зала' }],
-  ['w', 'Ширина', { desk: 'Компьютер', phone: 'Телефон' }], ['state', 'Валерия', { on: 'На связи', busy: 'На линии', off: 'Антракт', new: 'Заявка отправлена' }]];
+  ['w', 'Ширина', { desk: 'Компьютер', phone: 'Телефон' }], ['state', 'Валерия', { on: 'На связи', off: 'Антракт' }]];
 const ctl = $('#ctl');
 ctl.innerHTML = CTL.map(([k, t, o]) => `<div class="ctl-g" data-g="${k}" role="group" aria-label="${t}"><span class="t-caption">${t}</span><div class="filter-chips">${Object.entries(o).map(([v, n]) => `<button class="filter-chip" type="button" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div></div>`).join('')
   + '<div class="ctl-a"><button class="btn btn-ghost btn-sm" type="button" id="bl">Сыграть сценку</button><button class="btn btn-primary btn-sm" type="button" id="go">Показать подсказку</button></div>';

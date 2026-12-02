@@ -883,7 +883,7 @@ def tx_page(e):
     return page(e['title'], e['label'], e['body'], e['foot'], TX_CSS, e['pre'], TAGLINE)
 
 
-def showcase(items):
+def showcase(items, tagline=TAGLINE, title='TTS — Email templates'):
     """Витрина: все транзакционные письма на одной странице, каждое в рамке 600px."""
     parts = ''
     for num, label, e in items:
@@ -901,12 +901,12 @@ def showcase(items):
 <table class="frame" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
        style="width:600px;max-width:600px;border:1px solid {N800};">
 <tr><td>
-{email(e['label'], e['body'], e['foot'], TAGLINE)}
+{email(e['label'], e['body'], e['foot'], tagline)}
 </td></tr>
 </table>
   </td>
 </tr>"""
-    return f"""{head('TTS — Email templates', TX_CSS)}
+    return f"""{head(title, TX_CSS)}
 <body bgcolor="{N900}" style="margin:0;padding:0;{bg(N900)}">
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{N900}" style="{bg(N900)}">{parts}
@@ -916,6 +916,118 @@ def showcase(items):
 </body>
 </html>
 """
+
+
+# ════════════════════════════════════════════════════════════════════
+# ЗАЯВКА ПЕРСОНАЛЬНОМУ АССИСТЕНТУ — письмо Валерии, светлая тема
+# Приходит из виджета «Персональный ассистент». Внутреннее письмо: без отписки и соцсетей.
+# ════════════════════════════════════════════════════════════════════
+# Иконки и аватар лежат в репозитории (GitHub Pages); в проде — на tickettoshow.ru/assets
+ASSETS = 'https://hitch-npc.github.io/tts-design-system/emails/img/assistant'
+ACC_BD = '#B8C9F0'   # --accent-border светлой темы
+
+VIA_MAIL = {   # способ связи: иконка, подпись, кнопка, ссылка
+    'phone': ('phone', 'Звонок', 'Позвонить', lambda c: 'tel:+' + re.sub(r'\D', '', c)),
+    'tg': ('telegram', 'Telegram', 'Написать в&nbsp;Telegram', lambda c: 'https://t.me/' + c.lstrip('@')),
+    'mail': ('mail', 'Почта', 'Ответить на&nbsp;почту', lambda c: 'mailto:' + c),
+    'other': ('chat', 'Другой способ', None, None),
+}
+
+
+def icon(name, size=20):
+    return (f'<img src="{ASSETS}/{name}.png" alt="" width="{size}" height="{size}"'
+            f' style="display:block;width:{size}px;height:{size}px;border:0;">')
+
+
+def icon_tile(name):
+    """Иконка на белой плашке 44×44 с рамкой --accent-border."""
+    return tbl(f'<tr><td width="44" height="44" align="center" valign="middle" style="width:44px;height:44px;'
+               f'vertical-align:middle;{card(WHITE, ACC_BD)}">{icon(name)}</td></tr>', width='44')
+
+
+def chip_from(text):
+    """Чип «От кого»: заливка кобальтом, белый текст капсом."""
+    inner = T(text, 10, 14, WHITE, 700, ls='.16em', upper=True, tag='span', extra='display:block;white-space:nowrap;')
+    return tbl(f'<tr><td bgcolor="{ACC}" style="padding:5px 10px;border-radius:2px;{bg(ACC)}">{inner}</td></tr>', width='auto')
+
+
+def contact_line(ic, label, value, big=False):
+    val = (T(value, 26, 30, N100, font=NUM, cls='num-lg') if big
+           else T(value, 18, 24, N100, 600, extra='word-break:break-word;'))
+    return tbl(f'<tr><td width="44" valign="middle" style="width:44px;vertical-align:middle;">{icon_tile(ic)}</td>'
+               f'<td valign="middle" style="padding-left:16px;vertical-align:middle;">{caption(label, mb=4)}{val}</td></tr>')
+
+
+def from_panel(v):
+    ic, label, btn, href = VIA_MAIL[v['via']]
+    parts = [chip_from('От кого'), spacer(20),
+             contact_line(ic, label, v['contact'], big=v['via'] == 'phone')]
+    if v.get('when'):
+        parts += [spacer(14), contact_line('clock', 'Когда удобно', v['when'])]
+    if btn:
+        parts += [spacer(24), f'<!-- ссылка: {href(v["contact"])} -->', button(btn, href(v['contact']))]
+    return tbl(f'<tr><td class="card-pad" style="padding:24px;">{"".join(parts)}</td></tr>',
+               style=card(ACC_GHOST, ACC_BD), bgc=ACC_GHOST)
+
+
+def event_mini(e):
+    """Мини-карточка мероприятия: аватар события, жанр, название, дата и площадка, места, кнопка на страницу."""
+    avatar = (f'<!-- аватар события: обложка из афиши, 72×72 -->'
+              f'<img src="{ASSETS}/{e["poster"]}" alt="" width="72" height="72"'
+              f' style="display:block;width:72px;height:72px;border:0;border-radius:2px;">')
+    seats = T(ty(e['seats']), 13, 20, N300, extra='margin-top:6px;') if e.get('seats') else ''
+    top = tbl(f'<tr><td width="72" valign="top" style="width:72px;vertical-align:top;">{avatar}</td>'
+              f'<td valign="top" style="padding-left:16px;vertical-align:top;">'
+              f'{caption(e["genre"], mb=6)}{T(ty(e["title"]), 19, 24, N100, font=HEAD, mb=4, cls="ev-title")}'
+              f'{T(e["when"], 13, 20, N400)}{seats}</td></tr>')
+    return tbl(f'<tr><td class="card-pad" style="padding:20px;">{top}{spacer(20)}'
+               f'<!-- ссылка на страницу события -->{button("Перейти на&nbsp;страницу события", e["url"], "ghost", "md")}</td></tr>',
+               style=card(N950, N800), bgc=N950)
+
+
+def assistant_request(v):
+    ic, label, btn, href = VIA_MAIL[v['via']]
+    over = f'Новая заявка&nbsp;&nbsp;·&nbsp;&nbsp;{v["sent"]}'
+    pre = tag('Вне рабочих часов', 'orange') + spacer(16) if v.get('off') else ''
+    body = hero(v['action'], None, over=over, pre=pre)
+    body += comment('ОТ КОГО') + row(from_panel(v), '32px 32px 0', 'pad sec')
+    body += comment('ВОПРОС') + row(caption('Вопрос', mb=8) + T(ty(v['topic']), 20, 26, N100, font=HEAD),
+                                    '32px 32px 0', 'pad sec')
+    if v.get('event'):
+        body += comment('МЕРОПРИЯТИЕ') + row(caption('Откуда пришла заявка', mb=12) + event_mini(v['event']),
+                                             '32px 32px 0', 'pad sec')
+    else:
+        body += comment('СТРАНИЦА') + row(caption('Откуда пришла заявка', mb=8)
+                                          + T(link(v['page'], v.get('url', '#')), 15, 22, N100),
+                                          '32px 32px 0', 'pad sec')
+    body += comment('ПОДСКАЗКА') + row(
+        line(N800) + spacer(24)
+        + T(ty('Отвечать на это письмо не нужно — свяжитесь с гостем выбранным способом.'), 14, 22, N400),
+        '32px 32px 48px', 'pad sec end')
+    foot = (comment('ФУТЕР (внутреннее письмо)')
+            + f'\n<tr>\n  <td bgcolor="{FOOT}" style="{bg(FOOT)}">'
+            + tbl(row(T(ty('Заявка из виджета «Персональный ассистент» на tickettoshow.ru. '
+                           'Письмо отправлено автоматически.'), 12, 18, N500), '24px 32px'),
+                  style='width:100%;max-width:600px;', cls='ew', align='center')
+            + '\n  </td>\n</tr>')
+    return dict(title=f'{v["action"]} · {v["topic"]} — заявка ассистенту', label=eyebrow(f'Заявка&nbsp;№&nbsp;{v["num"]}', tag='span'),
+                body=body, foot=foot, pre=f'{v["topic"]}: {label.lower()}, {v["contact"]}' + (f', {v["when"].lower()}' if v.get('when') else ''))
+
+
+CHERRY = dict(poster='poster-cherry-orchard.png', genre='Театр&nbsp;·&nbsp;12+', title='Вишнёвый сад',
+              when='14&nbsp;мая, 19:00&nbsp;&nbsp;·&nbsp;&nbsp;Театр эстрады',
+              url='https://tickettoshow.ru/', seats='Выбрано на&nbsp;схеме: партер, ряд&nbsp;3, место&nbsp;10')
+ASSISTANT_REQUESTS = [
+    ('01', 'Звонок со&nbsp;схемы зала', dict(num='1042', via='phone', contact='+7 (999) 000-00-00', when='Сегодня после полудня',
+                                             topic='Места для компании', action='Позвонить сегодня после полудня',
+                                             sent='2&nbsp;декабря, 14:08', event=CHERRY)),
+    ('02', 'Telegram с&nbsp;афиши', dict(num='1043', via='tg', contact='@ivan_ivanov', topic='Подобрать спектакль',
+                                         action='Написать в&nbsp;Telegram', sent='2&nbsp;декабря, 16:31',
+                                         page='Афиша', url='https://tickettoshow.ru/')),
+    ('03', 'Почта в&nbsp;антракте', dict(num='1044', via='mail', contact='ivan@example.com', topic='Возврат или обмен',
+                                         action='Ответить на&nbsp;почту утром', sent='2&nbsp;декабря, 23:47', off=True,
+                                         event=dict(CHERRY, seats=None))),
+]
 
 
 if __name__ == '__main__':
@@ -938,3 +1050,9 @@ if __name__ == '__main__':
         ('02', 'За&nbsp;день до&nbsp;события', reminder_tx()),
         ('03', 'На&nbsp;следующее утро после события', after_event()),
     ]))
+    save(os.path.join(EMAILS, 'email-assistant-request.html'),
+         page(*(lambda e: (e['title'], e['label'], e['body'], e['foot'], TX_CSS, e['pre'], 'Заявка с&nbsp;сайта'))(
+             assistant_request(ASSISTANT_REQUESTS[0][2]))))
+    save(os.path.join(EMAILS, 'assistant-requests.html'), showcase(
+        [(n, l, assistant_request(v)) for n, l, v in ASSISTANT_REQUESTS],
+        tagline='Заявка с&nbsp;сайта', title='TTS — заявки персональному ассистенту'))
