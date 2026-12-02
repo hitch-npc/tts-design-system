@@ -77,7 +77,7 @@ HEAD = "'Forum',Georgia,'Times New Roman',serif"                # названи
 NUM = "'Oranienbaum',Georgia,'Times New Roman',serif"           # числа: даты, цены
 
 FONTS = ('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500'
-         '&family=Forum&family=Oranienbaum&family=Manrope:wght@400;500;600;700&display=swap')
+         '&family=Forum&family=Oranienbaum&family=Manrope:wght@400;500;600;700;800&display=swap')
 
 
 # ── Примитивы ──
@@ -201,8 +201,13 @@ def comment(text):
 
 # ── Общие блоки ──
 def header(label, tagline=None):
-    logo = (f'<img class="logo" src="{IMG}/logo-post.png" alt="Ticket to Show" width="128" height="32"'
-            f' style="display:block;width:128px;height:32px;border:0;">')
+    """tagline — строка под логотипом или пара (логотип, подпись) в готовой вёрстке."""
+    if isinstance(tagline, tuple):
+        logo = ''.join(tagline)
+        tagline = None
+    else:
+        logo = (f'<img class="logo" src="{IMG}/logo-post.png" alt="Ticket to Show" width="128" height="32"'
+                f' style="display:block;width:128px;height:32px;border:0;">')
     if tagline:
         logo += T(tagline, 10, 14, N500, 500, ls='.14em', upper=True, extra='margin-top:12px;')
     inner = tbl(f'<tr><td valign="middle" style="vertical-align:middle;">{logo}</td>'
@@ -924,7 +929,25 @@ def showcase(items, tagline=TAGLINE, title='TTS — Email templates'):
 # ════════════════════════════════════════════════════════════════════
 # Иконки и аватар лежат в репозитории (GitHub Pages); в проде — на tickettoshow.ru/assets
 ASSETS = 'https://hitch-npc.github.io/tts-design-system/emails/img/assistant'
-ACC_BD = '#B8C9F0'   # --accent-border светлой темы
+# Плашка «От кого»: --accent-ghost со свечением в цветах блоба (--blob-core справа сверху, --blob-mid слева снизу),
+# рамка серая --n800. Рамка, как в card(), нарисована фоном: последний слой — цвет рамки на border-box.
+PANEL = ('border:1px solid transparent;border-radius:2px;background-color:#EAF0FF;'
+         'background-image:radial-gradient(120% 160% at 100% 0%,rgba(191,208,238,.8) 0%,rgba(234,240,255,0) 55%),'
+         'radial-gradient(90% 130% at 0% 100%,rgba(229,218,239,.85) 0%,rgba(234,240,255,0) 60%),'
+         'linear-gradient(#EAF0FF,#EAF0FF),linear-gradient(#E2E1DA,#E2E1DA);'
+         'background-origin:border-box;background-clip:padding-box,padding-box,padding-box,border-box;')
+
+
+def sales_header():
+    """Логотип приглушён (--n300, отрисован из tts-logo.svg) и бейдж отдела SALES: заливка --n100,
+    текст цветом фона письма — буквы как вырез. Та же форма, что у чипа «От кого»."""
+    logo = (f'<img class="logo" src="{ASSETS}/logo-ink.png" alt="Ticket to Show" width="128" height="37"'
+            f' style="display:block;width:128px;height:37px;border:0;">')
+    inner = T('Sales', 11, 14, INK, 800, ls='.32em', upper=True, tag='span', extra='display:block;white-space:nowrap;')
+    badge = tbl(f'<tr><td bgcolor="{N100}" style="padding:6px 8px 6px 12px;border-radius:2px;{bg(N100)}">{inner}</td></tr>',
+                width='auto')
+    return (tbl(f'<tr><td valign="middle" style="vertical-align:middle;">{logo}</td>'
+                f'<td valign="middle" style="padding-left:20px;vertical-align:middle;">{badge}</td></tr>', width='auto'), '')
 
 VIA_MAIL = {   # способ связи: иконка, подпись, кнопка, ссылка
     'phone': ('phone', 'Звонок', 'Позвонить', lambda c: 'tel:+' + re.sub(r'\D', '', c)),
@@ -942,7 +965,7 @@ def icon(name, size=20):
 def icon_tile(name):
     """Иконка на белой плашке 44×44 с рамкой --accent-border."""
     return tbl(f'<tr><td width="44" height="44" align="center" valign="middle" style="width:44px;height:44px;'
-               f'vertical-align:middle;{card(WHITE, ACC_BD)}">{icon(name)}</td></tr>', width='44')
+               f'vertical-align:middle;{card(WHITE, N800)}">{icon(name)}</td></tr>', width='44')
 
 
 def chip_from(text):
@@ -967,7 +990,7 @@ def from_panel(v):
     if btn:
         parts += [spacer(24), f'<!-- ссылка: {href(v["contact"])} -->', button(btn, href(v['contact']))]
     return tbl(f'<tr><td class="card-pad" style="padding:24px;">{"".join(parts)}</td></tr>',
-               style=card(ACC_GHOST, ACC_BD), bgc=ACC_GHOST)
+               style=PANEL, bgc=ACC_GHOST)
 
 
 def event_mini(e):
@@ -987,7 +1010,8 @@ def event_mini(e):
 
 def assistant_request(v):
     ic, label, btn, href = VIA_MAIL[v['via']]
-    over = f'Новая заявка&nbsp;&nbsp;·&nbsp;&nbsp;{v["sent"]}'
+    over = (f'<span style="color:{TAGS["green"][1]};">Новая заявка</span>'   # зелёным текстом, без плашки
+            f'<span style="color:{N500};">&nbsp;&nbsp;·&nbsp;&nbsp;{v["sent"]}</span>')
     pre = tag('Вне рабочих часов', 'orange') + spacer(16) if v.get('off') else ''
     body = hero(v['action'], None, over=over, pre=pre)
     body += comment('ОТ КОГО') + row(from_panel(v), '32px 32px 0', 'pad sec')
@@ -1010,7 +1034,7 @@ def assistant_request(v):
                            'Письмо отправлено автоматически.'), 12, 18, N500), '24px 32px'),
                   style='width:100%;max-width:600px;', cls='ew', align='center')
             + '\n  </td>\n</tr>')
-    return dict(title=f'{v["action"]} · {v["topic"]} — заявка ассистенту', label=eyebrow(f'Заявка&nbsp;№&nbsp;{v["num"]}', tag='span'),
+    return dict(title=f'{v["action"]} · {v["topic"]} — заявка ассистенту', label=T(f'Заявка&nbsp;№&nbsp;{v["num"]}', 10, 14, N500, 600, ls='.22em', upper=True, tag='span'),
                 body=body, foot=foot, pre=f'{v["topic"]}: {label.lower()}, {v["contact"]}' + (f', {v["when"].lower()}' if v.get('when') else ''))
 
 
@@ -1051,8 +1075,8 @@ if __name__ == '__main__':
         ('03', 'На&nbsp;следующее утро после события', after_event()),
     ]))
     save(os.path.join(EMAILS, 'email-assistant-request.html'),
-         page(*(lambda e: (e['title'], e['label'], e['body'], e['foot'], TX_CSS, e['pre'], 'Заявка с&nbsp;сайта'))(
+         page(*(lambda e: (e['title'], e['label'], e['body'], e['foot'], TX_CSS, e['pre'], sales_header()))(
              assistant_request(ASSISTANT_REQUESTS[0][2]))))
     save(os.path.join(EMAILS, 'assistant-requests.html'), showcase(
         [(n, l, assistant_request(v)) for n, l, v in ASSISTANT_REQUESTS],
-        tagline='Заявка с&nbsp;сайта', title='TTS — заявки персональному ассистенту'))
+        tagline=sales_header(), title='TTS — заявки персональному ассистенту'))
