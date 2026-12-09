@@ -243,8 +243,25 @@ def event_h(title, meta, kind, size=56, cls_thumb=''):
 SOCIALS = [('tg-post.png', 'Telegram', 18, 13), ('tt-post.png', 'TikTok', 18, 18), ('yt-post.png', 'YouTube', 18, 18)]
 
 
+def rampa():
+    """Разделитель «Рампа» над футером (как .footer-top-line ядра): линия — кобальт и фиолетовый к краям,
+    приглушённая сердцевина по центру; свечение только вверх. Почтовикам без градиентов остаются
+    фон страницы и ровная линия --foot-line."""
+    core = '39,97,247' if THEME == 'dark' else '2,60,211'   # 18 % --n100 в кобальт
+    glow = (f'radial-gradient(30% 90% at 43% 100%,rgba(0,71,255,.11) 0%,rgba(0,71,255,0) 70%),'
+            f'radial-gradient(24% 75% at 60% 100%,rgba(139,92,246,.11) 0%,rgba(139,92,246,0) 70%),'
+            f'radial-gradient(44% 60% at 52% 100%,rgba(0,71,255,.07) 0%,rgba(0,71,255,0) 75%)')
+    line_g = (f'linear-gradient(90deg,rgba(0,71,255,0) 0%,rgba(0,71,255,.18) 20%,rgba(139,92,246,.36) 37%,'
+              f'rgba({core},.8) 50%,rgba(139,92,246,.32) 64%,rgba(0,71,255,.14) 82%,rgba(0,71,255,0) 100%)')
+    return (f'\n      <!-- «Рампа»: свечение вверх и линия -->'
+            f'\n      <div style="height:40px;line-height:40px;font-size:0;background-color:{INK};'
+            f'background-image:{glow};">&nbsp;</div>'
+            f'\n      <div style="height:1px;line-height:1px;font-size:0;background-color:{FOOT_LINE};'
+            f'background-image:{line_g};">&nbsp;</div>')
+
+
 def footer(extra_link=None, unsub='Отписаться'):
-    """Футер R14: темнее страницы, сверху кобальтовая линия с растворением."""
+    """Футер R14: темнее страницы, сверху разделитель «Рампа»."""
     icons = ''.join(
         f'<td style="padding-right:8px;"><a href="#" target="_blank" style="display:block;text-decoration:none;">'
         + tbl(f'<tr><td width="36" height="36" align="center" valign="middle" style="width:36px;height:36px;'
@@ -259,10 +276,8 @@ def footer(extra_link=None, unsub='Отписаться'):
     copy = T('©&nbsp;2026 Ticket To&nbsp;Show&nbsp;&nbsp;·&nbsp;&nbsp;' + link(unsub, color=N500, line=N700),
              11, 16, N600)
     inner = (
-        f'\n      <!-- линия кобальтом с растворением -->'
-        f'\n      <div style="height:1px;line-height:1px;font-size:0;background-color:{FOOT_LINE};'
-        f'background-image:linear-gradient(90deg,{ACC} 0%,rgba(0,71,255,0) 55%);">&nbsp;</div>'
-        f'\n      ' + tbl(
+        rampa()
+        + '\n      ' + tbl(
             row(team + ref, '32px 32px 0', 'pad foot')
             + row(tbl(f'<tr>{icons}</tr>', width='auto'), '20px 32px 24px')
             + row(line(FOOT_LINE), '0 32px')
@@ -754,6 +769,18 @@ def wallet(label):
         f'{T(link("Скачать билет/ы&nbsp;(PDF)&nbsp;↓"), 13, 20, N100, 500)}')
 
 
+def refund_card():
+    """Возврат: карточка как у Telegram, но тише — контурная кнопка с кобальтовой рамкой,
+    чтобы не спорить с кнопками Wallet и заливной «Присоединиться»."""
+    text = (T('Планы изменились?', 20, 26, N100, font=HEAD, mb=6)
+            + T(ty('Билет можно вернуть в&nbsp;личном кабинете, в&nbsp;разделе «Мои возвраты».'), 13, 20, N400))
+    btn = '<!-- ссылка на «Мои возвраты» в профиле -->' + button('Вернуть билет', kind='ghost-accent', size='md')
+    return tbl(f'<tr><td class="card-pad" style="padding:24px 28px;">' + tbl(
+        f'<tr><td class="wallet" valign="middle" style="vertical-align:middle;">{text}</td>'
+        f'<td class="wallet" width="196" valign="middle" style="width:196px;vertical-align:middle;padding-left:20px;">'
+        f'{btn}</td></tr>') + '</td></tr>', style=card(N950, N800), bgc=N950)
+
+
 def tg_card():
     icon = tbl(f'<tr><td width="40" height="40" align="center" valign="middle" style="width:40px;height:40px;'
                f'text-align:center;vertical-align:middle;{card(N900, N800)}">'
@@ -769,7 +796,7 @@ def tg_card():
 
 
 def footer_tx(reason=True):
-    """Футер светлой темы: фон --n900, сверху кобальтовая линия; соцсети ссылками, дисклеймер Instagram."""
+    """Футер светлой темы: фон --n900, сверху разделитель «Рампа»; соцсети ссылками, дисклеймер Instagram."""
     logo = (f'<img src="{IMG}/logo-post.png" alt="Ticket to Show" width="96" height="24"'
             f' style="display:block;width:96px;height:24px;border:0;">')
     socials = '&nbsp;&nbsp;·&nbsp;&nbsp;'.join(link(n, color=N300, line=N700) for n in ('Telegram', 'Instagram', 'VK'))
@@ -784,10 +811,8 @@ def footer_tx(reason=True):
     disclaimer = ('Instagram&nbsp;— продукт компании Meta, признанной экстремистской организацией '
                   'и&nbsp;запрещённой в&nbsp;России.')
     inner = (
-        f'\n      <!-- линия кобальтом с растворением -->'
-        f'\n      <div style="height:1px;line-height:1px;font-size:0;background-color:{FOOT_LINE};'
-        f'background-image:linear-gradient(90deg,{ACC} 0%,rgba(0,71,255,0) 55%);">&nbsp;</div>'
-        f'\n      ' + tbl(
+        rampa()
+        + '\n      ' + tbl(
             row(top, '32px 32px 0', 'pad foot')
             + row(T(about, 12, 18, N500), '16px 32px 0')
             + row(line(FOOT_LINE), '20px 32px 0')
@@ -810,6 +835,7 @@ def payment():
         price_card('TTS&nbsp;·&nbsp;FRIEND10', '7&nbsp;000&nbsp;₽', '&minus;700&nbsp;₽', '6&nbsp;300&nbsp;₽'),
         '12px 32px 0')
     body += comment('WALLET') + row(wallet('Добавить билет'), '32px 32px 0', 'pad sec')
+    body += comment('ВОЗВРАТ') + row(refund_card(), '24px 32px 0', 'pad sec')
     body += comment('ПЕРЕД СПЕКТАКЛЕМ') + row(
         line(N800) + spacer(32) + T('Перед спектаклем', 20, 26, N100, font=HEAD, mb=12)
         + para('Рекомендуем прийти за 30–60 минут до начала — чтобы насладиться буфетом, спокойно пройти в зал и занять места.', mb=14)
