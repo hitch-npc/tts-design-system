@@ -1,0 +1,107 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Связки знака</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0D0D0D;--n100:#D6D6D2;--ivory:#F5F4EE;--accent:#0047FF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#E8E7E1;color:var(--ink);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding:48px;width:1600px}
+h2{font-family:'Cormorant Garamond';font-weight:600;font-size:40px;margin:0 0 6px}
+.note{font-size:16px;color:#444;margin-bottom:20px;max-width:1100px;line-height:1.5}
+.lb{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+/* матрица */
+.mx{display:grid;grid-template-columns:120px repeat(3,1fr);gap:2px;margin-bottom:48px;background:#ccc}
+.mx>div{background:var(--ivory);padding:18px 20px;display:flex;align-items:center}
+.mx .pick{outline:3px solid var(--accent);outline-offset:-3px}
+.wm{font-family:'Cormorant Garamond';text-transform:uppercase;white-space:nowrap;line-height:1}
+/* связки */
+.L{display:inline-flex;align-items:center;color:currentColor}
+.L svg{flex:none;fill:currentColor}
+.L .wm{font-weight:600;letter-spacing:.14em;margin-right:-.14em}
+.L.inline svg{height:1.05em;width:1.05em;margin-right:.42em}
+.L.wrap svg{height:1.72em;width:1.72em;margin-right:.42em}
+.L.wrap .wm{line-height:.98}
+.L.top{flex-direction:column}
+.L.top svg{height:1.9em;width:1.9em;margin-bottom:.32em}
+.rows{display:grid;grid-template-columns:220px repeat(3,minmax(0,1fr));gap:2px;background:#ccc;margin-bottom:12px}
+.rows>div{background:var(--ivory);padding:22px;display:flex;align-items:center;justify-content:center;min-height:120px;position:relative;overflow:hidden}
+.rows>.h{justify-content:flex-start;align-items:flex-start;flex-direction:column;gap:6px;font-size:15px;line-height:1.45}
+.rows .ink{background:var(--ink);color:var(--n100)}
+.rows .meas{position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:600;letter-spacing:.06em;opacity:.55}
+.hdr{width:100%;height:64px;border-bottom:1px solid #00000022;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.hdr i{font-style:normal;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.verdict>div{background:var(--ivory);padding:24px;font-size:15px;line-height:1.55}
+.verdict b{font-family:'Cormorant Garamond';font-size:28px;font-weight:600;display:block;margin-bottom:8px}
+.score{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+.rows .box{outline:1px dashed currentColor;outline-offset:0;display:flex;align-items:center;justify-content:center;opacity:1}
+.rows .box .slot{display:flex}
+.rows .best{box-shadow:inset 0 0 0 3px var(--accent)}
+.rows .best .meas{opacity:1}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="tc" viewBox="16 8 68 84"><path fill-rule="evenodd" d="M16 8H84V38A7 7 0 0 0 84 52V82L75.5 92L67 82L58.5 92L50 82L41.5 92L33 82L24.5 92L16 82V52A7 7 0 0 0 16 38Z M37 36A13 13 0 1 0 63 36A13 13 0 1 0 37 36Z"/></symbol>
+</defs></svg>
+
+<h2>1. Толщина и разрядка</h2>
+<p class="note">Капс Cormorant при 500 и разрядке меньше .1em слипается и теряет засечки в мелком размере. При 700 тонкие штрихи и толстые слишком расходятся — знак тяжелеет. Выбор: <b>600 и .14em</b> — штрихи держатся на 14 px, слова читаются отдельно без пустот.</p>
+<div class="mx" id="mx"></div>
+
+<h2>2. Три раскладки на одинаковых местах</h2>
+<p class="note">У каждого места своя рамка (пунктир) — ширина и высота, которые под логотип там реально есть. Связка вписана в рамку целиком, ниже — высота заглавных, которая получилась. Чем крупнее заглавные в той же рамке, тем лучше читается. Синим — лучший результат в строке.</p>
+<div class="rows" id="rows"></div>
+
+<div class="verdict">
+  <div><b>В линию, знак слева</b>Выигрывает только там, где место низкое и широкое: в шапке сайта заглавные 19,6 px против 11,6 у раскладки с переносом и 7 у знака сверху. В шапке письма — вровень с переносом. Шапка, футер, письма, полоса на билете — сюда.<div class="score">Основная · горизонтальные места</div></div>
+  <div><b>С переносом, знак слева</b>Выигрывает во всех местах, кроме узких полос: угол поста 23 px против 16, квадрат 13,4 против 8,7, заставка 50 против 37. Строки «TICKET / TO SHOW» почти равной длины, блок ровный. Посты, плашки партнёров, мерч, заставка.<div class="score">Вторая · компактные и квадратные места</div></div>
+  <div><b>В линию, знак сверху</b>Не выигрывает ни в одной рамке: длинная строка плюс знак сверху дают самые мелкие буквы. Оправдана только когда главное — сам персонаж, а название вторично: первый кадр анимации, наклейка, стикерпак.<div class="score">Не нужна как связка · только для персонажа</div></div>
+</div>
+<script>
+var TXT='Ticket to Show';
+var mx=document.getElementById('mx'),h='<div class="lb">вес / разрядка</div>';
+['.06em','.14em','.2em'].forEach(function(t){h+='<div class="lb">'+t+'</div>'});
+[500,600,700].forEach(function(w){
+  h+='<div class="lb">'+w+'</div>';
+  ['.06em','.14em','.2em'].forEach(function(t){
+    h+='<div class="'+(w===600&&t==='.14em'?'pick':'')+'"><div style="display:flex;flex-direction:column;gap:10px"><span class="wm" style="font-weight:'+w+';letter-spacing:'+t+';font-size:40px">'+TXT+'</span><span class="wm" style="font-weight:'+w+';letter-spacing:'+t+';font-size:14px">'+TXT+'</span></div></div>';
+  });
+});
+mx.innerHTML=h;
+
+function lock(kind){
+  var wm = kind==='wrap' ? '<span class="wm">Ticket<br>to Show</span>' : '<span class="wm">'+TXT+'</span>';
+  return '<span class="L '+kind+'"><svg viewBox="16 8 68 84"><use href="#tc"/></svg>'+wm+'</span>';
+}
+var places=[
+  ['Шапка сайта','рамка 360 × 36',360,36,''],
+  ['Шапка письма','рамка 280 × 48',280,48,'ink'],
+  ['Угол поста 1080','рамка 300 × 72',300,72,''],
+  ['Квадрат: плашка партнёра, мерч','рамка 160 × 160',160,160,''],
+  ['Заставка видео','рамка 600 × 400',600,400,'ink']
+];
+var kinds=['inline','wrap','top'];
+var r='<div class="h lb">Место</div><div class="h lb">В линию, знак слева</div><div class="h lb">С переносом, знак слева</div><div class="h lb">В линию, знак сверху</div>';
+places.forEach(function(p){
+  r+='<div class="h"><b>'+p[0]+'</b><span>'+p[1]+'</span></div>';
+  kinds.forEach(function(k){
+    var sc=p[3]>200?.5:1;
+    r+='<div class="'+p[4]+'" data-w="'+p[2]+'" data-h="'+p[3]+'" data-k="'+k+'"><div class="box" style="width:'+p[2]*sc+'px;height:'+p[3]*sc+'px"><span class="slot"></span></div><span class="meas"></span></div>';
+  });
+});
+var rows=document.getElementById('rows');rows.innerHTML=r;
+document.fonts.ready.then(function(){
+  var cells=[].slice.call(rows.querySelectorAll('[data-k]'));
+  cells.forEach(function(c){
+    var W=+c.dataset.w, H=+c.dataset.h, sc=H>200?.5:1, slot=c.querySelector('.slot');
+    slot.innerHTML=lock(c.dataset.k); var el=slot.firstChild;
+    el.style.fontSize='100px'; var b=el.getBoundingClientRect();
+    var fs=100*Math.min(W/b.width,H/b.height); el.style.fontSize=(fs*sc)+'px';
+    c.dataset.cap=(fs*.63).toFixed(1);
+    c.querySelector('.meas').textContent='заглавные '+c.dataset.cap+' px'+(sc<1?' (показано в 1/2)':'');
+  });
+  for(var i=0;i<cells.length;i+=3){
+    var g=cells.slice(i,i+3), best=g.reduce(function(a,b){return +b.dataset.cap>+a.dataset.cap?b:a});
+    best.classList.add('best');
+  }
+});
+</script>
+</body></html>

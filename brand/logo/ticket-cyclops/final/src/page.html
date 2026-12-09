@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Знак TTS — финал</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Oranienbaum&family=Forum&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>/*CSS*/</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="t-eyebrow">TTS · Ticket to Show · новый знак</div>
+  <div class="top-r t-caption">Финал · 2 ноября 2026</div>
+</header>
+
+<section class="hero wrap">
+  <div class="hero-stage" id="hero"></div>
+  <h1 class="t-display">Билет, который смотрит на&nbsp;сцену</h1>
+  <p class="lead">129 вариантов, 10 раундов оценок и совет из шести ролей. Итог — три знака: мастер-знак с силуэтом из эскиза владельца, «Корешок» по его референсу и запасной «Портал».
+    У каждого — доведённый вектор, связки с надписью, движение, паттерн и проверка в айдентике.</p>
+  <div class="stats">
+    <div><b>129</b><span>вариантов</span></div>
+    <div><b>10</b><span>раундов оценок</span></div>
+    <div><b>6</b><span>ролей в совете</span></div>
+    <div><b>3</b><span>финалиста</span></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="rank-sec">
+  <div class="t-eyebrow">Итог</div>
+  <h2 class="t-h1">Финалисты</h2>
+  <div class="rank" id="rank"></div>
+  <div class="council">
+    <div class="council-col">
+      <h3 class="t-h3">В чём сошёлся совет</h3>
+      <ul class="list">
+        <li>Главный знак — билет без ног: так считают пятеро из шести. Он держится на 16 px, внушает доверие при оплате и далёк от Dice.</li>
+        <li>Ноги — поведение, а не лицо: только в движении, стикерах и SMM. Ходьбу не анимировать.</li>
+        <li>Зубцы крупнее и реже: 4–5 на торец вместо 6–8. Характер держит глаз — моргание и взгляд.</li>
+        <li>Перфорация — часть характера: линия отрыва держит смысл билета даже без зубцов.</li>
+      </ul>
+    </div>
+    <div class="council-col">
+      <h3 class="t-h3">Где спорили</h3>
+      <ul class="list">
+        <li>Надпись: Manrope капсом — у инвестора, гендиректора и инженера; засечки — у арт-директора, дизайнера и маркетолога. Решение — ниже, в разделе «Надпись».</li>
+        <li>Второй знак: «Ступни» против «Портала». В финале остался «Портал».</li>
+      </ul>
+      <h3 class="t-h3">После совета</h3>
+      <ul class="list">
+        <li>«Надрыв» и «Ступни» сняты. «Билет» получил силуэт из эскиза владельца: прямые углы и круглые вырезы вместо зубцов. «Корешок» добавлен по референсу владельца — совет его не оценивал.</li>
+      </ul>
+      <p class="muted small">Полный отчёт совета — docs/council/council-report-logo-20261102-ru.html.</p>
+    </div>
+  </div>
+</section>
+
+<div id="marks"></div>
+
+<section class="wrap sec" id="wordmark">
+  <div class="t-eyebrow">Надпись</div>
+  <h2 class="t-h1">TICKET TO SHOW антиквой</h2>
+  <div class="two">
+    <div>
+      <p class="lead">Cormorant Garamond Medium, прописные, разрядка .1em, в кривых. Тот же шрифт, что у названий спектаклей
+        на афише и в SMM: логотип звучит голосом афиши, а не интерфейса.</p>
+      <ul class="list">
+        <li><b>Не кнопка.</b> Manrope Bold капсом с разрядкой .16em — это стиль кнопок системы. В шапке такой логотип становится ещё одной кнопкой рядом с «Купить» — сравнение справа.</li>
+        <li><b>Не Dice.</b> Жирный гротеск прописными — почерк Dice и большинства сервисов. Антиква прописными отличает сразу.</li>
+        <li><b>Авангард и классика.</b> Плоский наивный знак рядом с классической антиквой — контраст, которого нет у конкурентов.</li>
+        <li><b>Концерты тоже.</b> Засечки не сужают бренд до театра: Cormorant уже несёт концерты и шоу в редизайне и SMM.</li>
+      </ul>
+    </div>
+    <div class="cmp" id="cmp"></div>
+  </div>
+  <div class="spec" id="spec"></div>
+  <div class="rules">
+    <div><b>Строка</b><span>Высота прописных — 28 % высоты знака. Знак смотрит на надпись: центр прописных стоит на линии глаза.</span></div>
+    <div><b>Две строки</b><span>«TICKET TO / SHOW» — как у нынешнего логотипа. Прописные — 22 % высоты знака.</span></div>
+    <div><b>Столбик</b><span>Знак над надписью — постеры, мерч, экран загрузки.</span></div>
+    <div><b>Минимум</b><span>Ниже 10 px высоты прописных надпись не ставится — остаётся знак. Термопечать и вышивка — по пробе.</span></div>
+    <div><b>Без разделителя</b><span>Вертикальной черты нынешнего логотипа нет: отступ от знака до надписи — 30 % высоты знака.</span></div>
+    <div><b>Запасной</b><span>Manrope Bold капсом — если надпись в термопечати не держится. Связки собраны для обоих шрифтов.</span></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="identity">
+  <div class="t-eyebrow">Айдентика</div>
+  <h2 class="t-h1">Один знак — везде</h2>
+  <p class="lead">Переключите знак: сайт, приложение, билеты, соцсети, письма и мерч пересоберутся с ним.</p>
+  <div class="chips" id="chips"></div>
+  <div class="mocks" id="mocks"></div>
+</section>
+
+<section class="wrap sec" id="color">
+  <div class="t-eyebrow">Цвет</div>
+  <h2 class="t-h1">Цвет знака</h2>
+  <div class="swatches" id="swatches"></div>
+  <ul class="list narrow">
+    <li>Кобальт — не цвет знака: в системе он только у интерактива и статусов. Иконка приложения — графит со светлым знаком.</li>
+    <li>Свечение жанра живёт за знаком в SMM и в паттернах, сам знак всегда плоский и одноцветный.</li>
+    <li>Один файл на все случаи: знак собран одним контуром, цвет задаётся заливкой.</li>
+  </ul>
+</section>
+
+<section class="wrap sec" id="law">
+  <div class="t-eyebrow">Риски</div>
+  <h2 class="t-h1">Что проверить до запуска</h2>
+  <div class="risks">
+    <div><b>Товарный знак</b><span>Силуэт билета описателен для билетного сервиса — охрану даёт глаз и фирменный вырез. Глаз-миндалина близок к глазу CBS: нужен поиск по Венскому коду 02.09.01 в классах 9, 35, 41.</span></div>
+    <div><b>Русский язык</b><span>С 1 марта 2026 латиница в информации для покупателя без русского дубля допустима как зарегистрированный товарный знак. Надпись TICKET TO SHOW регистрировать вместе со знаком или готовить вариант кириллицей — проверить с юристом.</span></div>
+    <div><b>Название в сторах</b><span>«TTS» в App Store занято приложениями синтеза речи — в сторах только «Ticket to Show».</span></div>
+    <div><b>Тест на людях</b><span>Пять человек вне команды, знак 40 px, полсекунды: «что это?». Если «билет» скажут меньше половины — смысл несёт надпись.</span></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="next">
+  <div class="t-eyebrow">Дальше</div>
+  <h2 class="t-h1">Порядок перехода</h2>
+  <ol class="steps">
+    <li><b>Выбор.</b> Утвердить мастер-знак и надпись.</li>
+    <li><b>Поиск.</b> Предварительный поиск по словесному и изобразительному знаку.</li>
+    <li><b>Перенос.</b> tts-logo.svg, шапки сайта и редизайна, письма, билеты, Figma, Telegram-эмодзи.</li>
+    <li><b>Движение.</b> Моргание и взгляд на сайте, лоадер, реакции.</li>
+  </ol>
+  <div class="files">
+    <div class="t-caption">Файлы · папка svg/</div>
+    <div id="files"></div>
+  </div>
+</section>
+
+<footer class="wrap foot t-caption">TTS · Ticket to Show · знак, финал</footer>
+
+<script>
+/*CORE*/
+/*WM*/
+/*PAGE*/
+</script>
+</body>
+</html>

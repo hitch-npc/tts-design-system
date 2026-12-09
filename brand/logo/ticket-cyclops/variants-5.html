@@ -1,0 +1,163 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Значок, раунд 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0D0D0D;--n100:#D6D6D2;--paper:#F5F4EE;--accent:#0047FF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#FFFFFF;color:var(--ink);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding:48px 48px 120px;width:1600px}
+h2{font-family:'Cormorant Garamond';font-weight:600;font-size:40px;margin-bottom:6px}
+.note{font-size:16px;color:#444;margin-bottom:22px;max-width:1150px;line-height:1.5}
+.r2{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.r2 figure{background:var(--paper);width:132px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.r2 svg{width:72px;height:72px}
+.r2 figcaption{font-size:12px;font-weight:600;text-align:center;line-height:1.35}
+.r2 figcaption span{display:block;font-family:'Cormorant Garamond';font-size:26px;line-height:1}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:52px}
+.rules div{background:var(--paper);padding:16px 18px;font-size:14px;line-height:1.5}
+.rules b{display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--paper);display:flex;flex-direction:column;position:relative;transition:box-shadow .2s}
+.card.liked{box-shadow:0 0 0 3px var(--accent)}
+.card.ref{background:#ECEBE4}
+.big{height:220px;display:flex;align-items:center;justify-content:center}
+.big svg{width:150px;height:150px}
+.meta{padding:14px 16px 12px}
+.meta b{font-family:'Cormorant Garamond';font-weight:600;font-size:24px;display:block;line-height:1.1}
+.meta p{font-size:13px;line-height:1.45;color:#444;margin-top:6px;min-height:57px}
+.sizes{display:flex;align-items:center;gap:14px;margin-top:10px}
+.av{border-radius:50%;background:var(--ink);color:var(--n100);display:flex;align-items:center;justify-content:center}
+.av svg{width:66%;height:66%}
+.fav svg{width:16px;height:16px;display:block}
+.lk{display:flex;align-items:center;margin-top:14px;font-size:18px}
+.lk svg{height:1.05em;margin-right:.42em;flex:none}
+.lk span{font-family:'Cormorant Garamond';font-weight:600;letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.55}
+.from{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--accent);margin-left:8px}
+.rate{border-top:1px solid #0D0D0D14;padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.like{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;user-select:none}
+.like input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid #0D0D0D66;border-radius:2px;display:grid;place-content:center;cursor:pointer;margin:0}
+.like input:checked{background:var(--accent);border-color:var(--accent)}
+.like input:checked::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.like input:focus-visible,.pts button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pts{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.pts button{height:26px;border:1px solid #0D0D0D26;background:#fff;border-radius:2px;font:600 12px/1 'Manrope',sans-serif;color:#0D0D0D99;cursor:pointer;padding:0}
+.pts button:hover{border-color:var(--accent);color:#0D0D0D}
+.pts button.on{background:#EAF0FF;border-color:var(--accent);color:#0D0D0D}
+.pts button.top{background:var(--accent);border-color:var(--accent);color:#fff}
+.out{position:fixed;left:48px;right:48px;bottom:68px;z-index:11;background:#fff;border:1px solid #0D0D0D40;padding:8px}.out textarea{width:100%;font:14px/1.5 Manrope,sans-serif;border:0;resize:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--n100);padding:14px 48px;display:flex;align-items:center;gap:24px;font-size:14px;z-index:10}
+body.rough .big svg,body.rough .av svg{filter:url(#rough)}
+.bar label{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.bar .sum{flex:1;line-height:1.5}
+.bar .sum b{color:#fff;font-weight:600}
+.bar button{height:38px;padding:0 18px;border-radius:2px;font:700 11px/1 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.bar .cp{background:var(--accent);color:#fff;border:0}
+.bar .rs{background:none;color:var(--n100);border:1px solid #4A4A48;font-weight:600}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+
+<h2>Что взято из прошлых раундов</h2>
+<p class="note">Отмечены: 4 · 26 · 32 · 37 · 41 — тела билета для персонажа; «План зала» (56) остаётся в запасе.</p>
+<div class="rules">
+  <div><b>Что сохраняем</b>Один плоский знак, одна заливка, отверстие-«глаз» как узнаваемая деталь.</div>
+  <div><b>Что меняем</b>Уходим от билета: форма берётся из театра, сцены, света и взгляда.</div>
+  <div><b>Связь с лого</b>Текущий логотип TTS уже строится на глазе — часть вариантов продолжает эту линию.</div>
+  <div><b>Проверка</b>Аватарка 44 и 24 px, вкладка 16 px и связка с названием в линию — как раньше.</div>
+</div>
+
+<h2>Раунд 5: билет-персонаж</h2>
+<p class="note">Референс — логотип Dice: знак с глазами и ногами, взгляд вбок, наклон, живая линия. Берём приёмы, форму оставляем свою — билет с зубчиками из «С двух концов». Переключатель «Рукописный край» внизу показывает, как знак выглядит с неровной линией (в векторе её надо будет отрисовать).</p>
+<div class="grid" id="grid"></div>
+<div class="out" id="out" hidden><textarea readonly rows="6"></textarea></div>
+<div class="bar"><div class="sum" id="sum"></div><label><input type="checkbox" id="rf"> Рукописный край</label><button type="button" class="rs">Сбросить</button><button type="button" class="cp">Скопировать оценки</button></div>
+
+<script>
+function circ(cx,cy,r){return 'M'+(cx-r)+' '+cy+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0Z'}
+// зубчатый край от A до B: n зубцов глубиной d наружу (px,py); углы — впадины
+function zig(ax,ay,bx,by,n,d,px,py){var s='';for(var i=1;i<2*n;i++){var t=i/(2*n),x=ax+(bx-ax)*t,y=ay+(by-ay)*t;if(i%2){x+=px*d;y+=py*d}s+='L'+x.toFixed(2)+' '+y.toFixed(2)}return s+'L'+bx+' '+by}
+// то же, но углы — вершины зубцов: край стыкуется с обычным краем соседнего билета
+function zigT(ax,ay,bx,by,n,d,px,py){var s='';for(var i=0;i<=2*n;i++){var t=i/(2*n),x=ax+(bx-ax)*t,y=ay+(by-ay)*t;if(i%2===0){x+=px*d;y+=py*d}s+='L'+x.toFixed(2)+' '+y.toFixed(2)}return s}
+
+function eye(cx,cy,w,h,px,py,pr){return 'M'+(cx-w)+' '+cy+'Q'+cx+' '+(cy-h)+' '+(cx+w)+' '+cy+'Q'+cx+' '+(cy+h)+' '+(cx-w)+' '+cy+'Z'+circ(cx+px,cy+py,pr)}
+var B26='M22 8'+zig(22,8,78,8,5,4,0,-1)+'V56'+zig(78,56,22,56,5,4,0,1)+'Z';
+var B32='M12 12'+zig(12,12,88,12,7,4,0,-1)+'V52'+zig(88,52,12,52,7,4,0,1)+'Z';
+var B41='M18 8H82V52'+zig(82,52,18,52,6,4,0,1)+'Z';
+var LS=[['M32 54H42V84H54V92H32Z'],['M58 54H68V84H80V92H58Z']];
+var LW=[['M30 54H40L30 84H42V92H22V84Z'],['M60 54H70L82 86H92V93H72V86Z']];
+var LK=[['M34 54H43V76L54 82L50 90L34 84Z'],['M58 54H67V86H78V93H58Z']];
+var V=[
+ {id:65,n:'Ходячий билет',f:'персонаж',t:'Билет, один большой глаз и две ноги. Просто и устойчиво.',p:[[B26+circ(50,32,13)+circ(52,31,6)]].concat(LS)},
+ {id:66,n:'Два глаза вбок',f:'взгляд',t:'Два глаза смотрят вверх и вправо — тот самый приём из Dice, но в билете с зубчиком.',p:[[B26+eye(37,28,10,10,3,-1,3.4)+eye(63,28,10,10,3,-1,3.4)]].concat(LS)},
+ {id:67,n:'Шагает',f:'движение',t:'Ноги в шаге, один глаз смотрит вперёд. Идёт к шоу.',p:[[B26+eye(50,30,16,14,4,0,6)]].concat(LW)},
+ {id:68,n:'Квадратный, два глаза',f:'из 32',t:'Широкий билет из «Квадратнее», два глаза и короткие ноги. Лучше заполняет аватарку.',p:[[B32+eye(34,32,10,10,2,-1,3.4)+eye(66,32,10,10,2,-1,3.4)],['M30 50H40V70H50V78H30Z'],['M60 50H70V70H80V78H60Z']]},
+ {id:69,n:'Оторванный низ',f:'из 41',t:'Верх ровный, низ оторван, как юбка. Один круглый глаз, ноги стоят.',p:[[B41+circ(50,30,13)+circ(52,28,5.5)]].concat(LS)},
+ {id:70,n:'Наклон',f:'динамика',t:'Весь знак наклонён на 14° — тот же ход, что у Dice. Два глаза, ноги врозь.',rot:14,p:[[B26+eye(37,28,10,10,3,-1,3.4)+eye(63,28,10,10,3,-1,3.4)]].concat(LW)},
+ {id:71,n:'Рука вверх',f:'жест',t:'Билет с поднятой рукой — «приветствие» из референса с ладонью. Один глаз, ноги стоят.',p:[[B26+circ(48,32,13)+circ(50,31,6)],['M76 32L90 12L96 18L82 40Z']].concat(LS)},
+ {id:72,n:'Любопытный',f:'взгляд',t:'Глаз в углу, зрачок смотрит вверх. Знак наклонён в другую сторону.',rot:-12,p:[[B41+eye(42,28,14,14,4,-3,5.5)]].concat(LK)},
+ {id:73,n:'Квадрат на ножках',f:'из 32',t:'Широкий билет, один глаз-щель, ноги тонкие и длинные.',p:[[B32+eye(50,32,20,14,3,0,6)],['M34 50H40V82H52V88H34Z'],['M60 50H66V82H78V88H60Z']]}
+];
+function measure(v){
+  var N=400,c=document.createElement('canvas');c.width=c.height=N;var x=c.getContext('2d');x.scale(4,4);if(v.rot){x.translate(50,50);x.rotate(v.rot*Math.PI/180);x.translate(-50,-50)}
+  v.p.forEach(function(p,i){x.fill(new Path2D(p[0]),i===0?'evenodd':'nonzero')});
+  var d=x.getImageData(0,0,N,N).data,minx=N,miny=N,maxx=0,maxy=0,sx=0,sy=0,n=0;
+  for(var y=0;y<N;y++)for(var i=0;i<N;i++){if(d[(y*N+i)*4+3]>127){n++;sx+=i;sy+=y;if(i<minx)minx=i;if(i>maxx)maxx=i;if(y<miny)miny=y;if(y>maxy)maxy=y}}
+  return {x0:minx/4,y0:miny/4,bx:(minx+maxx+1)/8,by:(miny+maxy+1)/8,w:(maxx-minx+1)/4,h:(maxy-miny+1)/4,mx:sx/n/4,my:sy/n/4};
+}
+function paths(v){return v.p.map(function(p,i){return '<path d="'+p[0]+'"'+(i===0?' fill-rule="evenodd"':'')+'/>'}).join('')}
+function svg(v){
+  var m=v.m||(v.m=measure(v)),s=80/Math.max(m.w,m.h),cy=.35*m.by+.65*m.my,cx=.5*m.bx+.5*m.mx;
+  return '<svg viewBox="0 0 100 100" fill="currentColor"><g transform="translate('+(50-cx*s).toFixed(2)+' '+(50-cy*s).toFixed(2)+') scale('+s.toFixed(4)+')">'+paths(v)+'</g></svg>';
+}
+// для связки — знак обрезан по рамке, высота знака равна 1.05em
+function tight(v){var m=v.m||(v.m=measure(v));return '<svg viewBox="'+m.x0+' '+m.y0+' '+m.w+' '+m.h+'" style="width:'+(1.05*m.w/m.h).toFixed(3)+'em" fill="currentColor">'+paths(v)+'</svg>'}
+
+function rate(n){var b='';for(var k=1;k<=10;k++)b+='<button type="button" data-v="'+k+'" aria-label="'+k+' из 10">'+k+'</button>';
+ return '<div class="rate"><label class="like"><input type="checkbox" data-like="'+n+'"> Нравится</label><div class="pts" role="group" aria-label="Оценка варианта '+n+'">'+b+'</div></div>'}
+var h='';
+V.forEach(function(v){
+  var n=v.id,mk=svg(v);
+  h+='<div class="card'+(v.ref?' ref':'')+'" data-i="'+n+'"><div class="big">'+mk+'</div><div class="meta"><span class="tag">'+n+'</span><span class="from">'+v.f+'</span><b>'+v.n+'</b><p>'+v.t+'</p>'+
+   '<div class="sizes"><div class="av" style="width:44px;height:44px">'+mk+'</div><div class="av" style="width:24px;height:24px">'+mk+'</div><div class="fav">'+mk+'</div></div>'+
+   '<div class="lk">'+tight(v)+'<span>Ticket to Show</span></div></div>'+rate(n)+'</div>';
+});
+document.getElementById('grid').innerHTML=h;
+
+var KEY='tts-logo-variants-r5',ST={};
+try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+function paint(){
+  document.querySelectorAll('.card[data-i]').forEach(function(c){
+    var n=c.dataset.i,st=ST[n]||{};
+    c.classList.toggle('liked',!!st.like);
+    c.querySelector('[data-like]').checked=!!st.like;
+    c.querySelectorAll('.pts button').forEach(function(b){var v=+b.dataset.v;b.classList.toggle('on',!!st.score&&v<st.score);b.classList.toggle('top',v===st.score);b.setAttribute('aria-pressed',v===st.score)});
+  });
+  var list=V.map(function(v){var st=ST[v.id]||{};return {n:v.id,name:v.n,like:!!st.like,score:st.score||0}}).filter(function(r){return r.like||r.score});
+  list.sort(function(a,b){return b.score-a.score||a.n-b.n});
+  window.RESULT=list;
+  document.getElementById('sum').innerHTML=list.length?'Отмечено: <b>'+list.length+'</b> · '+list.map(function(r){return '<b>'+r.n+'</b> '+r.name+(r.score?' — '+r.score:'')}).join(' · '):'Отметьте варианты галочкой и поставьте оценку от 1 до 10.';
+}
+document.getElementById('grid').addEventListener('click',function(e){
+  var b=e.target.closest('.pts button');if(!b)return;
+  var n=b.closest('.card').dataset.i,v=+b.dataset.v,st=ST[n]||(ST[n]={});
+  st.score=st.score===v?0:v;if(st.score)st.like=true;save();paint();
+});
+document.getElementById('grid').addEventListener('change',function(e){
+  if(!e.target.dataset.like)return;var n=e.target.dataset.like,st=ST[n]||(ST[n]={});
+  st.like=e.target.checked;if(!st.like)st.score=0;save();paint();
+});
+document.querySelector('.bar .cp').addEventListener('click',function(){
+  var t=(window.RESULT||[]).map(function(r){return r.n+' '+r.name+': '+(r.score||'—')}).join('\n')||'Ничего не отмечено';
+  var o=document.getElementById('out'),ta=o.querySelector('textarea'),btn=this;
+  ta.value=t;o.hidden=false;ta.focus();ta.select();
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t).then(function(){btn.textContent='Скопировано'},function(){});
+  btn.textContent=ok?'Скопировано':'Выделено — Cmd+C';
+  setTimeout(function(){btn.textContent='Скопировать оценки'},2400);
+});
+document.querySelector('.bar .rs').addEventListener('click',function(){ST={};save();paint();});
+document.getElementById('rf').addEventListener('change',function(){document.body.classList.toggle('rough',this.checked)});
+paint();
+</script>
+</body></html>

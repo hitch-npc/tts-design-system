@@ -1,0 +1,56 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Знак «Билетик»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0D0D0D;--n100:#D6D6D2;--accent:#0047FF;--ivory:#F5F4EE}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#E8E7E1;color:var(--ink);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding:56px;max-width:1600px}
+h1{font-family:'Forum';font-weight:400;font-size:64px;line-height:1}
+.sub{font-size:18px;color:#555;margin:10px 0 36px;max-width:900px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cell{position:relative;height:420px;display:flex;align-items:center;justify-content:center;gap:28px;border-radius:2px;overflow:hidden}
+.cell .lb{position:absolute;left:20px;top:16px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.wide{grid-column:span 2}
+.ink{background:var(--ink);color:var(--n100)}.cob{background:var(--accent);color:#fff}.ivo{background:var(--ivory);color:var(--ink)}
+svg.m{width:200px;height:200px}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center}
+.av svg{width:62%;height:62%}
+.lock{display:flex;align-items:center;gap:20px}
+.wm{font-family:'Forum';font-size:72px;line-height:1}
+/* полёт */
+.fly{animation:fly 3.6s cubic-bezier(.45,0,.55,1) infinite;transform-origin:50% 60%}
+@keyframes fly{0%,100%{transform:translateY(8px) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.pupil{animation:look 6s ease-in-out infinite}
+@keyframes look{0%,30%{transform:translate(0,0)}36%,55%{transform:translate(-5px,1px)}61%,80%{transform:translate(4px,-1px)}86%,100%{transform:translate(0,0)}}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4.8s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+.shadow{width:120px;height:14px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(4px);animation:sh 3.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes sh{0%,100%{transform:scaleX(1);opacity:.5}50%{transform:scaleX(.7);opacity:.25}}
+.stage{display:flex;flex-direction:column;align-items:center;gap:26px}
+@media (prefers-reduced-motion:reduce){.fly,.pupil,.lid,.shadow{animation:none}}
+@media (max-width:900px){body{padding:16px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wm{font-size:44px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="tc" fill-rule="evenodd" d="M16 8H84V38A7 7 0 0 0 84 52V82L75.5 92L67 82L58.5 92L50 82L41.5 92L33 82L24.5 92L16 82V52A7 7 0 0 0 16 38Z M37 36A13 13 0 1 0 63 36A13 13 0 1 0 37 36Z"/>
+  <clipPath id="eye"><circle cx="50" cy="36" r="13"/></clipPath>
+</defs></svg>
+
+<h1>Билетик</h1>
+<p class="sub">Знак Ticket to Show: билет с вырезами по бокам и оторванным краем, пробитое отверстие — глаз. Без подписи читается как билет, а не как иконка «просмотр». Глаз сохраняет связь с прежним знаком. В движении это персонаж: летит, смотрит по сторонам, моргает.</p>
+
+<div class="grid">
+  <div class="cell cob"><span class="lb">Знак</span><svg class="m" viewBox="0 0 100 100" fill="currentColor"><use href="#tc"/></svg></div>
+  <div class="cell ink"><span class="lb">Персонаж</span>
+    <div class="stage"><svg class="m fly" viewBox="0 0 100 100" fill="currentColor"><use href="#tc"/><g clip-path="url(#eye)"><circle class="pupil" cx="51.5" cy="38.5" r="5.5"/><rect class="lid" x="36" y="22" width="28" height="28"/></g></svg><div class="shadow" style="background:rgba(0,0,0,.9)"></div></div></div>
+  <div class="cell ivo"><span class="lb">Аватарка 110 · 44 · 24</span>
+    <div class="av" style="width:110px;height:110px;background:var(--ink);color:var(--n100)"><svg viewBox="0 0 100 100" fill="currentColor"><use href="#tc"/></svg></div>
+    <div class="av" style="width:44px;height:44px;background:var(--ink);color:var(--n100)"><svg viewBox="0 0 100 100" fill="currentColor"><use href="#tc"/></svg></div>
+    <div class="av" style="width:24px;height:24px;background:var(--accent);color:#fff"><svg viewBox="0 0 100 100" fill="currentColor"><use href="#tc"/></svg></div>
+  </div>
+  <div class="cell ivo wide"><span class="lb">Знак и название</span>
+    <div class="lock"><svg viewBox="0 0 100 100" style="width:110px;height:110px" fill="currentColor"><use href="#tc"/></svg><span class="wm">Ticket to Show</span></div></div>
+  <div class="cell ink"><span class="lb">На тёмном</span>
+    <div class="lock"><svg viewBox="0 0 100 100" style="width:72px;height:72px" fill="currentColor"><use href="#tc"/></svg><span class="wm" style="font-size:46px">Ticket to Show</span></div></div>
+</div>
+</body></html>

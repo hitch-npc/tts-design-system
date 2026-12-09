@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Знак TTS — финал</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Oranienbaum&family=Forum&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#0D0D0D; --n950:#111318; --n900:#191C22; --n850:#1F222A; --n800:#262930; --n700:#4A4A48;
+  --n600:#626260; --n500:#7A7A78; --n400:#8A8A88; --n300:#A6A6A2; --n200:#C0C0BC; --n100:#D6D6D2;
+  --accent:#0047FF; --accent-ghost:#0B142A; --accent-text:#A3BCFF; --on-accent:#FFFFFF;
+  --premium-bg:#F5F4EE; --premium-ink:#0D0D0D; --stone:#808174; --white:#FFFFFF;
+  --blob-core:#06277F; --blob-purple:#200840; --blob-warm:#4A1F00; --blob-green:#0A2A0A;
+  --glow-cool:#2D5BFF; --glow-warm:#FB923C; --glow-green:#33B978;
+  --l-n100:#0D0D0D; --l-n300:#4A4A48; --l-n500:#888886; --l-n700:#B5B5B0; --l-n800:#E2E1DA; --l-n900:#F2F1EB; --l-n950:#FAFAF7;
+  --foot-bg:#080808; --rampa-violet:#7A4DFF; --paper:#FBFBF8; --thermal:#1A1A1A;
+  --font:'Manrope',system-ui,sans-serif; --f-head:'Forum',serif; --f-thin:'Cormorant Garamond',serif; --f-num:'Oranienbaum',serif;
+  --r-sm:2px; --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--n100);font-family:var(--font);font-size:14px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+.wrap{max-width:1240px;margin:0 auto;padding:0 56px}
+@media (max-width:1023px){.wrap{padding:0 32px}}
+@media (max-width:767px){.wrap{padding:0 20px}}
+b{font-weight:600;color:var(--n100)}
+.muted{color:var(--n500)} .small{font-size:12px;margin-top:14px}
+
+.t-eyebrow{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--n300)}
+.t-caption{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--n500)}
+.t-display{font-family:var(--f-thin);font-weight:500;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.01em}
+.t-h1{font-family:var(--f-thin);font-weight:400;font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:10px 0 28px}
+.t-h3{font-family:var(--f-head);font-weight:400;font-size:1.25rem;line-height:1.3;margin-bottom:10px}
+.lead{font-size:16px;line-height:1.75;color:var(--n200);max-width:720px}
+.list{list-style:none;display:grid;gap:10px;margin-top:16px}
+.list li{padding-left:18px;position:relative;color:var(--n300)}
+.list li::before{content:'';position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--n600)}
+.list.narrow{max-width:760px}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:28px}
+.hero{padding-top:20px;padding-bottom:96px}
+.hero-stage{height:min(46vw,420px);display:flex;align-items:center;justify-content:flex-start;margin-bottom:28px}
+.hero-stage svg{height:100%;max-width:100%;overflow:visible}
+.hero .lead{margin-top:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--n900);margin-top:44px;border:1px solid var(--n900)}
+.stats div{background:var(--ink);padding:20px 22px}
+.stats b{display:block;font-family:var(--f-num);font-weight:400;font-size:44px;line-height:1;color:var(--n100)}
+.stats span{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--n500)}
+@media (max-width:767px){.stats{grid-template-columns:1fr 1fr}}
+
+.sec{padding-top:96px;padding-bottom:96px;border-top:1px solid var(--n900)}
+.rank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:767px){.rank{grid-template-columns:1fr}}
+.rk{background:var(--n950);border:1px solid var(--n900);border-radius:var(--r-sm);padding:22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.rk:hover{border-color:var(--n700)}
+.rk-top{display:flex;justify-content:space-between;align-items:flex-start}
+.rk-n{font-family:var(--f-num);font-size:44px;line-height:1;color:var(--n100)}
+.rk-mark{height:120px;display:flex;align-items:center;justify-content:center;margin:6px 0}
+.rk-mark svg{height:100%}
+.rk-name{font-family:var(--f-thin);font-weight:500;font-size:28px;line-height:1.1}
+.rk-line{color:var(--n300);font-size:13px;line-height:1.6}
+.tagx{display:inline-block;font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--n300);border:1px solid var(--n800);padding:3px 8px;border-radius:var(--r-sm)}
+.rk.first{border-color:var(--n700)}
+.council{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px}
+@media (max-width:767px){.council{grid-template-columns:1fr;gap:28px}}
+
+/* секция знака */
+.mk-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start}
+@media (max-width:1023px){.mk-head{grid-template-columns:1fr;gap:32px}}
+.stage{position:relative;aspect-ratio:1/1;background:var(--n950);border:1px solid var(--n900);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:crosshair}
+.stage svg.big{width:62%;height:62%;overflow:visible}
+.stage .hint{position:absolute;left:16px;bottom:12px}
+.mk-rank{font-family:var(--f-num);font-size:64px;line-height:.9;color:var(--n100)}
+.mk-tagrow{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.mk-title{font-family:var(--f-thin);font-weight:500;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1}
+.mk-line{font-size:16px;color:var(--n200);margin-top:16px;line-height:1.7}
+.lineage{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.lineage span{font-size:11px;color:var(--n300);border:1px solid var(--n800);padding:4px 10px;border-radius:9999px}
+.pros{margin-top:22px}
+.box{margin-top:22px;padding:16px 18px;border:1px solid var(--n900);border-radius:var(--r-sm);background:var(--n950)}
+.box .t-caption{display:block;margin-bottom:6px}
+.box p{color:var(--n300);font-size:13px}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-top:16px}
+.grid3 .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.grid3 .col .panel{flex:1}
+@media (max-width:1023px){.grid3{grid-template-columns:1fr}}
+.panel{background:var(--n950);border:1px solid var(--n900);border-radius:var(--r-sm);padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel>.t-caption{display:flex;justify-content:space-between;gap:16px}
+.panel>.t-caption>span:last-child{text-align:right}
+.construct svg{width:100%;height:auto;display:block}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--n900)}
+.sizes>div{display:flex;align-items:flex-end;justify-content:space-around;gap:14px;padding:22px 16px;flex-wrap:wrap}
+.sizes .sd{background:var(--ink)} .sizes .sl{background:var(--white)}
+.sizes figure{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sizes figcaption{font-size:9px;letter-spacing:.1em;color:var(--n500)}
+.sizes .sl figcaption{color:var(--l-n500)}
+.poses{display:flex;gap:10px;justify-content:space-between;align-items:flex-end}
+.poses figure{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.poses svg{width:100%;height:auto;max-height:96px;overflow:visible}
+.poses figcaption{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--n500);text-align:center}
+.locks{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:16px;margin-top:16px}
+@media (max-width:1023px){.locks{grid-template-columns:1fr}}
+.lock{background:var(--n950);border:1px solid var(--n900);border-radius:var(--r-sm);min-height:200px;display:flex;align-items:center;justify-content:center;padding:28px;position:relative}
+.lock.l{background:var(--white)}
+.lock svg{max-width:100%}
+.lock .t-caption{position:absolute;left:14px;top:10px}
+.lock.l .t-caption{color:var(--l-n500)}
+.pattern{position:relative;margin-top:16px;border:1px solid var(--n900);border-radius:var(--r-sm);overflow:hidden;background:var(--ink)}
+.pattern svg{display:block;width:100%;height:auto}
+.pattern .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(transparent,var(--ink) 70%);display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.pattern .cap b{font-family:var(--f-head);font-weight:400;font-size:20px}
+.pattern .cap span{color:var(--n300);font-size:13px;max-width:760px}
+.sub-h{display:flex;align-items:baseline;justify-content:space-between;margin-top:40px}
+
+/* надпись */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two>*,.mk-head>*,.council>*,.locks>*,.spec>div>*{min-width:0}
+.spec svg{max-width:100%;height:auto!important;max-height:64px}
+@media (max-width:1023px){.two{grid-template-columns:1fr;gap:32px}}
+.cmp{display:flex;flex-direction:column;gap:16px}
+.spec{margin-top:48px;display:grid;gap:1px;background:var(--n900);border:1px solid var(--n900)}
+.spec>div{background:var(--ink);padding:26px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.spec .t-caption{width:180px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--n900);margin-top:32px;border:1px solid var(--n900)}
+@media (max-width:767px){.rules{grid-template-columns:1fr}}
+.rules>div,.risks>div{background:var(--ink);padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.rules span,.risks span{color:var(--n300);font-size:13px}
+
+/* шапка-макет */
+.hdr>*{flex-shrink:0}
+.hdr{border:1px solid var(--n900);border-radius:var(--r-sm);display:flex;align-items:center;gap:22px;padding:0 22px;height:72px;background:var(--ink);overflow:hidden}
+.hdr nav{display:flex;gap:18px;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--n300);white-space:nowrap}
+.hdr nav span:first-child{color:var(--n100)}
+.hdr .grow{flex:1 1 auto;flex-shrink:1}
+.hdr .srch{height:36px;width:110px;border:1px solid var(--n800);border-radius:var(--r-sm);display:flex;align-items:center;padding:0 12px;font-size:12px;color:var(--n600)}
+.hdr .ico{width:36px;height:36px;border:1px solid var(--n800);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;color:var(--n300)}
+.hdr .city{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--n300)}
+.btnx{height:36px;padding:0 16px;display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);border-radius:var(--r-sm);white-space:nowrap}
+.hdr.light{background:var(--white);border-color:var(--l-n800)}
+.hdr.light nav{color:var(--l-n300)} .hdr.light nav span:first-child{color:var(--l-n100)}
+.hdr.light .srch,.hdr.light .ico{border-color:var(--l-n800);color:var(--l-n500)}
+.hdr.light .city{color:var(--l-n300)}
+.cmp-row{display:flex;flex-direction:column;gap:8px}
+
+/* переключатель */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 28px}
+.chip{font-family:var(--font);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--n300);background:transparent;border:1px solid var(--n800);border-radius:9999px;padding:9px 16px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.chip svg{height:16px}
+.chip.on{background:var(--accent-ghost);border-color:var(--accent);color:var(--n100)}
+
+/* макеты */
+.mocks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.mock{grid-column:span 4;background:var(--n950);border:1px solid var(--n900);border-radius:var(--r-sm);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mock.w8{grid-column:span 8} .mock.w12{grid-column:span 12} .mock.w6{grid-column:span 6}
+@media (max-width:1023px){.mock,.mock.w8,.mock.w6{grid-column:span 12}}
+.mock>.t-caption{display:block}
+.mock .area{flex:1;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;min-height:160px}
+
+.appicon{width:84px;height:84px;border-radius:19px;display:flex;align-items:center;justify-content:center;background:var(--n850)}
+.appicon svg{height:58%}
+.appicon.l{background:var(--white);box-shadow:inset 0 0 0 1px var(--l-n800)}
+.appicon.s{width:44px;height:44px;border-radius:10px}
+.ava{width:88px;height:88px;border-radius:50%;background:var(--n850);display:flex;align-items:center;justify-content:center}
+.ava svg{height:56%} .ava.s{width:40px;height:40px}
+.tab{display:flex;align-items:center;gap:8px;background:var(--n850);border-radius:8px 8px 0 0;padding:9px 14px;font-size:12px;color:var(--n200);width:240px}
+.tab .x{margin-left:auto;color:var(--n500)}
+.tab.l{background:var(--l-n900);color:var(--l-n100)}
+.apps{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:var(--n300)}
+
+.eticket{width:100%;max-width:340px;background:var(--premium-bg);color:var(--premium-ink);border-radius:var(--r-sm);padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px}
+.et-top{display:flex;justify-content:space-between;align-items:center}
+.et-no{font-family:var(--f-num);font-size:14px;color:var(--stone)}
+.et-title{font-family:var(--f-head);font-size:24px;letter-spacing:.06em;line-height:1.1}
+.et-venue{font-size:11px;color:var(--l-n300)}
+.et-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.et-grid span{display:block;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--l-n500)}
+.et-grid b{font-family:var(--f-num);font-weight:400;font-size:22px;color:var(--premium-ink)}
+.et-perf svg{width:calc(100% + 40px);margin:0 -20px;display:block;height:10px}
+.bar svg{width:100%;height:48px;display:block}
+
+.thermal{width:100%;max-width:240px;background:var(--paper);color:var(--thermal);padding:16px 16px 14px;font-size:10px;line-height:1.5;display:flex;flex-direction:column;gap:8px;filter:contrast(1.1)}
+.thermal .ttl{font-size:15px;font-weight:700;letter-spacing:.04em}
+.thermal .ln{border-top:1px dashed var(--thermal);opacity:.6}
+.thermal .row{display:flex;justify-content:space-between}
+
+.post{position:relative;width:100%;max-width:340px;aspect-ratio:4/5;background:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10.4%}
+.post .glow{position:absolute;inset:-20%;background:radial-gradient(45% 38% at 50% 32%,var(--g1),transparent 70%)}
+.post .lg{position:absolute;left:10.4%;top:9%}
+.post .ey{position:relative;font-size:8px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--n300)}
+.post .tt{position:relative;font-family:var(--f-thin);font-weight:500;font-size:34px;line-height:1.02;margin:8px 0 10px}
+.post .mt{position:relative;font-size:9px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--n300)}
+.story{position:relative;width:100%;max-width:220px;aspect-ratio:9/16;background:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.story .pat{position:absolute;left:0;right:0;top:0;height:62%}
+.story .pat svg{width:100%;height:100%}
+.story .fade{position:absolute;left:0;right:0;top:40%;height:30%;background:linear-gradient(transparent,var(--ink))}
+.story .tt{position:relative;font-family:var(--f-thin);font-weight:500;font-size:26px;line-height:1.02;margin:6px 0 8px}
+.story .ey{position:relative;font-size:7px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--n300)}
+.story .mt{position:relative;font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:var(--n300);margin-bottom:14px}
+
+.mail{width:100%;max-width:420px;background:var(--white);color:var(--l-n100);border-radius:var(--r-sm);overflow:hidden}
+.mail .mh{display:flex;justify-content:center;padding:22px;border-bottom:1px solid var(--l-n800)}
+.mail .mb{padding:22px 26px}
+.mail .mb .tt{font-family:var(--f-thin);font-weight:500;font-size:26px;line-height:1.1;margin:6px 0 8px}
+.mail .mb p{font-size:12px;color:var(--l-n300)}
+
+.tote{position:relative;width:170px;height:200px;background:var(--n850);margin-top:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.tote::before{content:'';position:absolute;top:-34px;left:46px;width:78px;height:60px;border:6px solid var(--n850);border-bottom:none;border-radius:40px 40px 0 0}
+.tote svg.m{height:84px}
+.pin{width:92px;height:92px;border-radius:50%;background:var(--premium-bg);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 4px var(--stone)}
+.pin svg{height:56%}
+.sticker{filter:drop-shadow(0 0 0 var(--white)) drop-shadow(2px 0 0 var(--white)) drop-shadow(-2px 0 0 var(--white)) drop-shadow(0 2px 0 var(--white)) drop-shadow(0 -2px 0 var(--white))}
+.sticker svg{height:96px}
+
+.chat{width:100%;max-width:280px;display:flex;flex-direction:column;gap:8px}
+.bub{align-self:flex-start;background:var(--n850);padding:8px 12px;border-radius:12px 12px 12px 2px;font-size:12px;color:var(--n200);max-width:80%}
+.bub.me{align-self:flex-end;background:var(--accent-ghost);border-radius:12px 12px 2px 12px}
+.bub .em{display:inline-block;height:44px;vertical-align:middle}
+.bub .em svg{height:100%;overflow:visible}
+.loader{display:flex;flex-direction:column;align-items:center;gap:12px}
+.loader .lm{height:64px} .loader .lm svg{height:100%;overflow:visible}
+
+.foothdr{width:100%;background:var(--foot-bg);padding:22px 22px 18px;position:relative;overflow:hidden}
+.foothdr .rampa{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--rampa-violet),var(--accent) 30%,var(--n100) 50%,var(--accent) 70%,var(--rampa-violet))}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:18px}
+.fcols>div{display:flex;flex-direction:column;gap:6px}
+.fcols a{font-size:12px;color:var(--n300)}
+.fbot{display:flex;justify-content:space-between;margin-top:22px;padding-top:12px;border-top:1px solid var(--n900)}
+
+/* цвет */
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
+@media (max-width:767px){.swatches{grid-template-columns:1fr 1fr}}
+.sw{border-radius:var(--r-sm);border:1px solid var(--n900);aspect-ratio:1/1.1;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.sw .mm{flex:1;display:flex;align-items:center;justify-content:center}
+.sw{min-width:0}
+.sw .mm{min-height:0}
+.sw .mm svg{height:auto!important;width:auto;max-width:60%;max-height:120px}
+.sw .t-caption{display:block}
+.sw .hex{font-size:12px;letter-spacing:.04em}
+
+.risks{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--n900);border:1px solid var(--n900)}
+@media (max-width:767px){.risks{grid-template-columns:1fr}}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1023px){.steps{grid-template-columns:1fr 1fr}}
+.steps li{counter-increment:s;background:var(--n950);border:1px solid var(--n900);border-radius:var(--r-sm);padding:20px;color:var(--n300);font-size:13px}
+.steps li::before{content:counter(s);display:block;font-family:var(--f-num);font-size:36px;line-height:1;color:var(--n100);margin-bottom:10px}
+.files{margin-top:40px}
+#files{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#files a{font-size:11px;color:var(--n300);border:1px solid var(--n800);padding:4px 10px;border-radius:var(--r-sm);text-decoration:none}
+#files a:hover{color:var(--n100);border-color:var(--n600)}
+.foot{padding-top:28px;padding-bottom:40px;border-top:1px solid var(--n900)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* телефон */
+.mock .area,.hdr{min-width:0;max-width:100%}
+@media (max-width:767px){
+  .spec .t-caption{width:100%}
+  .hdr{gap:12px;padding:0 14px}
+  .hdr nav,.hdr .srch{display:none}
+  .fcols{grid-template-columns:1fr 1fr}
+  .poses{gap:6px}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="t-eyebrow">TTS · Ticket to Show · новый знак</div>
+  <div class="top-r t-caption">Финал · 2 ноября 2026</div>
+</header>
+
+<section class="hero wrap">
+  <div class="hero-stage" id="hero"></div>
+  <h1 class="t-display">Билет, который смотрит на&nbsp;сцену</h1>
+  <p class="lead">129 вариантов, 10 раундов оценок и совет из шести ролей. Итог — три знака: мастер-знак с силуэтом из эскиза владельца, «Корешок» по его референсу и запасной «Портал».
+    У каждого — доведённый вектор, связки с надписью, движение, паттерн и проверка в айдентике.</p>
+  <div class="stats">
+    <div><b>129</b><span>вариантов</span></div>
+    <div><b>10</b><span>раундов оценок</span></div>
+    <div><b>6</b><span>ролей в совете</span></div>
+    <div><b>3</b><span>финалиста</span></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="rank-sec">
+  <div class="t-eyebrow">Итог</div>
+  <h2 class="t-h1">Финалисты</h2>
+  <div class="rank" id="rank"></div>
+  <div class="council">
+    <div class="council-col">
+      <h3 class="t-h3">В чём сошёлся совет</h3>
+      <ul class="list">
+        <li>Главный знак — билет без ног: так считают пятеро из шести. Он держится на 16 px, внушает доверие при оплате и далёк от Dice.</li>
+        <li>Ноги — поведение, а не лицо: только в движении, стикерах и SMM. Ходьбу не анимировать.</li>
+        <li>Зубцы крупнее и реже: 4–5 на торец вместо 6–8. Характер держит глаз — моргание и взгляд.</li>
+        <li>Перфорация — часть характера: линия отрыва держит смысл билета даже без зубцов.</li>
+      </ul>
+    </div>
+    <div class="council-col">
+      <h3 class="t-h3">Где спорили</h3>
+      <ul class="list">
+        <li>Надпись: Manrope капсом — у инвестора, гендиректора и инженера; засечки — у арт-директора, дизайнера и маркетолога. Решение — ниже, в разделе «Надпись».</li>
+        <li>Второй знак: «Ступни» против «Портала». В финале остался «Портал».</li>
+      </ul>
+      <h3 class="t-h3">После совета</h3>
+      <ul class="list">
+        <li>«Надрыв» и «Ступни» сняты. «Билет» получил силуэт из эскиза владельца: прямые углы и круглые вырезы вместо зубцов. «Корешок» добавлен по референсу владельца — совет его не оценивал.</li>
+      </ul>
+      <p class="muted small">Полный отчёт совета — docs/council/council-report-logo-20261102-ru.html.</p>
+    </div>
+  </div>
+</section>
+
+<div id="marks"></div>
+
+<section class="wrap sec" id="wordmark">
+  <div class="t-eyebrow">Надпись</div>
+  <h2 class="t-h1">TICKET TO SHOW антиквой</h2>
+  <div class="two">
+    <div>
+      <p class="lead">Cormorant Garamond Medium, прописные, разрядка .1em, в кривых. Тот же шрифт, что у названий спектаклей
+        на афише и в SMM: логотип звучит голосом афиши, а не интерфейса.</p>
+      <ul class="list">
+        <li><b>Не кнопка.</b> Manrope Bold капсом с разрядкой .16em — это стиль кнопок системы. В шапке такой логотип становится ещё одной кнопкой рядом с «Купить» — сравнение справа.</li>
+        <li><b>Не Dice.</b> Жирный гротеск прописными — почерк Dice и большинства сервисов. Антиква прописными отличает сразу.</li>
+        <li><b>Авангард и классика.</b> Плоский наивный знак рядом с классической антиквой — контраст, которого нет у конкурентов.</li>
+        <li><b>Концерты тоже.</b> Засечки не сужают бренд до театра: Cormorant уже несёт концерты и шоу в редизайне и SMM.</li>
+      </ul>
+    </div>
+    <div class="cmp" id="cmp"></div>
+  </div>
+  <div class="spec" id="spec"></div>
+  <div class="rules">
+    <div><b>Строка</b><span>Высота прописных — 28 % высоты знака. Знак смотрит на надпись: центр прописных стоит на линии глаза.</span></div>
+    <div><b>Две строки</b><span>«TICKET TO / SHOW» — как у нынешнего логотипа. Прописные — 22 % высоты знака.</span></div>
+    <div><b>Столбик</b><span>Знак над надписью — постеры, мерч, экран загрузки.</span></div>
+    <div><b>Минимум</b><span>Ниже 10 px высоты прописных надпись не ставится — остаётся знак. Термопечать и вышивка — по пробе.</span></div>
+    <div><b>Без разделителя</b><span>Вертикальной черты нынешнего логотипа нет: отступ от знака до надписи — 30 % высоты знака.</span></div>
+    <div><b>Запасной</b><span>Manrope Bold капсом — если надпись в термопечати не держится. Связки собраны для обоих шрифтов.</span></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="identity">
+  <div class="t-eyebrow">Айдентика</div>
+  <h2 class="t-h1">Один знак — везде</h2>
+  <p class="lead">Переключите знак: сайт, приложение, билеты, соцсети, письма и мерч пересоберутся с ним.</p>
+  <div class="chips" id="chips"></div>
+  <div class="mocks" id="mocks"></div>
+</section>
+
+<section class="wrap sec" id="color">
+  <div class="t-eyebrow">Цвет</div>
+  <h2 class="t-h1">Цвет знака</h2>
+  <div class="swatches" id="swatches"></div>
+  <ul class="list narrow">
+    <li>Кобальт — не цвет знака: в системе он только у интерактива и статусов. Иконка приложения — графит со светлым знаком.</li>
+    <li>Свечение жанра живёт за знаком в SMM и в паттернах, сам знак всегда плоский и одноцветный.</li>
+    <li>Один файл на все случаи: знак собран одним контуром, цвет задаётся заливкой.</li>
+  </ul>
+</section>
+
+<section class="wrap sec" id="law">
+  <div class="t-eyebrow">Риски</div>
+  <h2 class="t-h1">Что проверить до запуска</h2>
+  <div class="risks">
+    <div><b>Товарный знак</b><span>Силуэт билета описателен для билетного сервиса — охрану даёт глаз и фирменный вырез. Глаз-миндалина близок к глазу CBS: нужен поиск по Венскому коду 02.09.01 в классах 9, 35, 41.</span></div>
+    <div><b>Русский язык</b><span>С 1 марта 2026 латиница в информации для покупателя без русского дубля допустима как зарегистрированный товарный знак. Надпись TICKET TO SHOW регистрировать вместе со знаком или готовить вариант кириллицей — проверить с юристом.</span></div>
+    <div><b>Название в сторах</b><span>«TTS» в App Store занято приложениями синтеза речи — в сторах только «Ticket to Show».</span></div>
+    <div><b>Тест на людях</b><span>Пять человек вне команды, знак 40 px, полсекунды: «что это?». Если «билет» скажут меньше половины — смысл несёт надпись.</span></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="next">
+  <div class="t-eyebrow">Дальше</div>
+  <h2 class="t-h1">Порядок перехода</h2>
+  <ol class="steps">
+    <li><b>Выбор.</b> Утвердить мастер-знак и надпись.</li>
+    <li><b>Поиск.</b> Предварительный поиск по словесному и изобразительному знаку.</li>
+    <li><b>Перенос.</b> tts-logo.svg, шапки сайта и редизайна, письма, билеты, Figma, Telegram-эмодзи.</li>
+    <li><b>Движение.</b> Моргание и взгляд на сайте, лоадер, реакции.</li>
+  </ol>
+  <div class="files">
+    <div class="t-caption">Файлы · папка svg/</div>
+    <div id="files"></div>
+  </div>
+</section>
+
+<footer class="wrap foot t-caption">TTS · Ticket to Show · знак, финал</footer>
+
+<script>
+// Геометрия знаков TTS. Поле 200×200, заливка nonzero:
+// тело и заливки — по часовой стрелке, отверстия — против.
+// Файл работает и в браузере (вставляется в страницу), и в Node (build.mjs).
+
+const f = n => +(+n).toFixed(2);
+const P = (x, y) => f(x) + ' ' + f(y);
+
+// миндалина: a — полуширина, h — полувысота; дуги одного радиуса
+function almR(a, h) { return (a * a + h * h) / (2 * h); }
+function almCW(cx, cy, a, h) { const R = f(almR(a, h)); return `M${P(cx - a, cy)}A${R} ${R} 0 0 1 ${P(cx + a, cy)}A${R} ${R} 0 0 1 ${P(cx - a, cy)}Z`; }
+function almCCW(cx, cy, a, h) { const R = f(almR(a, h)); return `M${P(cx + a, cy)}A${R} ${R} 0 0 0 ${P(cx - a, cy)}A${R} ${R} 0 0 0 ${P(cx + a, cy)}Z`; }
+function circCW(cx, cy, r) { return `M${P(cx - r, cy)}A${f(r)} ${f(r)} 0 1 1 ${P(cx + r, cy)}A${f(r)} ${f(r)} 0 1 1 ${P(cx - r, cy)}Z`; }
+
+// зубчатый край от (ax,ay) до (bx,by): n зубцов, вершины выдвинуты на d по нормали (nx,ny);
+// phase 0 — углы во впадинах, 1 — углы на вершинах (край стыкуется с соседним билетом)
+function teeth(ax, ay, bx, by, n, d, nx, ny, phase = 0) {
+  let s = '';
+  for (let i = 1; i <= 2 * n; i++) {
+    const t = i / (2 * n), peak = (i % 2 === 1) !== (phase === 1);
+    s += 'L' + P(ax + (bx - ax) * t + (peak ? nx * d : 0), ay + (by - ay) * t + (peak ? ny * d : 0));
+  }
+  return s;
+}
+// ступня: полукруг, плоский снизу
+function humpCW(cx, y, r) { return `M${P(cx - r, y)}A${f(r)} ${f(r)} 0 0 1 ${P(cx + r, y)}Z`; }
+
+// билет с зубцами только сверху и аркой снизу — «Портал»
+function portalBody(t) {
+  const { x0, y0, x1, y1, n, d, aw, ah } = t, cx = (x0 + x1) / 2, r = aw / 2;
+  return `M${x0} ${y0}` + teeth(x0, y0, x1, y0, n, d, 0, -1, 0) +
+    `L${x1} ${y1}H${f(cx + r)}V${f(y1 - ah + r)}A${f(r)} ${f(r)} 0 0 0 ${f(cx - r)} ${f(y1 - ah + r)}V${y1}H${x0}Z`;
+}
+
+// замкнутый контур из отрезков и дуг; ccw — тот же контур в обратную сторону (для отверстий)
+function closedPath(start, S, ccw) {
+  const seg = (s, to, sw) => s.r ? `A${f(s.r)} ${f(s.r)} 0 0 ${sw} ${P(...to)}` : `L${P(...to)}`;
+  if (!ccw) return `M${P(...start)}` + S.map(s => seg(s, s.to, 0)).join('') + 'Z';
+  const pts = [start, ...S.map(s => s.to)];
+  let d = `M${P(...start)}L${P(...pts[pts.length - 1])}`;
+  for (let i = S.length - 1; i >= 0; i--) d += seg(S[i], pts[i], 1);
+  return d + 'Z';
+}
+// «Билет»: полукруглые вырезы rb на торцах (bites — смещения от середины); rc — вогнутые углы, 0 — прямые.
+// k — отступ внутрь: 0 — внешний контур, k > 0 — внутренний контур на равном расстоянии (дуги концентричны)
+function notchTicket(o, k = 0, ccw = false) {
+  const { x0, y0, x1, y1, rc, rb, bites } = o, cx = (x0 + x1) / 2;
+  const Rc = rc + k, Rb = rb + k, c = Math.sqrt(Rc * Rc - k * k), b = Math.sqrt(Rb * Rb - k * k);
+  const X0 = x0 + k, X1 = x1 - k, Y0 = y0 + k, Y1 = y1 - k;
+  const bx = bites.map(v => cx + v).sort((p, q) => p - q);
+  const S = [], L = (x, y) => S.push({ to: [x, y] }), A = (r, x, y) => S.push(r > 0 ? { r, to: [x, y] } : { to: [x, y] });
+  A(Rc, x0 + c, Y0);
+  for (const x of bx) { L(x - b, Y0); A(Rb, x + b, Y0); }
+  L(x1 - c, Y0); A(Rc, X1, y0 + c);
+  L(X1, y1 - c); A(Rc, x1 - c, Y1);
+  for (const x of [...bx].reverse()) { L(x + b, Y1); A(Rb, x - b, Y1); }
+  L(x0 + c, Y1); A(Rc, X0, y1 - c);
+  return closedPath([X0, y0 + c], S, ccw);
+}
+// «Корешок»: полукруг, по прямому краю — вырезы линии отрыва
+function stubBody(s) {
+  const { cx, yc, R, bites, rb } = s;
+  let d = `M${P(cx - R, yc)}`;
+  for (const v of [...bites].sort((p, q) => p - q)) d += `L${P(cx + v - rb, yc)}A${f(rb)} ${f(rb)} 0 0 0 ${P(cx + v + rb, yc)}`;
+  return d + `L${P(cx + R, yc)}A${f(R)} ${f(R)} 0 0 1 ${P(cx - R, yc)}Z`;
+}
+function ellCCW(cx, cy, rx, ry) { return `M${P(cx + rx, cy)}A${f(rx)} ${f(ry)} 0 1 0 ${P(cx - rx, cy)}A${f(rx)} ${f(ry)} 0 1 0 ${P(cx + rx, cy)}Z`; }
+
+// ── Знаки ────────────────────────────────────────────────────────────
+// силуэт по эскизу владельца: прямые углы и по два круглых выреза на торцах; вырезы делят торец на три полки
+const T_BILET = { x0: 54, y0: 30, x1: 146, y1: 170, rc: 0, rb: 8.5, bites: [-18, 18], d: 0 };
+const T_BILET_S = { x0: 50, y0: 34, x1: 150, y1: 166, rc: 0, rb: 10.5, bites: [-20, 20], d: 0 };
+const T_PORT = { x0: 46, y0: 36, x1: 154, y1: 170, n: 5, d: 9, aw: 32, ah: 54 };
+const T_PORT_S = { x0: 44, y0: 36, x1: 156, y1: 172, n: 3, d: 13, aw: 40, ah: 56 };
+// pr — зрачок, py — его центр, g — блик, gx/gy — ход взгляда
+const S_KOR = { cx: 100, yc: 66, R: 62, bites: [-37, 0, 37], rb: 7.5, pr: 18.5, py: 101, g: 5.5, gx: 10, gy: 4 };
+const S_KOR_S = { ...S_KOR, bites: [-38, 0, 38], rb: 9.5, pr: 21, py: 102, g: 7 };
+const T_KOR = { x0: 38, y0: 66, x1: 162, y1: 128, d: 0 };
+
+const MARKS = [
+  {
+    id: 'bilet', name: 'Билет', rank: 1, kind: 'eye', t: T_BILET,
+    body: notchTicket(T_BILET), eye: { cx: 100, cy: 97, a: 28.5, h: 16.5 }, pupil: { cx: 102, cy: 96.5, r: 10.5 }, feet: '',
+    bb: [54, 30, 92, 140],
+    small: { kind: 'eye', t: T_BILET_S, body: notchTicket(T_BILET_S), eye: { cx: 100, cy: 98, a: 34, h: 20 }, pupil: { cx: 101, cy: 98, r: 12.5 }, feet: '', bb: [50, 34, 100, 132] },
+    stand: { kind: 'eye', body: notchTicket({ ...T_BILET, y0: 20, y1: 160 }), eye: { cx: 100, cy: 87, a: 28.5, h: 16.5 }, pupil: { cx: 102, cy: 86.5, r: 10.5 }, feet: humpCW(78, 190, 14) + humpCW(122, 190, 14), feetP: [[78, 190, 14], [122, 190, 14]], bb: [54, 20, 92, 170] },
+  },
+  {
+    id: 'koreshok', name: 'Корешок', rank: 2, kind: 'stub', s: S_KOR, t: T_KOR, bb: [38, 66, 124, 62],
+    small: { kind: 'stub', s: S_KOR_S, t: T_KOR, bb: [38, 66, 124, 62] },
+  },
+  {
+    id: 'portal', name: 'Портал', rank: 3, kind: 'eye', t: T_PORT,
+    body: portalBody(T_PORT), eye: { cx: 100, cy: 84, a: 33, h: 18 }, pupil: { cx: 104, cy: 83, r: 11.5 }, feet: '',
+    bb: [46, 27, 108, 143],
+    small: { kind: 'eye', t: T_PORT_S, body: portalBody(T_PORT_S), eye: { cx: 100, cy: 86, a: 40, h: 22 }, pupil: { cx: 102, cy: 86, r: 14 }, feet: '', bb: [44, 23, 112, 149] },
+  },
+];
+
+// геометрия знака в состоянии st: open — раскрытие глаза 0…1, lx/ly — взгляд −1…1
+function geom(m, st = {}) {
+  const open = st.open ?? 1, lx = st.lx || 0, ly = st.ly || 0;
+  if (m.kind === 'stub') {
+    const s = m.s, ry = Math.max(1.6, s.pr * Math.max(0, open)), hx = s.cx + lx * s.gx, hy = s.py + ly * s.gy;
+    const gr = s.g * Math.max(0, Math.min(1, (open - 0.45) / 0.3));
+    return {
+      body: stubBody(s) + ellCCW(hx, hy, s.pr, ry) + (gr > 0.3 ? circCW(hx + s.pr * 0.64, hy - ry * 0.77, gr) : ''), feet: '',
+      clip: '', pupil: null, fit: false, eyeC: { cx: s.cx, cy: s.py },
+    };
+  }
+  const e = m.eye, h = e.h * open, pu = m.pupil;
+  return {
+    body: m.body + (h > 0.6 ? almCCW(e.cx, e.cy, e.a, h) : ''), feet: m.feet || '',
+    clip: h > 0.6 ? almCW(e.cx, e.cy, e.a, h) : '',
+    pupil: h > 0.6 ? { cx: pu.cx + lx * (e.a - pu.r) * 0.6, cy: pu.cy + ly * (e.h - pu.r) * 0.7, r: pu.r } : null,
+    fit: h >= pu.r, eyeC: { cx: e.cx, cy: e.cy },
+  };
+}
+// цельный контур знака одним path
+// (зрачок рисуется, только если целиком помещается в раскрытый глаз — иначе нужен clipPath, см. geom)
+function flat(m, st = {}) {
+  const g = geom(m, st);
+  return g.body + (g.pupil && g.fit ? circCW(g.pupil.cx, g.pupil.cy, g.pupil.r) : '') + g.feet;
+}
+
+// ── Связки знака с надписью ────────────────────────────────────────────
+// WM: { corm|manr: { one, l1, l2 } }, у каждой строки { d, w, cap } — путь в кегле 100, базовая линия y = 0
+function lockupParts(m, WM, type = 'h', font = 'corm') {
+  const [bx, by, bw, bh] = m.bb, H = bh, W = WM[font];
+  const eyeY = geom(m).eyeC.cy;
+  const parts = [], mark = { x: 0, y: 0 };
+  let vb;
+  if (type === 'h') {
+    const s = (0.28 * H) / W.one.cap, gap = 0.3 * H;
+    const tx = bx + bw + gap, base = eyeY + (0.28 * H) / 2;
+    parts.push({ d: W.one.d, x: tx, y: base, s });
+    vb = [bx, by, bw + gap + W.one.w * s, bh];
+  } else if (type === '2') {
+    const cap = 0.22 * H, s = cap / W.l1.cap, gap = 0.28 * H, lead = cap * 1.95;
+    const tx = bx + bw + gap, b1 = eyeY - lead / 2 + cap / 2;
+    parts.push({ d: W.l1.d, x: tx, y: b1, s }, { d: W.l2.d, x: tx, y: b1 + lead, s });
+    vb = [bx, by, bw + gap + Math.max(W.l1.w, W.l2.w) * s, bh];
+  } else {
+    const cap = 0.17 * H, s = cap / W.one.cap, tw = W.one.w * s, gap = 0.26 * H;
+    const cx = bx + bw / 2, base = by + bh + gap + cap;
+    parts.push({ d: W.one.d, x: cx - tw / 2, y: base, s });
+    const left = Math.min(bx, cx - tw / 2), right = Math.max(bx + bw, cx + tw / 2);
+    vb = [left, by, right - left, bh + gap + cap];
+  }
+  return { vb, parts, mark };
+}
+function lockupInner(m, WM, type, font, st) {
+  const L = lockupParts(m, WM, type, font);
+  let s = `<path d="${flat(m, st)}"/>`;
+  for (const p of L.parts) s += `<path transform="translate(${f(p.x)} ${f(p.y)}) scale(${f(p.s * 1e4) / 1e4})" d="${p.d}"/>`;
+  return { vb: L.vb, inner: s };
+}
+
+const WM = {"corm":{"one":{"d":"M19.9 -60.5Q13.7 -60.5 10.2 -57.05Q6.7 -53.6 5 -46Q4.9 -45.8 4.35 -45.8Q3.8 -45.8 3.8 -46.1Q4 -47.4 4.25 -49.8Q4.5 -52.2 4.7 -55Q4.9 -57.8 5.05 -60.4Q5.2 -63 5.2 -64.7Q5.2 -65.2 5.8 -65.2Q6.4 -65.2 6.4 -64.7Q6.4 -63.7 7.4 -63.25Q8.4 -62.8 9.7 -62.65Q11 -62.5 11.9 -62.5Q20.5 -62.2 32 -62.2Q39 -62.2 43.2 -62.35Q47.4 -62.5 51.3 -62.5Q54.7 -62.5 56.55 -62.95Q58.4 -63.4 58.9 -65Q59 -65.4 59.55 -65.4Q60.1 -65.4 60.1 -65Q59.9 -63.5 59.75 -60.8Q59.6 -58.1 59.45 -55.2Q59.3 -52.3 59.2 -49.8Q59.1 -47.3 59.1 -46.1Q59.1 -45.8 58.55 -45.8Q58 -45.8 58 -46.1Q57.3 -53.9 54 -57.2Q50.7 -60.5 44.2 -60.5Q40.7 -60.5 38.95 -60.05Q37.2 -59.6 36.65 -58.3Q36.1 -57 36.1 -54.2L36.1 -8.1Q36.1 -5.2 36.75 -3.7Q37.4 -2.2 39.35 -1.7Q41.3 -1.2 45.4 -1.2Q45.6 -1.2 45.6 -0.6Q45.6 0 45.4 0Q42.7 0 39.35 -0.1Q36 -0.2 32 -0.2Q28.2 -0.2 24.85 -0.1Q21.5 0 18.7 0Q18.4 0 18.4 -0.6Q18.4 -1.2 18.7 -1.2Q22.6 -1.2 24.65 -1.7Q26.7 -2.2 27.4 -3.7Q28.1 -5.2 28.1 -8.1L28.1 -54.4Q28.1 -57.1 27.5 -58.45Q26.9 -59.8 25.1 -60.15Q23.3 -60.5 19.9 -60.5ZM94.5 -8.1Q94.5 -5.2 95.05 -3.7Q95.6 -2.2 97.35 -1.7Q99.1 -1.2 102.6 -1.2Q102.8 -1.2 102.8 -0.6Q102.8 0 102.6 0Q100.1 0 97.05 -0.1Q94 -0.2 90.4 -0.2Q86.9 -0.2 83.8 -0.1Q80.7 0 78.2 0Q78 0 78 -0.6Q78 -1.2 78.2 -1.2Q81.7 -1.2 83.5 -1.7Q85.3 -2.2 85.9 -3.7Q86.5 -5.2 86.5 -8.1L86.5 -54.4Q86.5 -57.3 85.9 -58.75Q85.3 -60.2 83.5 -60.75Q81.7 -61.3 78.2 -61.3Q78 -61.3 78 -61.9Q78 -62.5 78.2 -62.5Q80.7 -62.5 83.8 -62.35Q86.9 -62.2 90.4 -62.2Q94 -62.2 97.1 -62.35Q100.2 -62.5 102.6 -62.5Q102.8 -62.5 102.8 -61.9Q102.8 -61.3 102.6 -61.3Q99.1 -61.3 97.4 -60.7Q95.7 -60.1 95.1 -58.6Q94.5 -57.1 94.5 -54.2L94.5 -8.1ZM158.8 -63.6Q162.6 -63.6 165.85 -63.25Q169.1 -62.9 171.95 -62.1Q174.8 -61.3 177.4 -60Q178.2 -59.7 178.35 -59.35Q178.5 -59 178.6 -57.8L179.9 -45.2Q179.9 -45 179.35 -44.85Q178.8 -44.7 178.7 -45.1Q176.2 -53.4 171.1 -57.65Q166 -61.9 158.1 -61.9Q150.1 -61.9 144.1 -58.2Q138.1 -54.5 134.7 -47.75Q131.3 -41 131.3 -31.8Q131.3 -25 133.4 -19.3Q135.5 -13.6 139.25 -9.35Q143 -5.1 147.95 -2.8Q152.9 -0.5 158.6 -0.5Q166.6 -0.5 171.55 -4.5Q176.5 -8.5 179.5 -16.7Q179.7 -17 180.2 -16.9Q180.7 -16.8 180.7 -16.5L179.6 -5.1Q179.5 -3.9 179.25 -3.6Q179 -3.3 178.3 -2.9Q173.2 -0.6 168.55 0.35Q163.9 1.3 158.6 1.3Q148 1.3 139.75 -2.85Q131.5 -7 126.8 -14.35Q122.1 -21.7 122.1 -31.4Q122.1 -38.6 124.85 -44.5Q127.6 -50.4 132.6 -54.7Q137.6 -59 144.25 -61.3Q150.9 -63.6 158.8 -63.6ZM207.2 -8.1L207.2 -54.4Q207.2 -57.3 206.6 -58.75Q206 -60.2 204.25 -60.75Q202.5 -61.3 199.1 -61.3Q198.8 -61.3 198.8 -61.9Q198.8 -62.5 199.1 -62.5Q201.6 -62.5 204.65 -62.35Q207.7 -62.2 211.1 -62.2Q214.7 -62.2 217.75 -62.35Q220.8 -62.5 223.2 -62.5Q223.4 -62.5 223.4 -61.9Q223.4 -61.3 223.2 -61.3Q219.7 -61.3 218 -60.7Q216.3 -60.1 215.7 -58.6Q215.1 -57.1 215.1 -54.2L215.1 -8.1Q215.1 -5.2 215.65 -3.7Q216.2 -2.2 217.95 -1.7Q219.7 -1.2 223.2 -1.2Q223.5 -1.2 223.5 -0.6Q223.5 0 223.2 0Q220.7 0 217.7 -0.1Q214.7 -0.2 211.1 -0.2Q207.7 -0.2 204.55 -0.1Q201.4 0 198.9 0Q198.7 0 198.7 -0.6Q198.7 -1.2 198.9 -1.2Q202.4 -1.2 204.2 -1.7Q206 -2.2 206.6 -3.7Q207.2 -5.2 207.2 -8.1ZM232.6 -14.5L217.4 -34L223.4 -39.2L238.2 -19.9Q242.5 -14.2 245.5 -10.6Q248.5 -7 250.55 -5.05Q252.6 -3.1 254.15 -2.25Q255.7 -1.4 257.15 -1.3Q258.6 -1.2 260.4 -1.2Q260.7 -1.2 260.7 -0.6Q260.7 0 260.4 0Q256 0 253.3 0Q250.6 0 249.2 0Q248.1 0 247.4 0.05Q246.7 0.1 246 0.1Q244.7 0.1 243.8 -0.4Q242.9 -0.9 241.7 -2.4Q240.5 -3.9 238.4 -6.8Q236.3 -9.7 232.6 -14.5ZM209.9 -27.8L235.6 -53.7Q239.4 -57.5 238.7 -59.4Q238 -61.3 232.9 -61.3Q232.6 -61.3 232.6 -61.9Q232.6 -62.5 232.9 -62.5Q235.4 -62.5 238 -62.35Q240.6 -62.2 244.9 -62.2Q249.1 -62.2 251.55 -62.35Q254 -62.5 256.2 -62.5Q256.5 -62.5 256.5 -61.9Q256.5 -61.3 256.2 -61.3Q252.3 -61.3 247.35 -59.35Q242.4 -57.4 238.1 -53.1L212.4 -27.7L209.9 -27.8ZM317.7 0L275.1 0Q274.8 0 274.8 -0.6Q274.8 -1.2 275.1 -1.2Q278.5 -1.2 280.25 -1.7Q282 -2.2 282.6 -3.7Q283.2 -5.2 283.2 -8.1L283.2 -54.4Q283.2 -57.3 282.6 -58.75Q282 -60.2 280.25 -60.75Q278.5 -61.3 275.1 -61.3Q274.8 -61.3 274.8 -61.9Q274.8 -62.5 275.1 -62.5L315.9 -62.5Q316.9 -62.5 316.9 -61.6L317.1 -49Q317.1 -48.7 316.55 -48.65Q316 -48.6 315.9 -48.9Q315.2 -54.4 312 -57.25Q308.8 -60.1 303.6 -60.1L298.5 -60.1Q295.5 -60.1 293.9 -59.6Q292.3 -59.1 291.7 -57.75Q291.1 -56.4 291.1 -54L291.1 -8.5Q291.1 -6.1 291.65 -4.75Q292.2 -3.4 293.7 -2.85Q295.2 -2.3 297.9 -2.3L304.5 -2.3Q310.2 -2.3 313.9 -5.65Q317.6 -9 319 -15.2Q319 -15.5 319.6 -15.4Q320.2 -15.3 320.2 -15Q319.8 -12.3 319.5 -8.5Q319.2 -4.7 319.2 -1.5Q319.2 0 317.7 0ZM312.1 -23Q312.1 -27.3 309.65 -29.35Q307.2 -31.4 301.8 -31.4L287.3 -31.4L287.3 -33.7L302.1 -33.7Q307.2 -33.7 309.6 -35.45Q312 -37.2 312 -40.9Q312 -41.1 312.55 -41.1Q313.1 -41.1 313.1 -40.9Q313.1 -37.8 313.05 -36.1Q313 -34.4 313 -32.5Q313 -30.2 313.15 -27.9Q313.3 -25.6 313.3 -23Q313.3 -22.8 312.7 -22.8Q312.1 -22.8 312.1 -23ZM354.9 -60.5Q348.7 -60.5 345.2 -57.05Q341.7 -53.6 340 -46Q339.9 -45.8 339.35 -45.8Q338.8 -45.8 338.8 -46.1Q339 -47.4 339.25 -49.8Q339.5 -52.2 339.7 -55Q339.9 -57.8 340.05 -60.4Q340.2 -63 340.2 -64.7Q340.2 -65.2 340.8 -65.2Q341.4 -65.2 341.4 -64.7Q341.4 -63.7 342.4 -63.25Q343.4 -62.8 344.7 -62.65Q346 -62.5 346.9 -62.5Q355.5 -62.2 367 -62.2Q374 -62.2 378.2 -62.35Q382.4 -62.5 386.3 -62.5Q389.7 -62.5 391.55 -62.95Q393.4 -63.4 393.9 -65Q394 -65.4 394.55 -65.4Q395.1 -65.4 395.1 -65Q394.9 -63.5 394.75 -60.8Q394.6 -58.1 394.45 -55.2Q394.3 -52.3 394.2 -49.8Q394.1 -47.3 394.1 -46.1Q394.1 -45.8 393.55 -45.8Q393 -45.8 393 -46.1Q392.3 -53.9 389 -57.2Q385.7 -60.5 379.2 -60.5Q375.7 -60.5 373.95 -60.05Q372.2 -59.6 371.65 -58.3Q371.1 -57 371.1 -54.2L371.1 -8.1Q371.1 -5.2 371.75 -3.7Q372.4 -2.2 374.35 -1.7Q376.3 -1.2 380.4 -1.2Q380.6 -1.2 380.6 -0.6Q380.6 0 380.4 0Q377.7 0 374.35 -0.1Q371 -0.2 367 -0.2Q363.2 -0.2 359.85 -0.1Q356.5 0 353.7 0Q353.4 0 353.4 -0.6Q353.4 -1.2 353.7 -1.2Q357.6 -1.2 359.65 -1.7Q361.7 -2.2 362.4 -3.7Q363.1 -5.2 363.1 -8.1L363.1 -54.4Q363.1 -57.1 362.5 -58.45Q361.9 -59.8 360.1 -60.15Q358.3 -60.5 354.9 -60.5ZM462 -60.5Q455.8 -60.5 452.3 -57.05Q448.8 -53.6 447.1 -46Q447 -45.8 446.45 -45.8Q445.9 -45.8 445.9 -46.1Q446.1 -47.4 446.35 -49.8Q446.6 -52.2 446.8 -55Q447 -57.8 447.15 -60.4Q447.3 -63 447.3 -64.7Q447.3 -65.2 447.9 -65.2Q448.5 -65.2 448.5 -64.7Q448.5 -63.7 449.5 -63.25Q450.5 -62.8 451.8 -62.65Q453.1 -62.5 454 -62.5Q462.6 -62.2 474.1 -62.2Q481.1 -62.2 485.3 -62.35Q489.5 -62.5 493.4 -62.5Q496.8 -62.5 498.65 -62.95Q500.5 -63.4 501 -65Q501.1 -65.4 501.65 -65.4Q502.2 -65.4 502.2 -65Q502 -63.5 501.85 -60.8Q501.7 -58.1 501.55 -55.2Q501.4 -52.3 501.3 -49.8Q501.2 -47.3 501.2 -46.1Q501.2 -45.8 500.65 -45.8Q500.1 -45.8 500.1 -46.1Q499.4 -53.9 496.1 -57.2Q492.8 -60.5 486.3 -60.5Q482.8 -60.5 481.05 -60.05Q479.3 -59.6 478.75 -58.3Q478.2 -57 478.2 -54.2L478.2 -8.1Q478.2 -5.2 478.85 -3.7Q479.5 -2.2 481.45 -1.7Q483.4 -1.2 487.5 -1.2Q487.7 -1.2 487.7 -0.6Q487.7 0 487.5 0Q484.8 0 481.45 -0.1Q478.1 -0.2 474.1 -0.2Q470.3 -0.2 466.95 -0.1Q463.6 0 460.8 0Q460.5 0 460.5 -0.6Q460.5 -1.2 460.8 -1.2Q464.7 -1.2 466.75 -1.7Q468.8 -2.2 469.5 -3.7Q470.2 -5.2 470.2 -8.1L470.2 -54.4Q470.2 -57.1 469.6 -58.45Q469 -59.8 467.2 -60.15Q465.4 -60.5 462 -60.5ZM552.4 1.2Q545.2 1.2 539.35 -1.35Q533.5 -3.9 529.35 -8.4Q525.2 -12.9 522.95 -18.75Q520.7 -24.6 520.7 -31.2Q520.7 -39.3 523.85 -45.4Q527 -51.5 532.2 -55.55Q537.4 -59.6 543.6 -61.6Q549.8 -63.6 555.9 -63.6Q563.3 -63.6 569.15 -60.95Q575 -58.3 579.1 -53.8Q583.2 -49.3 585.35 -43.6Q587.5 -37.9 587.5 -31.9Q587.5 -24.9 584.7 -18.9Q581.9 -12.9 577.05 -8.4Q572.2 -3.9 565.85 -1.35Q559.5 1.2 552.4 1.2ZM555.9 -1Q562.2 -1 567.35 -4.25Q572.5 -7.5 575.45 -13.75Q578.4 -20 578.4 -29.1Q578.4 -38.4 575.15 -45.65Q571.9 -52.9 565.95 -57.05Q560 -61.2 551.8 -61.2Q541.3 -61.2 535.55 -54.1Q529.8 -47 529.8 -34.7Q529.8 -27.6 531.65 -21.45Q533.5 -15.3 537 -10.7Q540.5 -6.1 545.3 -3.55Q550.1 -1 555.9 -1ZM651.2 -51.3Q651.2 -47.3 653.2 -44.4Q655.2 -41.5 658.4 -39.25Q661.6 -37 665.2 -34.8Q668.9 -32.6 672.35 -30.1Q675.8 -27.6 678.05 -24.25Q680.3 -20.9 680.3 -16.1Q680.3 -11.2 677.75 -7.3Q675.2 -3.4 670.55 -1.1Q665.9 1.2 659.4 1.2Q656.8 1.2 654.15 0.75Q651.5 0.3 649.1 -0.5Q646.7 -1.3 644.7 -2.5Q644.3 -2.8 644.05 -3.2Q643.8 -3.6 643.8 -4.4L642.8 -18.7Q642.7 -19.2 643.25 -19.25Q643.8 -19.3 643.9 -18.9Q644.8 -15.8 646.3 -12.6Q647.8 -9.4 649.9 -6.75Q652 -4.1 654.95 -2.4Q657.9 -0.7 661.8 -0.7Q664.5 -0.7 667.05 -1.7Q669.6 -2.7 671.2 -5.05Q672.8 -7.4 672.8 -11.6Q672.8 -16.4 670.7 -19.7Q668.6 -23 665.3 -25.4Q662 -27.8 658.3 -30Q654.8 -32.2 651.55 -34.6Q648.3 -37 646.3 -40.15Q644.3 -43.3 644.3 -47.8Q644.3 -53.2 647.15 -56.7Q650 -60.2 654.45 -61.9Q658.9 -63.6 663.6 -63.6Q666.7 -63.6 669.9 -63Q673.1 -62.4 675.7 -61.3Q676.6 -60.9 676.9 -60.45Q677.2 -60 677.2 -59.5L677.7 -47Q677.7 -46.7 677.2 -46.6Q676.7 -46.5 676.5 -46.9Q676.2 -48.6 675.2 -51.15Q674.2 -53.7 672.5 -56.15Q670.8 -58.6 668.15 -60.25Q665.5 -61.9 661.7 -61.9Q658.2 -61.9 655.9 -60.45Q653.6 -59 652.4 -56.65Q651.2 -54.3 651.2 -51.3ZM751.9 -54.2Q751.9 -57.1 751.35 -58.6Q750.8 -60.1 748.95 -60.7Q747.1 -61.3 743.3 -61.3Q743 -61.3 743 -61.9Q743 -62.5 743.3 -62.5Q745.7 -62.5 748.85 -62.35Q752 -62.2 755.9 -62.2Q759.3 -62.2 762.55 -62.35Q765.8 -62.5 768.2 -62.5Q768.5 -62.5 768.5 -61.9Q768.5 -61.3 768.2 -61.3Q764.7 -61.3 762.85 -60.75Q761 -60.2 760.4 -58.75Q759.8 -57.3 759.8 -54.4L759.8 -8.1Q759.8 -5.2 760.4 -3.7Q761 -2.2 762.85 -1.7Q764.7 -1.2 768.2 -1.2Q768.5 -1.2 768.5 -0.6Q768.5 0 768.2 0Q765.8 0 762.55 -0.1Q759.3 -0.2 755.9 -0.2Q752 -0.2 748.85 -0.1Q745.7 0 743.3 0Q743 0 743 -0.6Q743 -1.2 743.3 -1.2Q747.1 -1.2 748.95 -1.7Q750.8 -2.2 751.35 -3.7Q751.9 -5.2 751.9 -8.1L751.9 -54.2ZM711.2 -31.4L711.2 -33.7L755.4 -33.7L755.4 -31.4L711.2 -31.4ZM707.5 -8.1L707.5 -54.4Q707.5 -57.3 706.9 -58.75Q706.3 -60.2 704.5 -60.75Q702.7 -61.3 699.2 -61.3Q698.9 -61.3 698.9 -61.9Q698.9 -62.5 699.2 -62.5Q701.7 -62.5 704.8 -62.35Q707.9 -62.2 711.3 -62.2Q715.3 -62.2 718.45 -62.35Q721.6 -62.5 724.1 -62.5Q724.3 -62.5 724.3 -61.9Q724.3 -61.3 724.1 -61.3Q720.4 -61.3 718.55 -60.7Q716.7 -60.1 716.05 -58.6Q715.4 -57.1 715.4 -54.2L715.4 -8.1Q715.4 -5.2 716 -3.7Q716.6 -2.2 718.5 -1.7Q720.4 -1.2 724.1 -1.2Q724.3 -1.2 724.3 -0.6Q724.3 0 724.1 0Q721.5 0 718.4 -0.1Q715.3 -0.2 711.3 -0.2Q707.9 -0.2 704.7 -0.1Q701.5 0 699 0Q698.8 0 698.8 -0.6Q698.8 -1.2 699 -1.2Q702.6 -1.2 704.45 -1.7Q706.3 -2.2 706.9 -3.7Q707.5 -5.2 707.5 -8.1ZM818.4 1.2Q811.2 1.2 805.35 -1.35Q799.5 -3.9 795.35 -8.4Q791.2 -12.9 788.95 -18.75Q786.7 -24.6 786.7 -31.2Q786.7 -39.3 789.85 -45.4Q793 -51.5 798.2 -55.55Q803.4 -59.6 809.6 -61.6Q815.8 -63.6 821.9 -63.6Q829.3 -63.6 835.15 -60.95Q841 -58.3 845.1 -53.8Q849.2 -49.3 851.35 -43.6Q853.5 -37.9 853.5 -31.9Q853.5 -24.9 850.7 -18.9Q847.9 -12.9 843.05 -8.4Q838.2 -3.9 831.85 -1.35Q825.5 1.2 818.4 1.2ZM821.9 -1Q828.2 -1 833.35 -4.25Q838.5 -7.5 841.45 -13.75Q844.4 -20 844.4 -29.1Q844.4 -38.4 841.15 -45.65Q837.9 -52.9 831.95 -57.05Q826 -61.2 817.8 -61.2Q807.3 -61.2 801.55 -54.1Q795.8 -47 795.8 -34.7Q795.8 -27.6 797.65 -21.45Q799.5 -15.3 803 -10.7Q806.5 -6.1 811.3 -3.55Q816.1 -1 821.9 -1ZM916.7 -32.8L904 -0.1Q903.9 0.3 902.95 0.3Q902 0.3 901.8 -0.1L876.7 -54.2Q875.5 -57 874.35 -58.5Q873.2 -60 871.85 -60.65Q870.5 -61.3 868.5 -61.3Q868.2 -61.3 868.2 -61.9Q868.2 -62.5 868.5 -62.5Q869.8 -62.5 870.9 -62.4Q872 -62.3 873.3 -62.25Q874.6 -62.2 876.5 -62.2Q879.8 -62.2 882.1 -62.25Q884.4 -62.3 886.1 -62.4Q887.8 -62.5 889.2 -62.5Q889.5 -62.5 889.5 -61.9Q889.5 -61.3 889.2 -61.3Q885.2 -61.3 884.15 -59.85Q883.1 -58.4 885.1 -53.9L906.3 -8.6L902.5 -3.1L915.1 -35.1L916.7 -32.8ZM961.3 -62.5Q961.6 -62.5 961.6 -61.9Q961.6 -61.3 961.3 -61.3Q957.9 -61.3 955.15 -59.15Q952.4 -57 950.5 -52.2L930.1 -0.1Q930 0.3 929.05 0.3Q928.1 0.3 927.9 -0.1L902.8 -54.2Q901.2 -57.8 899.45 -59.55Q897.7 -61.3 895.1 -61.3Q894.8 -61.3 894.8 -61.9Q894.8 -62.5 895.1 -62.5Q896.4 -62.5 897.45 -62.4Q898.5 -62.3 899.7 -62.25Q900.9 -62.2 902.6 -62.2Q906.6 -62.2 908.65 -62.35Q910.7 -62.5 912.3 -62.5Q912.6 -62.5 912.6 -61.9Q912.6 -61.3 912.3 -61.3Q909.3 -61.3 909.15 -60Q909 -58.7 911.2 -53.9L932.4 -8.6L928.6 -3.1L947.9 -52.2Q949.6 -56.6 948.15 -58.95Q946.7 -61.3 941.9 -61.3Q941.6 -61.3 941.6 -61.9Q941.6 -62.5 941.9 -62.5Q944.3 -62.5 946.6 -62.35Q948.9 -62.2 952.4 -62.2Q955.3 -62.2 957.05 -62.35Q958.8 -62.5 961.3 -62.5ZM915.6 -35.1L922.5 -52.7Q924.3 -57.2 923.8 -59.25Q923.3 -61.3 920.2 -61.3Q920 -61.3 920 -61.9Q920 -62.5 920.2 -62.5Q921.3 -62.5 921.95 -62.4Q922.6 -62.3 923.6 -62.25Q924.6 -62.2 926.8 -62.2Q929.4 -62.2 931.1 -62.35Q932.8 -62.5 935.2 -62.5Q935.4 -62.5 935.4 -61.9Q935.4 -61.3 935.2 -61.3Q931.9 -61.3 929.4 -59.3Q926.9 -57.3 924.9 -52.2L917.2 -32.8L915.6 -35.1Z","w":960.9,"cap":62.5},"l1":{"d":"M19.9 -60.5Q13.7 -60.5 10.2 -57.05Q6.7 -53.6 5 -46Q4.9 -45.8 4.35 -45.8Q3.8 -45.8 3.8 -46.1Q4 -47.4 4.25 -49.8Q4.5 -52.2 4.7 -55Q4.9 -57.8 5.05 -60.4Q5.2 -63 5.2 -64.7Q5.2 -65.2 5.8 -65.2Q6.4 -65.2 6.4 -64.7Q6.4 -63.7 7.4 -63.25Q8.4 -62.8 9.7 -62.65Q11 -62.5 11.9 -62.5Q20.5 -62.2 32 -62.2Q39 -62.2 43.2 -62.35Q47.4 -62.5 51.3 -62.5Q54.7 -62.5 56.55 -62.95Q58.4 -63.4 58.9 -65Q59 -65.4 59.55 -65.4Q60.1 -65.4 60.1 -65Q59.9 -63.5 59.75 -60.8Q59.6 -58.1 59.45 -55.2Q59.3 -52.3 59.2 -49.8Q59.1 -47.3 59.1 -46.1Q59.1 -45.8 58.55 -45.8Q58 -45.8 58 -46.1Q57.3 -53.9 54 -57.2Q50.7 -60.5 44.2 -60.5Q40.7 -60.5 38.95 -60.05Q37.2 -59.6 36.65 -58.3Q36.1 -57 36.1 -54.2L36.1 -8.1Q36.1 -5.2 36.75 -3.7Q37.4 -2.2 39.35 -1.7Q41.3 -1.2 45.4 -1.2Q45.6 -1.2 45.6 -0.6Q45.6 0 45.4 0Q42.7 0 39.35 -0.1Q36 -0.2 32 -0.2Q28.2 -0.2 24.85 -0.1Q21.5 0 18.7 0Q18.4 0 18.4 -0.6Q18.4 -1.2 18.7 -1.2Q22.6 -1.2 24.65 -1.7Q26.7 -2.2 27.4 -3.7Q28.1 -5.2 28.1 -8.1L28.1 -54.4Q28.1 -57.1 27.5 -58.45Q26.9 -59.8 25.1 -60.15Q23.3 -60.5 19.9 -60.5ZM94.5 -8.1Q94.5 -5.2 95.05 -3.7Q95.6 -2.2 97.35 -1.7Q99.1 -1.2 102.6 -1.2Q102.8 -1.2 102.8 -0.6Q102.8 0 102.6 0Q100.1 0 97.05 -0.1Q94 -0.2 90.4 -0.2Q86.9 -0.2 83.8 -0.1Q80.7 0 78.2 0Q78 0 78 -0.6Q78 -1.2 78.2 -1.2Q81.7 -1.2 83.5 -1.7Q85.3 -2.2 85.9 -3.7Q86.5 -5.2 86.5 -8.1L86.5 -54.4Q86.5 -57.3 85.9 -58.75Q85.3 -60.2 83.5 -60.75Q81.7 -61.3 78.2 -61.3Q78 -61.3 78 -61.9Q78 -62.5 78.2 -62.5Q80.7 -62.5 83.8 -62.35Q86.9 -62.2 90.4 -62.2Q94 -62.2 97.1 -62.35Q100.2 -62.5 102.6 -62.5Q102.8 -62.5 102.8 -61.9Q102.8 -61.3 102.6 -61.3Q99.1 -61.3 97.4 -60.7Q95.7 -60.1 95.1 -58.6Q94.5 -57.1 94.5 -54.2L94.5 -8.1ZM158.8 -63.6Q162.6 -63.6 165.85 -63.25Q169.1 -62.9 171.95 -62.1Q174.8 -61.3 177.4 -60Q178.2 -59.7 178.35 -59.35Q178.5 -59 178.6 -57.8L179.9 -45.2Q179.9 -45 179.35 -44.85Q178.8 -44.7 178.7 -45.1Q176.2 -53.4 171.1 -57.65Q166 -61.9 158.1 -61.9Q150.1 -61.9 144.1 -58.2Q138.1 -54.5 134.7 -47.75Q131.3 -41 131.3 -31.8Q131.3 -25 133.4 -19.3Q135.5 -13.6 139.25 -9.35Q143 -5.1 147.95 -2.8Q152.9 -0.5 158.6 -0.5Q166.6 -0.5 171.55 -4.5Q176.5 -8.5 179.5 -16.7Q179.7 -17 180.2 -16.9Q180.7 -16.8 180.7 -16.5L179.6 -5.1Q179.5 -3.9 179.25 -3.6Q179 -3.3 178.3 -2.9Q173.2 -0.6 168.55 0.35Q163.9 1.3 158.6 1.3Q148 1.3 139.75 -2.85Q131.5 -7 126.8 -14.35Q122.1 -21.7 122.1 -31.4Q122.1 -38.6 124.85 -44.5Q127.6 -50.4 132.6 -54.7Q137.6 -59 144.25 -61.3Q150.9 -63.6 158.8 -63.6ZM207.2 -8.1L207.2 -54.4Q207.2 -57.3 206.6 -58.75Q206 -60.2 204.25 -60.75Q202.5 -61.3 199.1 -61.3Q198.8 -61.3 198.8 -61.9Q198.8 -62.5 199.1 -62.5Q201.6 -62.5 204.65 -62.35Q207.7 -62.2 211.1 -62.2Q214.7 -62.2 217.75 -62.35Q220.8 -62.5 223.2 -62.5Q223.4 -62.5 223.4 -61.9Q223.4 -61.3 223.2 -61.3Q219.7 -61.3 218 -60.7Q216.3 -60.1 215.7 -58.6Q215.1 -57.1 215.1 -54.2L215.1 -8.1Q215.1 -5.2 215.65 -3.7Q216.2 -2.2 217.95 -1.7Q219.7 -1.2 223.2 -1.2Q223.5 -1.2 223.5 -0.6Q223.5 0 223.2 0Q220.7 0 217.7 -0.1Q214.7 -0.2 211.1 -0.2Q207.7 -0.2 204.55 -0.1Q201.4 0 198.9 0Q198.7 0 198.7 -0.6Q198.7 -1.2 198.9 -1.2Q202.4 -1.2 204.2 -1.7Q206 -2.2 206.6 -3.7Q207.2 -5.2 207.2 -8.1ZM232.6 -14.5L217.4 -34L223.4 -39.2L238.2 -19.9Q242.5 -14.2 245.5 -10.6Q248.5 -7 250.55 -5.05Q252.6 -3.1 254.15 -2.25Q255.7 -1.4 257.15 -1.3Q258.6 -1.2 260.4 -1.2Q260.7 -1.2 260.7 -0.6Q260.7 0 260.4 0Q256 0 253.3 0Q250.6 0 249.2 0Q248.1 0 247.4 0.05Q246.7 0.1 246 0.1Q244.7 0.1 243.8 -0.4Q242.9 -0.9 241.7 -2.4Q240.5 -3.9 238.4 -6.8Q236.3 -9.7 232.6 -14.5ZM209.9 -27.8L235.6 -53.7Q239.4 -57.5 238.7 -59.4Q238 -61.3 232.9 -61.3Q232.6 -61.3 232.6 -61.9Q232.6 -62.5 232.9 -62.5Q235.4 -62.5 238 -62.35Q240.6 -62.2 244.9 -62.2Q249.1 -62.2 251.55 -62.35Q254 -62.5 256.2 -62.5Q256.5 -62.5 256.5 -61.9Q256.5 -61.3 256.2 -61.3Q252.3 -61.3 247.35 -59.35Q242.4 -57.4 238.1 -53.1L212.4 -27.7L209.9 -27.8ZM317.7 0L275.1 0Q274.8 0 274.8 -0.6Q274.8 -1.2 275.1 -1.2Q278.5 -1.2 280.25 -1.7Q282 -2.2 282.6 -3.7Q283.2 -5.2 283.2 -8.1L283.2 -54.4Q283.2 -57.3 282.6 -58.75Q282 -60.2 280.25 -60.75Q278.5 -61.3 275.1 -61.3Q274.8 -61.3 274.8 -61.9Q274.8 -62.5 275.1 -62.5L315.9 -62.5Q316.9 -62.5 316.9 -61.6L317.1 -49Q317.1 -48.7 316.55 -48.65Q316 -48.6 315.9 -48.9Q315.2 -54.4 312 -57.25Q308.8 -60.1 303.6 -60.1L298.5 -60.1Q295.5 -60.1 293.9 -59.6Q292.3 -59.1 291.7 -57.75Q291.1 -56.4 291.1 -54L291.1 -8.5Q291.1 -6.1 291.65 -4.75Q292.2 -3.4 293.7 -2.85Q295.2 -2.3 297.9 -2.3L304.5 -2.3Q310.2 -2.3 313.9 -5.65Q317.6 -9 319 -15.2Q319 -15.5 319.6 -15.4Q320.2 -15.3 320.2 -15Q319.8 -12.3 319.5 -8.5Q319.2 -4.7 319.2 -1.5Q319.2 0 317.7 0ZM312.1 -23Q312.1 -27.3 309.65 -29.35Q307.2 -31.4 301.8 -31.4L287.3 -31.4L287.3 -33.7L302.1 -33.7Q307.2 -33.7 309.6 -35.45Q312 -37.2 312 -40.9Q312 -41.1 312.55 -41.1Q313.1 -41.1 313.1 -40.9Q313.1 -37.8 313.05 -36.1Q313 -34.4 313 -32.5Q313 -30.2 313.15 -27.9Q313.3 -25.6 313.3 -23Q313.3 -22.8 312.7 -22.8Q312.1 -22.8 312.1 -23ZM354.9 -60.5Q348.7 -60.5 345.2 -57.05Q341.7 -53.6 340 -46Q339.9 -45.8 339.35 -45.8Q338.8 -45.8 338.8 -46.1Q339 -47.4 339.25 -49.8Q339.5 -52.2 339.7 -55Q339.9 -57.8 340.05 -60.4Q340.2 -63 340.2 -64.7Q340.2 -65.2 340.8 -65.2Q341.4 -65.2 341.4 -64.7Q341.4 -63.7 342.4 -63.25Q343.4 -62.8 344.7 -62.65Q346 -62.5 346.9 -62.5Q355.5 -62.2 367 -62.2Q374 -62.2 378.2 -62.35Q382.4 -62.5 386.3 -62.5Q389.7 -62.5 391.55 -62.95Q393.4 -63.4 393.9 -65Q394 -65.4 394.55 -65.4Q395.1 -65.4 395.1 -65Q394.9 -63.5 394.75 -60.8Q394.6 -58.1 394.45 -55.2Q394.3 -52.3 394.2 -49.8Q394.1 -47.3 394.1 -46.1Q394.1 -45.8 393.55 -45.8Q393 -45.8 393 -46.1Q392.3 -53.9 389 -57.2Q385.7 -60.5 379.2 -60.5Q375.7 -60.5 373.95 -60.05Q372.2 -59.6 371.65 -58.3Q371.1 -57 371.1 -54.2L371.1 -8.1Q371.1 -5.2 371.75 -3.7Q372.4 -2.2 374.35 -1.7Q376.3 -1.2 380.4 -1.2Q380.6 -1.2 380.6 -0.6Q380.6 0 380.4 0Q377.7 0 374.35 -0.1Q371 -0.2 367 -0.2Q363.2 -0.2 359.85 -0.1Q356.5 0 353.7 0Q353.4 0 353.4 -0.6Q353.4 -1.2 353.7 -1.2Q357.6 -1.2 359.65 -1.7Q361.7 -2.2 362.4 -3.7Q363.1 -5.2 363.1 -8.1L363.1 -54.4Q363.1 -57.1 362.5 -58.45Q361.9 -59.8 360.1 -60.15Q358.3 -60.5 354.9 -60.5ZM462 -60.5Q455.8 -60.5 452.3 -57.05Q448.8 -53.6 447.1 -46Q447 -45.8 446.45 -45.8Q445.9 -45.8 445.9 -46.1Q446.1 -47.4 446.35 -49.8Q446.6 -52.2 446.8 -55Q447 -57.8 447.15 -60.4Q447.3 -63 447.3 -64.7Q447.3 -65.2 447.9 -65.2Q448.5 -65.2 448.5 -64.7Q448.5 -63.7 449.5 -63.25Q450.5 -62.8 451.8 -62.65Q453.1 -62.5 454 -62.5Q462.6 -62.2 474.1 -62.2Q481.1 -62.2 485.3 -62.35Q489.5 -62.5 493.4 -62.5Q496.8 -62.5 498.65 -62.95Q500.5 -63.4 501 -65Q501.1 -65.4 501.65 -65.4Q502.2 -65.4 502.2 -65Q502 -63.5 501.85 -60.8Q501.7 -58.1 501.55 -55.2Q501.4 -52.3 501.3 -49.8Q501.2 -47.3 501.2 -46.1Q501.2 -45.8 500.65 -45.8Q500.1 -45.8 500.1 -46.1Q499.4 -53.9 496.1 -57.2Q492.8 -60.5 486.3 -60.5Q482.8 -60.5 481.05 -60.05Q479.3 -59.6 478.75 -58.3Q478.2 -57 478.2 -54.2L478.2 -8.1Q478.2 -5.2 478.85 -3.7Q479.5 -2.2 481.45 -1.7Q483.4 -1.2 487.5 -1.2Q487.7 -1.2 487.7 -0.6Q487.7 0 487.5 0Q484.8 0 481.45 -0.1Q478.1 -0.2 474.1 -0.2Q470.3 -0.2 466.95 -0.1Q463.6 0 460.8 0Q460.5 0 460.5 -0.6Q460.5 -1.2 460.8 -1.2Q464.7 -1.2 466.75 -1.7Q468.8 -2.2 469.5 -3.7Q470.2 -5.2 470.2 -8.1L470.2 -54.4Q470.2 -57.1 469.6 -58.45Q469 -59.8 467.2 -60.15Q465.4 -60.5 462 -60.5ZM552.4 1.2Q545.2 1.2 539.35 -1.35Q533.5 -3.9 529.35 -8.4Q525.2 -12.9 522.95 -18.75Q520.7 -24.6 520.7 -31.2Q520.7 -39.3 523.85 -45.4Q527 -51.5 532.2 -55.55Q537.4 -59.6 543.6 -61.6Q549.8 -63.6 555.9 -63.6Q563.3 -63.6 569.15 -60.95Q575 -58.3 579.1 -53.8Q583.2 -49.3 585.35 -43.6Q587.5 -37.9 587.5 -31.9Q587.5 -24.9 584.7 -18.9Q581.9 -12.9 577.05 -8.4Q572.2 -3.9 565.85 -1.35Q559.5 1.2 552.4 1.2ZM555.9 -1Q562.2 -1 567.35 -4.25Q572.5 -7.5 575.45 -13.75Q578.4 -20 578.4 -29.1Q578.4 -38.4 575.15 -45.65Q571.9 -52.9 565.95 -57.05Q560 -61.2 551.8 -61.2Q541.3 -61.2 535.55 -54.1Q529.8 -47 529.8 -34.7Q529.8 -27.6 531.65 -21.45Q533.5 -15.3 537 -10.7Q540.5 -6.1 545.3 -3.55Q550.1 -1 555.9 -1Z","w":592.4,"cap":62.5},"l2":{"d":"M15.4 -51.3Q15.4 -47.3 17.4 -44.4Q19.4 -41.5 22.6 -39.25Q25.8 -37 29.4 -34.8Q33.1 -32.6 36.55 -30.1Q40 -27.6 42.25 -24.25Q44.5 -20.9 44.5 -16.1Q44.5 -11.2 41.95 -7.3Q39.4 -3.4 34.75 -1.1Q30.1 1.2 23.6 1.2Q21 1.2 18.35 0.75Q15.7 0.3 13.3 -0.5Q10.9 -1.3 8.9 -2.5Q8.5 -2.8 8.25 -3.2Q8 -3.6 8 -4.4L7 -18.7Q6.9 -19.2 7.45 -19.25Q8 -19.3 8.1 -18.9Q9 -15.8 10.5 -12.6Q12 -9.4 14.1 -6.75Q16.2 -4.1 19.15 -2.4Q22.1 -0.7 26 -0.7Q28.7 -0.7 31.25 -1.7Q33.8 -2.7 35.4 -5.05Q37 -7.4 37 -11.6Q37 -16.4 34.9 -19.7Q32.8 -23 29.5 -25.4Q26.2 -27.8 22.5 -30Q19 -32.2 15.75 -34.6Q12.5 -37 10.5 -40.15Q8.5 -43.3 8.5 -47.8Q8.5 -53.2 11.35 -56.7Q14.2 -60.2 18.65 -61.9Q23.1 -63.6 27.8 -63.6Q30.9 -63.6 34.1 -63Q37.3 -62.4 39.9 -61.3Q40.8 -60.9 41.1 -60.45Q41.4 -60 41.4 -59.5L41.9 -47Q41.9 -46.7 41.4 -46.6Q40.9 -46.5 40.7 -46.9Q40.4 -48.6 39.4 -51.15Q38.4 -53.7 36.7 -56.15Q35 -58.6 32.35 -60.25Q29.7 -61.9 25.9 -61.9Q22.4 -61.9 20.1 -60.45Q17.8 -59 16.6 -56.65Q15.4 -54.3 15.4 -51.3ZM116.1 -54.2Q116.1 -57.1 115.55 -58.6Q115 -60.1 113.15 -60.7Q111.3 -61.3 107.5 -61.3Q107.2 -61.3 107.2 -61.9Q107.2 -62.5 107.5 -62.5Q109.9 -62.5 113.05 -62.35Q116.2 -62.2 120.1 -62.2Q123.5 -62.2 126.75 -62.35Q130 -62.5 132.4 -62.5Q132.7 -62.5 132.7 -61.9Q132.7 -61.3 132.4 -61.3Q128.9 -61.3 127.05 -60.75Q125.2 -60.2 124.6 -58.75Q124 -57.3 124 -54.4L124 -8.1Q124 -5.2 124.6 -3.7Q125.2 -2.2 127.05 -1.7Q128.9 -1.2 132.4 -1.2Q132.7 -1.2 132.7 -0.6Q132.7 0 132.4 0Q130 0 126.75 -0.1Q123.5 -0.2 120.1 -0.2Q116.2 -0.2 113.05 -0.1Q109.9 0 107.5 0Q107.2 0 107.2 -0.6Q107.2 -1.2 107.5 -1.2Q111.3 -1.2 113.15 -1.7Q115 -2.2 115.55 -3.7Q116.1 -5.2 116.1 -8.1L116.1 -54.2ZM75.4 -31.4L75.4 -33.7L119.6 -33.7L119.6 -31.4L75.4 -31.4ZM71.7 -8.1L71.7 -54.4Q71.7 -57.3 71.1 -58.75Q70.5 -60.2 68.7 -60.75Q66.9 -61.3 63.4 -61.3Q63.1 -61.3 63.1 -61.9Q63.1 -62.5 63.4 -62.5Q65.9 -62.5 69 -62.35Q72.1 -62.2 75.5 -62.2Q79.5 -62.2 82.65 -62.35Q85.8 -62.5 88.3 -62.5Q88.5 -62.5 88.5 -61.9Q88.5 -61.3 88.3 -61.3Q84.6 -61.3 82.75 -60.7Q80.9 -60.1 80.25 -58.6Q79.6 -57.1 79.6 -54.2L79.6 -8.1Q79.6 -5.2 80.2 -3.7Q80.8 -2.2 82.7 -1.7Q84.6 -1.2 88.3 -1.2Q88.5 -1.2 88.5 -0.6Q88.5 0 88.3 0Q85.7 0 82.6 -0.1Q79.5 -0.2 75.5 -0.2Q72.1 -0.2 68.9 -0.1Q65.7 0 63.2 0Q63 0 63 -0.6Q63 -1.2 63.2 -1.2Q66.8 -1.2 68.65 -1.7Q70.5 -2.2 71.1 -3.7Q71.7 -5.2 71.7 -8.1ZM182.6 1.2Q175.4 1.2 169.55 -1.35Q163.7 -3.9 159.55 -8.4Q155.4 -12.9 153.15 -18.75Q150.9 -24.6 150.9 -31.2Q150.9 -39.3 154.05 -45.4Q157.2 -51.5 162.4 -55.55Q167.6 -59.6 173.8 -61.6Q180 -63.6 186.1 -63.6Q193.5 -63.6 199.35 -60.95Q205.2 -58.3 209.3 -53.8Q213.4 -49.3 215.55 -43.6Q217.7 -37.9 217.7 -31.9Q217.7 -24.9 214.9 -18.9Q212.1 -12.9 207.25 -8.4Q202.4 -3.9 196.05 -1.35Q189.7 1.2 182.6 1.2ZM186.1 -1Q192.4 -1 197.55 -4.25Q202.7 -7.5 205.65 -13.75Q208.6 -20 208.6 -29.1Q208.6 -38.4 205.35 -45.65Q202.1 -52.9 196.15 -57.05Q190.2 -61.2 182 -61.2Q171.5 -61.2 165.75 -54.1Q160 -47 160 -34.7Q160 -27.6 161.85 -21.45Q163.7 -15.3 167.2 -10.7Q170.7 -6.1 175.5 -3.55Q180.3 -1 186.1 -1ZM280.9 -32.8L268.2 -0.1Q268.1 0.3 267.15 0.3Q266.2 0.3 266 -0.1L240.9 -54.2Q239.7 -57 238.55 -58.5Q237.4 -60 236.05 -60.65Q234.7 -61.3 232.7 -61.3Q232.4 -61.3 232.4 -61.9Q232.4 -62.5 232.7 -62.5Q234 -62.5 235.1 -62.4Q236.2 -62.3 237.5 -62.25Q238.8 -62.2 240.7 -62.2Q244 -62.2 246.3 -62.25Q248.6 -62.3 250.3 -62.4Q252 -62.5 253.4 -62.5Q253.7 -62.5 253.7 -61.9Q253.7 -61.3 253.4 -61.3Q249.4 -61.3 248.35 -59.85Q247.3 -58.4 249.3 -53.9L270.5 -8.6L266.7 -3.1L279.3 -35.1L280.9 -32.8ZM325.5 -62.5Q325.8 -62.5 325.8 -61.9Q325.8 -61.3 325.5 -61.3Q322.1 -61.3 319.35 -59.15Q316.6 -57 314.7 -52.2L294.3 -0.1Q294.2 0.3 293.25 0.3Q292.3 0.3 292.1 -0.1L267 -54.2Q265.4 -57.8 263.65 -59.55Q261.9 -61.3 259.3 -61.3Q259 -61.3 259 -61.9Q259 -62.5 259.3 -62.5Q260.6 -62.5 261.65 -62.4Q262.7 -62.3 263.9 -62.25Q265.1 -62.2 266.8 -62.2Q270.8 -62.2 272.85 -62.35Q274.9 -62.5 276.5 -62.5Q276.8 -62.5 276.8 -61.9Q276.8 -61.3 276.5 -61.3Q273.5 -61.3 273.35 -60Q273.2 -58.7 275.4 -53.9L296.6 -8.6L292.8 -3.1L312.1 -52.2Q313.8 -56.6 312.35 -58.95Q310.9 -61.3 306.1 -61.3Q305.8 -61.3 305.8 -61.9Q305.8 -62.5 306.1 -62.5Q308.5 -62.5 310.8 -62.35Q313.1 -62.2 316.6 -62.2Q319.5 -62.2 321.25 -62.35Q323 -62.5 325.5 -62.5ZM279.8 -35.1L286.7 -52.7Q288.5 -57.2 288 -59.25Q287.5 -61.3 284.4 -61.3Q284.2 -61.3 284.2 -61.9Q284.2 -62.5 284.4 -62.5Q285.5 -62.5 286.15 -62.4Q286.8 -62.3 287.8 -62.25Q288.8 -62.2 291 -62.2Q293.6 -62.2 295.3 -62.35Q297 -62.5 299.4 -62.5Q299.6 -62.5 299.6 -61.9Q299.6 -61.3 299.4 -61.3Q296.1 -61.3 293.6 -59.3Q291.1 -57.3 289.1 -52.2L281.4 -32.8L279.8 -35.1Z","w":325.1,"cap":62.5}},"manr":{"one":{"d":"M24.3 0L24.3 -60.7L1 -60.7L1 -72L59.65 -72L59.65 -60.7L36.35 -60.7L36.35 0L24.3 0ZM84.65 0L84.65 -72L96.7 -72L96.7 0L84.65 0ZM158.15 1.5Q147.35 1.5 139.65 -3.23Q131.95 -7.95 127.82 -16.4Q123.7 -24.85 123.7 -36Q123.7 -47.15 127.82 -55.6Q131.95 -64.05 139.65 -68.78Q147.35 -73.5 158.15 -73.5Q170.6 -73.5 178.9 -67.28Q187.2 -61.05 190.55 -50.5L178.4 -47.15Q176.3 -54.2 171.25 -58.18Q166.2 -62.15 158.15 -62.15Q150.9 -62.15 146.07 -58.9Q141.25 -55.65 138.82 -49.78Q136.4 -43.9 136.35 -36Q136.35 -28.1 138.77 -22.23Q141.2 -16.35 146.05 -13.1Q150.9 -9.85 158.15 -9.85Q166.2 -9.85 171.25 -13.85Q176.3 -17.85 178.4 -24.85L190.55 -21.5Q187.2 -10.95 178.9 -4.73Q170.6 1.5 158.15 1.5ZM217.55 0L217.55 -72L229.6 -72L229.6 -38.6L258.35 -72L273.15 -72L242.2 -36.7L275.25 0L259.95 0L229.6 -33.6L229.6 0L217.55 0ZM298.25 0L298.25 -72L344.75 -72L344.75 -60.7L310.3 -60.7L310.3 -42.95L338.75 -42.95L338.75 -31.65L310.3 -31.65L310.3 -11.3L344.75 -11.3L344.75 0L298.25 0ZM390.05 0L390.05 -60.7L366.75 -60.7L366.75 -72L425.4 -72L425.4 -60.7L402.1 -60.7L402.1 0L390.05 0ZM502.7 0L502.7 -60.7L479.4 -60.7L479.4 -72L538.05 -72L538.05 -60.7L514.75 -60.7L514.75 0L502.7 0ZM592.5 1.5Q581.7 1.5 574 -3.23Q566.3 -7.95 562.17 -16.4Q558.05 -24.85 558.05 -36Q558.05 -47.15 562.17 -55.6Q566.3 -64.05 574 -68.78Q581.7 -73.5 592.5 -73.5Q603.3 -73.5 611.02 -68.78Q618.75 -64.05 622.88 -55.6Q627 -47.15 627 -36Q627 -24.85 622.88 -16.4Q618.75 -7.95 611.02 -3.23Q603.3 1.5 592.5 1.5ZM592.5 -9.85Q599.75 -9.8 604.58 -13.05Q609.4 -16.3 611.83 -22.2Q614.25 -28.1 614.25 -36Q614.25 -43.9 611.83 -49.73Q609.4 -55.55 604.58 -58.8Q599.75 -62.05 592.5 -62.15Q585.25 -62.2 580.45 -58.95Q575.65 -55.7 573.22 -49.8Q570.8 -43.9 570.8 -36Q570.8 -28.1 573.2 -22.27Q575.6 -16.45 580.42 -13.2Q585.25 -9.95 592.5 -9.85ZM715.65 1.5Q707.75 1.5 701.42 -1.25Q695.1 -4 691.03 -9.13Q686.95 -14.25 685.85 -21.3L698.35 -23.2Q699.95 -16.8 704.92 -13.3Q709.9 -9.8 716.4 -9.8Q720.25 -9.8 723.65 -11Q727.05 -12.2 729.17 -14.5Q731.3 -16.8 731.3 -20.15Q731.3 -21.65 730.8 -22.93Q730.3 -24.2 729.33 -25.2Q728.35 -26.2 726.83 -27.03Q725.3 -27.85 723.3 -28.45L704.7 -33.95Q702.3 -34.65 699.52 -35.83Q696.75 -37 694.27 -39.08Q691.8 -41.15 690.22 -44.38Q688.65 -47.6 688.65 -52.35Q688.65 -59.3 692.17 -64.03Q695.7 -68.75 701.67 -71.1Q707.65 -73.45 714.95 -73.4Q722.35 -73.35 728.15 -70.88Q733.95 -68.4 737.85 -63.7Q741.75 -59 743.35 -52.35L730.4 -50.1Q729.6 -53.9 727.33 -56.58Q725.05 -59.25 721.77 -60.65Q718.5 -62.05 714.8 -62.15Q711.2 -62.2 708.13 -61.08Q705.05 -59.95 703.17 -57.85Q701.3 -55.75 701.3 -52.95Q701.3 -50.3 702.9 -48.63Q704.5 -46.95 706.88 -45.98Q709.25 -45 711.7 -44.35L724.6 -40.75Q727.25 -40.05 730.55 -38.85Q733.85 -37.65 736.9 -35.5Q739.95 -33.35 741.92 -29.85Q743.9 -26.35 743.9 -20.95Q743.9 -15.35 741.58 -11.13Q739.25 -6.9 735.3 -4.1Q731.35 -1.3 726.28 0.1Q721.2 1.5 715.65 1.5ZM770.75 0L770.75 -72L782.8 -72L782.8 -41.7L816.9 -41.7L816.9 -72L828.9 -72L828.9 0L816.9 0L816.9 -30.4L782.8 -30.4L782.8 0L770.75 0ZM889.35 1.5Q878.55 1.5 870.85 -3.23Q863.15 -7.95 859.02 -16.4Q854.9 -24.85 854.9 -36Q854.9 -47.15 859.02 -55.6Q863.15 -64.05 870.85 -68.78Q878.55 -73.5 889.35 -73.5Q900.15 -73.5 907.88 -68.78Q915.6 -64.05 919.73 -55.6Q923.85 -47.15 923.85 -36Q923.85 -24.85 919.73 -16.4Q915.6 -7.95 907.88 -3.23Q900.15 1.5 889.35 1.5ZM889.35 -9.85Q896.6 -9.8 901.42 -13.05Q906.25 -16.3 908.67 -22.2Q911.1 -28.1 911.1 -36Q911.1 -43.9 908.67 -49.73Q906.25 -55.55 901.42 -58.8Q896.6 -62.05 889.35 -62.15Q882.1 -62.2 877.3 -58.95Q872.5 -55.7 870.08 -49.8Q867.65 -43.9 867.65 -36Q867.65 -28.1 870.05 -22.27Q872.45 -16.45 877.27 -13.2Q882.1 -9.95 889.35 -9.85ZM965.05 0L944 -72L956.65 -72L971 -20L985.3 -71.9L997.95 -72L1012.3 -20L1026.6 -72L1039.25 -72L1018.25 0L1006.35 0L991.6 -51.2L976.95 0L965.05 0Z","w":1040.4,"cap":72},"l1":{"d":"M24.3 0L24.3 -60.7L1 -60.7L1 -72L59.65 -72L59.65 -60.7L36.35 -60.7L36.35 0L24.3 0ZM84.65 0L84.65 -72L96.7 -72L96.7 0L84.65 0ZM158.15 1.5Q147.35 1.5 139.65 -3.23Q131.95 -7.95 127.82 -16.4Q123.7 -24.85 123.7 -36Q123.7 -47.15 127.82 -55.6Q131.95 -64.05 139.65 -68.78Q147.35 -73.5 158.15 -73.5Q170.6 -73.5 178.9 -67.28Q187.2 -61.05 190.55 -50.5L178.4 -47.15Q176.3 -54.2 171.25 -58.18Q166.2 -62.15 158.15 -62.15Q150.9 -62.15 146.07 -58.9Q141.25 -55.65 138.82 -49.78Q136.4 -43.9 136.35 -36Q136.35 -28.1 138.77 -22.23Q141.2 -16.35 146.05 -13.1Q150.9 -9.85 158.15 -9.85Q166.2 -9.85 171.25 -13.85Q176.3 -17.85 178.4 -24.85L190.55 -21.5Q187.2 -10.95 178.9 -4.73Q170.6 1.5 158.15 1.5ZM217.55 0L217.55 -72L229.6 -72L229.6 -38.6L258.35 -72L273.15 -72L242.2 -36.7L275.25 0L259.95 0L229.6 -33.6L229.6 0L217.55 0ZM298.25 0L298.25 -72L344.75 -72L344.75 -60.7L310.3 -60.7L310.3 -42.95L338.75 -42.95L338.75 -31.65L310.3 -31.65L310.3 -11.3L344.75 -11.3L344.75 0L298.25 0ZM390.05 0L390.05 -60.7L366.75 -60.7L366.75 -72L425.4 -72L425.4 -60.7L402.1 -60.7L402.1 0L390.05 0ZM502.7 0L502.7 -60.7L479.4 -60.7L479.4 -72L538.05 -72L538.05 -60.7L514.75 -60.7L514.75 0L502.7 0ZM592.5 1.5Q581.7 1.5 574 -3.23Q566.3 -7.95 562.17 -16.4Q558.05 -24.85 558.05 -36Q558.05 -47.15 562.17 -55.6Q566.3 -64.05 574 -68.78Q581.7 -73.5 592.5 -73.5Q603.3 -73.5 611.02 -68.78Q618.75 -64.05 622.88 -55.6Q627 -47.15 627 -36Q627 -24.85 622.88 -16.4Q618.75 -7.95 611.02 -3.23Q603.3 1.5 592.5 1.5ZM592.5 -9.85Q599.75 -9.8 604.58 -13.05Q609.4 -16.3 611.83 -22.2Q614.25 -28.1 614.25 -36Q614.25 -43.9 611.83 -49.73Q609.4 -55.55 604.58 -58.8Q599.75 -62.05 592.5 -62.15Q585.25 -62.2 580.45 -58.95Q575.65 -55.7 573.22 -49.8Q570.8 -43.9 570.8 -36Q570.8 -28.1 573.2 -22.27Q575.6 -16.45 580.42 -13.2Q585.25 -9.95 592.5 -9.85Z","w":630,"cap":72},"l2":{"d":"M33.65 1.5Q25.75 1.5 19.43 -1.25Q13.1 -4 9.03 -9.13Q4.95 -14.25 3.85 -21.3L16.35 -23.2Q17.95 -16.8 22.93 -13.3Q27.9 -9.8 34.4 -9.8Q38.25 -9.8 41.65 -11Q45.05 -12.2 47.18 -14.5Q49.3 -16.8 49.3 -20.15Q49.3 -21.65 48.8 -22.93Q48.3 -24.2 47.33 -25.2Q46.35 -26.2 44.83 -27.03Q43.3 -27.85 41.3 -28.45L22.7 -33.95Q20.3 -34.65 17.52 -35.83Q14.75 -37 12.28 -39.08Q9.8 -41.15 8.23 -44.38Q6.65 -47.6 6.65 -52.35Q6.65 -59.3 10.18 -64.03Q13.7 -68.75 19.68 -71.1Q25.65 -73.45 32.95 -73.4Q40.35 -73.35 46.15 -70.88Q51.95 -68.4 55.85 -63.7Q59.75 -59 61.35 -52.35L48.4 -50.1Q47.6 -53.9 45.33 -56.58Q43.05 -59.25 39.78 -60.65Q36.5 -62.05 32.8 -62.15Q29.2 -62.2 26.13 -61.08Q23.05 -59.95 21.18 -57.85Q19.3 -55.75 19.3 -52.95Q19.3 -50.3 20.9 -48.63Q22.5 -46.95 24.88 -45.98Q27.25 -45 29.7 -44.35L42.6 -40.75Q45.25 -40.05 48.55 -38.85Q51.85 -37.65 54.9 -35.5Q57.95 -33.35 59.93 -29.85Q61.9 -26.35 61.9 -20.95Q61.9 -15.35 59.58 -11.13Q57.25 -6.9 53.3 -4.1Q49.35 -1.3 44.28 0.1Q39.2 1.5 33.65 1.5ZM88.75 0L88.75 -72L100.8 -72L100.8 -41.7L134.9 -41.7L134.9 -72L146.9 -72L146.9 0L134.9 0L134.9 -30.4L100.8 -30.4L100.8 0L88.75 0ZM207.35 1.5Q196.55 1.5 188.85 -3.23Q181.15 -7.95 177.03 -16.4Q172.9 -24.85 172.9 -36Q172.9 -47.15 177.03 -55.6Q181.15 -64.05 188.85 -68.78Q196.55 -73.5 207.35 -73.5Q218.15 -73.5 225.88 -68.78Q233.6 -64.05 237.73 -55.6Q241.85 -47.15 241.85 -36Q241.85 -24.85 237.73 -16.4Q233.6 -7.95 225.88 -3.23Q218.15 1.5 207.35 1.5ZM207.35 -9.85Q214.6 -9.8 219.43 -13.05Q224.25 -16.3 226.68 -22.2Q229.1 -28.1 229.1 -36Q229.1 -43.9 226.68 -49.73Q224.25 -55.55 219.43 -58.8Q214.6 -62.05 207.35 -62.15Q200.1 -62.2 195.3 -58.95Q190.5 -55.7 188.07 -49.8Q185.65 -43.9 185.65 -36Q185.65 -28.1 188.05 -22.27Q190.45 -16.45 195.28 -13.2Q200.1 -9.95 207.35 -9.85ZM283.05 0L262 -72L274.65 -72L289 -20L303.3 -71.9L315.95 -72L330.3 -20L344.6 -72L357.25 -72L336.25 0L324.35 0L309.6 -51.2L294.95 0L283.05 0Z","w":358.4,"cap":72}}};
+const FILES = ["1-bilet.svg","1-bilet-16px.svg","1-bilet-lockup-line.svg","1-bilet-lockup-two-lines.svg","1-bilet-lockup-stacked.svg","1-bilet-stand.svg","2-koreshok.svg","2-koreshok-16px.svg","2-koreshok-lockup-line.svg","2-koreshok-lockup-two-lines.svg","2-koreshok-lockup-stacked.svg","3-portal.svg","3-portal-16px.svg","3-portal-lockup-line.svg","3-portal-lockup-two-lines.svg","3-portal-lockup-stacked.svg","wordmark-ticket-to-show.svg"];
+(() => {
+const NS = 'http://www.w3.org/2000/svg';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const byId = id => MARKS.find(m => m.id === id);
+const padBB = (bb, p) => [bb[0] - p, bb[1] - p, bb[2] + 2 * p, bb[3] + 2 * p];
+const vbs = a => a.map(f).join(' ');
+const el = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+// ── тексты ─────────────────────────────────────────────────────────────
+const TXT = {
+  bilet: {
+    tag: 'Мастер-знак',
+    line: 'Билет с прямыми углами, двумя круглыми вырезами на каждом торце и одним глазом. Ног нет: в покое это просто билет, характер — во взгляде.',
+    lineage: ['26 «С двух концов» — 9', '75 с миндалиной — 8', 'силуэт — эскиз владельца'],
+    pros: [
+      'Силуэт из эскиза владельца: прямоугольник и круглые вырезы — спокойная форма, которая держится на 16 px и читается без подписи.',
+      'Без ног — дальше всех от Dice и спокоен там, где платят: в шапке, у кнопки оплаты, на билете.',
+      'Глаз-миндалина продолжает нынешний логотип — узнаваемость не обнуляется.',
+      'Билеты встают торец к торцу, вырезы смыкаются в круглые отверстия — из знака растёт лента.',
+    ],
+    fix: 'Билет 92 × 140, углы прямые. Вырезы — радиус 9 % ширины, делят торец на три равные полки. Миндалина — 62 % ширины, чуть выше центра. Зрачок сплошной и смотрит вправо — на надпись. Для 16 px свой рисунок: вырезы и глаз крупнее.',
+    risk: 'Силуэт билета описателен для билетного сервиса — охрану даёт глаз. Нужен поиск по глазам (Венский код 02.09.01).',
+    motion: 'Моргает раз в 4 секунды и следит за курсором; без курсора смотрит на надпись.',
+    pattern: { name: 'Рулон', text: 'Билеты встают торец к торцу, вырезы смыкаются в круглые отверстия — лента из рулона. Все спят, один открыт и светится цветом жанра. Лента ползёт вверх: фон сторис, лоадер, оборот билета, мерч.' },
+  },
+  koreshok: {
+    tag: 'По референсу',
+    line: 'Половина билета после контроля. Прямой край с вырезами — линия отрыва, круглая чаша — нижнее веко; глаз смотрит вверх, на сцену.',
+    lineage: ['референс владельца', 'перфорация 26', 'зрачок с бликом'],
+    pros: [
+      'Самый простой силуэт из финалистов: полукруг, три выреза, зрачок. Держится на 16 px и в вышивке.',
+      'Смысл — корешок, который остаётся у зрителя: билет сработал, зритель уже в зале.',
+      'Блик оживляет взгляд без миндалины: глаз живой даже в одну краску.',
+      'Низкий широкий силуэт ровно встаёт в строку с надписью.',
+    ],
+    fix: 'Полукруг, три выреза радиусом 6 % ширины через 30 % ширины. Зрачок — круг в 30 % ширины чуть ниже середины чаши, блик — на краю зрачка справа сверху. Для 16 px вырезы и зрачок крупнее.',
+    risk: 'Круглый глаз с бликом — частый мотив: охрану даёт сочетание с вырезами линии отрыва. В квадратной иконке полукруг занимает половину высоты.',
+    motion: 'Смотрит вверх, на сцену; моргает — зрачок сжимается в щель.',
+    pattern: { name: 'Амфитеатр', text: 'Корешки рядами дугой, как места в зале; все спят. Один просыпается, светится цветом жанра и смотрит на сцену — как выбранное место на схеме.' },
+  },
+  portal: {
+    tag: 'Запасной',
+    line: 'Ноги не приставлены, а вырезаны из тела аркой — проём сцены внутри билета.',
+    lineage: ['119, 120 — оставлены владельцем', '125 — раунд 10'],
+    pros: [
+      'Ноги — часть силуэта, а не отдельные палочки: от Dice далеко.',
+      'Арка читается как портал сцены — театр без маски и занавеса.',
+      'Крупный глаз 120 держит характер.',
+    ],
+    fix: '5 зубцов только сверху, арка 30 % ширины и 40 % высоты, тавров нет. Для 16 px — 3 зубца и широкая арка.',
+    risk: 'Низ без зубцов — билет читается слабее. Арка — театральный символ, а такие в первых раундах не прошли.',
+    motion: 'Взгляд обходит зал слева направо и останавливается на зрителе; моргает.',
+    pattern: { name: 'Анфилада', text: 'Сетка порталов — коридор дверей; все глаза разом следят за курсором. Фон промо и пустых состояний.' },
+  },
+};
+
+// ── статичная графика ────────────────────────────────────────────────
+const pick = (m, h) => (h <= 24 && m.small ? m.small : m);
+function svgMark(m, h, color, st, cls = '') {
+  const s = pick(m, h);
+  return `<svg class="${cls}" viewBox="${vbs(s.bb)}" style="height:${h}px;fill:${color}" aria-hidden="true"><path d="${flat(s, st)}"/></svg>`;
+}
+function svgLock(m, type, font, h, color, extra = '') {
+  const s = h <= 30 && m.small ? m.small : m;
+  const L = lockupInner(s, WM, type, font);
+  return `<svg viewBox="${vbs(L.vb)}" style="height:${h}px;fill:${color};max-width:100%;overflow:visible" role="img" aria-label="Ticket to Show" ${extra}>${L.inner}</svg>`;
+}
+
+// ── движение ────────────────────────────────────────────────────────
+const ANIMS = [], LOOPS = [], VIS = new Set();
+let AID = 0;
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? VIS.add(e.target) : VIS.delete(e.target)), { rootMargin: '80px' });
+const watch = h => { if (!h.__w) { h.__w = 1; io.observe(h); } };
+const mouse = { x: 0, y: 0, t: -1e9 };
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = performance.now(); }, { passive: true });
+
+const blink = (t, per, off = 0) => { const p = (((t + off) % per) + per) % per; return p < 0.22 ? Math.abs(Math.cos(p / 0.22 * Math.PI)) : 1; };
+const easeIO = x => x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+const hop = x => (x > 0 && x < 1 ? Math.sin(x * Math.PI) : 0);
+let rects = new Map();
+const rectOf = h => { let r = rects.get(h); if (!r) { r = h.getBoundingClientRect(); rects.set(h, r); } return r; };
+function lookAt(a, idle) {
+  if (a.follow && performance.now() - mouse.t < 2600) {
+    let cx, cy;
+    if (a.center) [cx, cy] = a.center();
+    else { const r = rectOf(a.g); cx = r.left + r.width / 2; cy = r.top + r.height * 0.42; }
+    const dx = mouse.x - cx, dy = mouse.y - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 240);
+    return [dx / d * k, dy / d * k];
+  }
+  return idle;
+}
+const towards = (a, tg, k = 0.1) => { a.st.lx += (tg[0] - a.st.lx) * k; a.st.ly += (tg[1] - a.st.ly) * k; };
+const DRIVE = {
+  bilet(a, t) {
+    a.st.open = blink(t, 4.2, a.phase);
+    const p = (((t + a.phase) % 9) + 9) % 9;
+    const idle = p < 3.2 ? [0.75, -0.1] : p < 4.4 ? [0, 0] : p < 6.2 ? [-0.8, 0.15] : p < 7.4 ? [0.2, -0.75] : [0.75, -0.1];
+    towards(a, lookAt(a, idle));
+  },
+  koreshok(a, t) {
+    a.st.open = blink(t, 3.8, a.phase + 0.5);
+    const p = (((t + a.phase) % 8) + 8) % 8;
+    const idle = p < 2.6 ? [0, -1] : p < 3.8 ? [0.9, -0.2] : p < 5 ? [-0.9, -0.2] : p < 6.4 ? [0.2, 0.7] : [0, -1];
+    towards(a, lookAt(a, idle), 0.09);
+  },
+  portal(a, t) {
+    a.st.open = blink(t, 5, a.phase + 1.3);
+    const p = (((t + a.phase) % 6.4) + 6.4) % 6.4;
+    const idle = p < 2.6 ? [-0.9 + 1.8 * easeIO(p / 2.6), 0.15] : p < 3.4 ? [0.9 * (1 - easeIO((p - 2.6) / 0.8)), 0.15 * (1 - easeIO((p - 2.6) / 0.8))] : [0, 0];
+    towards(a, lookAt(a, idle), 0.12);
+  },
+  still() {},
+};
+function draw(a) {
+  const gm = geom(a.m, a.st);
+  a.b.setAttribute('d', gm.body);
+  a.c.setAttribute('d', gm.clip || 'M0 0Z');
+  const p = gm.pupil;
+  if (p) { a.p.setAttribute('cx', f(p.cx)); a.p.setAttribute('cy', f(p.cy)); a.p.setAttribute('r', f(p.r)); } else a.p.setAttribute('r', '0');
+  a.up.setAttribute('transform', `translate(0 ${f(a.st.bob || 0)})`);
+  if (a.m.feetP) a.ft.setAttribute('d', a.m.feetP.map(([x, y, r], i) => humpCW(x, y + ((i ? a.st.fr : a.st.fl) || 0), r)).join(''));
+  else a.ft.setAttribute('d', a.m.feet || '');
+}
+function animInto(parent, m, o = {}) {
+  const id = 'ac' + AID++;
+  const g = el('g');
+  g.innerHTML = `<clipPath id="${id}"><path/></clipPath><g class="up"><path class="b"/><circle class="p" clip-path="url(#${id})"/></g><path class="ft"/>`;
+  if (o.fill) g.style.fill = o.fill;
+  if (o.transform) g.setAttribute('transform', o.transform);
+  parent.appendChild(g);
+  const host = o.host || (parent.ownerSVGElement || parent).closest('section, .mock, .hero, .rk') || parent;
+  const a = {
+    m, g, host, up: g.querySelector('.up'), b: g.querySelector('.b'), p: g.querySelector('.p'),
+    c: g.querySelector('clipPath path'), ft: g.querySelector('.ft'),
+    st: Object.assign({ open: 1, lx: 0, ly: 0, bob: 0, fl: 0, fr: 0 }, o.state || {}),
+    drive: o.drive || DRIVE[o.kind || m.id] || DRIVE.bilet, phase: o.phase || 0,
+    follow: o.follow !== false, center: o.center || null, group: o.group || '',
+  };
+  draw(a);
+  if (!RM && !o.static) { ANIMS.push(a); watch(host); }
+  return a;
+}
+function tick(now) {
+  rects = new Map();
+  const t = now / 1000;
+  for (const a of ANIMS) if (VIS.has(a.host)) { a.drive(a, t); draw(a); }
+  for (const L of LOOPS) if (VIS.has(L.host)) L.fn(t);
+  requestAnimationFrame(tick);
+}
+const loop = (host, fn) => { if (RM) return; LOOPS.push({ host, fn }); watch(host); };
+
+// анимированная связка: знак живой, надпись в кривых
+function animLock(box, m, type, font, color, style = '') {
+  const L = lockupInner(m, WM, type, font), parts = lockupParts(m, WM, type, font);
+  const svg = el('svg', { viewBox: vbs(L.vb), role: 'img', 'aria-label': 'Ticket to Show', style: `fill:${color};overflow:visible;${style}` });
+  box.appendChild(svg);
+  const a = animInto(svg, m, {});
+  for (const p of parts.parts) svg.appendChild(el('path', { d: p.d, transform: `translate(${f(p.x)} ${f(p.y)}) scale(${f(p.s * 1e4) / 1e4})` }));
+  return a;
+}
+
+// ── построение ──────────────────────────────────────────────────────
+function construct(m) {
+  const vb = padBB(m.bb, 36), t = m.t, n = t.n, step = (t.x1 - t.x0) / (2 * n);
+  const X0 = vb[0], Y0 = vb[1], X1 = vb[0] + vb[2], Y1 = vb[1] + vb[3];
+  if (m.kind !== 'eye') return construct2(m, vb);
+  const L = (x1, y1, x2, y2, c = 'var(--n800)', w = 0.4, da = '') => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}" ${da ? `stroke-dasharray="${da}"` : ''}/>`;
+  const C = (cx, cy, r, c = 'var(--n500)', w = 0.45, da = '2 1.6') => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="none" stroke="${c}" stroke-width="${w}" ${da ? `stroke-dasharray="${da}"` : ''}/>`;
+  const T = (x, y, s, anchor = 'start') => `<text x="${f(x)}" y="${f(y)}" font-size="5" letter-spacing=".4" fill="var(--n400)" text-anchor="${anchor}">${s}</text>`;
+  let s = `<svg viewBox="${vbs(vb)}" font-family="Manrope, sans-serif" aria-hidden="true"><defs><clipPath id="cv-${m.id}"><rect x="${X0}" y="${Y0}" width="${vb[2]}" height="${vb[3]}"/></clipPath></defs><g clip-path="url(#cv-${m.id})">`;
+  const bx = t.bites ? t.bites.map(v => (t.x0 + t.x1) / 2 + v) : [];
+  if (t.bites) { // круглые вырезы
+    for (const x of [t.x0, ...bx, t.x1]) s += L(x, Y0, x, Y1);
+    s += L(X0, t.y0, X1, t.y0) + L(X0, t.y1, X1, t.y1);
+  } else { // зубцы
+    for (let k = 0; k <= 2 * n; k++) s += L(t.x0 + k * step, Y0, t.x0 + k * step, Y1);
+    s += L(X0, t.y0, X1, t.y0) + L(X0, t.y0 - t.d, X1, t.y0 - t.d);
+    if (m.id !== 'portal') s += L(X0, t.y1, X1, t.y1) + L(X0, t.y1 + t.d, X1, t.y1 + t.d);
+  }
+  s += `<path d="${flat(m)}" fill="var(--n850)" stroke="var(--n300)" stroke-width=".5" stroke-linejoin="round"/>`;
+  if (t.rc) for (const [x, y] of [[t.x0, t.y0], [t.x1, t.y0], [t.x1, t.y1], [t.x0, t.y1]]) s += C(x, y, t.rc);
+  for (const x of bx) s += C(x, t.y0, t.rb) + C(x, t.y1, t.rb);
+  const eye = m.eye, R = almR(eye.a, eye.h), pu = m.pupil;
+  s += C(eye.cx, eye.cy - eye.h + R, R) + C(eye.cx, eye.cy + eye.h - R, R);
+  s += L(eye.cx - eye.a, eye.cy, eye.cx + eye.a, eye.cy, 'var(--n500)', 0.45);
+  s += C(pu.cx, pu.cy, pu.r, 'var(--n100)', 0.5, '');
+  if (m.id === 'portal') s += C(100, t.y1 - t.ah + t.aw / 2, t.aw / 2);
+  if (m.feetP) for (const [x, y, r] of m.feetP) s += C(x, y, r);
+  s += '</g>';
+  const w = t.x1 - t.x0;
+  if (t.bites) {
+    s += T(t.x1 + 4, t.y0 + 12, `R = ${Math.round(t.rb / w * 100)} %`);
+    s += T(t.x0 - 4, t.y0 + 12, `${bx.length} выреза`, 'end');
+  } else {
+    s += T(t.x1 + 4, t.y0 - t.d / 2 + 2, `d = ${Math.round(t.d / w * 100)} %`);
+    s += T(t.x0 - 4, t.y0 - t.d / 2 + 2, `${n} зубца`.replace('5 зубца', '5 зубцов'), 'end');
+  }
+  s += T(eye.cx, eye.cy + eye.h + 9, `глаз ${Math.round(eye.a * 2 / w * 100)} % ширины`, 'middle');
+  return s + '</svg>';
+}
+// построение «Корешка» (полукруг)
+function construct2(m, vb) {
+  const X0 = vb[0], Y0 = vb[1], X1 = vb[0] + vb[2], Y1 = vb[1] + vb[3];
+  const L = (x1, y1, x2, y2, c = 'var(--n800)', w = 0.4, da = '') => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}" ${da ? `stroke-dasharray="${da}"` : ''}/>`;
+  const C = (cx, cy, r, c = 'var(--n500)', w = 0.45, da = '2 1.6') => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="none" stroke="${c}" stroke-width="${w}" ${da ? `stroke-dasharray="${da}"` : ''}/>`;
+  const T = (x, y, s, anchor = 'start') => `<text x="${f(x)}" y="${f(y)}" font-size="5" letter-spacing=".4" fill="var(--n400)" text-anchor="${anchor}">${s}</text>`;
+  let s = `<svg viewBox="${vbs(vb)}" font-family="Manrope, sans-serif" aria-hidden="true"><defs><clipPath id="cv-${m.id}"><rect x="${X0}" y="${Y0}" width="${vb[2]}" height="${vb[3]}"/></clipPath></defs><g clip-path="url(#cv-${m.id})">`;
+  let lab = '';
+  {
+    const k = m.s, w = 2 * k.R;
+    s += L(X0, k.yc, X1, k.yc) + L(k.cx, Y0, k.cx, Y1);
+    for (const v of k.bites) s += L(k.cx + v, Y0, k.cx + v, Y1);
+    s += L(X0, k.py, X1, k.py);
+    s += `<path d="${flat(m)}" fill="var(--n850)" stroke="var(--n300)" stroke-width=".5" stroke-linejoin="round"/>`;
+    s += C(k.cx, k.yc, k.R);
+    for (const v of k.bites) s += C(k.cx + v, k.yc, k.rb);
+    s += C(k.cx, k.py, k.pr, 'var(--n100)', 0.5, '') + C(k.cx + k.pr * 0.64, k.py - k.pr * 0.77, k.g);
+    lab = T(k.cx - k.R - 4, k.yc + 2, `${k.bites.length} выреза`, 'end') + T(k.cx + k.R + 4, k.py + 2, `зрачок ${Math.round(2 * k.pr / w * 100)} %`) +
+      T(k.cx, k.yc + k.R + 9, `полукруг R = ${Math.round(k.R / 2)} % поля`, 'middle');
+  }
+  return s + '</g>' + lab + '</svg>';
+}
+
+// ── секции знаков ──────────────────────────────────────────────────
+function states(m) {
+  const S = [];
+  if (m.id === 'bilet') S.push(['открыт', m, {}], ['спит', m, { open: 0.06 }], ['смотрит на надпись', m, { lx: 1, ly: -0.2 }], ['стоит', m.stand, {}]);
+  if (m.id === 'koreshok') S.push(['открыт', m, {}], ['спит', m, { open: 0.06 }], ['на сцену', m, { ly: -1 }], ['в сторону', m, { lx: -1, ly: 0.3 }]);
+  if (m.id === 'portal') S.push(['открыт', m, {}], ['спит', m, { open: 0.06 }], ['налево', m, { lx: -1, ly: 0.3 }], ['на зрителя', m, { lx: 0.3 }]);
+  return S.map(([n, mm, st]) => {
+    const g = geom(mm, st), cid = 'sc' + AID++;
+    const pu = g.pupil ? `<circle cx="${f(g.pupil.cx)}" cy="${f(g.pupil.cy)}" r="${f(g.pupil.r)}" clip-path="url(#${cid})"/>` : '';
+    return `<figure><svg viewBox="${vbs(padBB(mm.bb, 2))}" style="fill:var(--n100)"><clipPath id="${cid}"><path d="${g.clip || 'M0 0Z'}"/></clipPath><path d="${g.body}${g.feet}"/>${pu}</svg><figcaption>${n}</figcaption></figure>`;
+  }).join('');
+}
+function sizes(m) {
+  const hs = m.bb[2] > m.bb[3] * 1.5 ? [16, 24, 32, 48] : [16, 24, 32, 48, 72]; // широкому знаку 72 px не помещается в ряд
+  const row = (c) => hs.map(h => `<figure>${svgMark(m, h, c)}<figcaption>${h}</figcaption></figure>`).join('');
+  return `<div class="sizes"><div class="sd">${row('var(--n100)')}</div><div class="sl">${row('var(--l-n100)')}</div></div>`;
+}
+function markSection(m) {
+  const T = TXT[m.id];
+  const sec = document.createElement('section');
+  sec.className = 'wrap sec mk'; sec.id = 'm-' + m.id;
+  sec.innerHTML = `
+  <div class="mk-head">
+    <div class="stage"><span class="hint t-caption">Наведите курсор</span></div>
+    <div>
+      <div class="mk-tagrow"><span class="mk-rank">${m.rank}</span><span class="tagx">${T.tag}</span></div>
+      <h2 class="mk-title">${m.name}</h2>
+      <p class="mk-line">${T.line}</p>
+      <div class="lineage">${T.lineage.map(x => `<span>${x}</span>`).join('')}</div>
+      <ul class="list pros">${T.pros.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="box"><span class="t-caption">Доводка</span><p>${T.fix}</p></div>
+      <div class="box"><span class="t-caption">Риск</span><p>${T.risk}</p></div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="panel construct"><div class="t-caption"><span>Построение</span><span>поле 200 × 200</span></div>${construct(m)}</div>
+    <div class="col">
+      <div class="panel"><div class="t-caption"><span>Размеры, px</span><span>16 и 24 — свой рисунок</span></div>${sizes(m)}</div>
+      <div class="panel"><div class="t-caption"><span>Состояния</span><span>${T.motion}</span></div><div class="poses">${states(m)}</div></div>
+    </div>
+  </div>
+  <div class="locks">
+    <div class="lock" data-l="h"><span class="t-caption">Строка</span></div>
+    <div class="lock l" data-l="2"><span class="t-caption">Две строки</span></div>
+    <div class="lock" data-l="v"><span class="t-caption">Столбик</span></div>
+  </div>
+  <div class="pattern"><div class="cap"><b>${T.pattern.name}</b><span>${T.pattern.text}</span></div></div>`;
+  $('#marks').appendChild(sec);
+  // большой живой знак
+  const st = sec.querySelector('.stage');
+  const svg = el('svg', { class: 'big', viewBox: vbs(padBB(m.bb, 10)), style: 'fill:var(--n100)' });
+  st.prepend(svg);
+  animInto(svg, m, { host: sec });
+  // связки
+  sec.querySelector('[data-l="h"]').insertAdjacentHTML('beforeend', '');
+  animLock(sec.querySelector('[data-l="h"]'), m, 'h', 'corm', 'var(--n100)', 'height:56px;max-width:100%');
+  animLock(sec.querySelector('[data-l="2"]'), m, '2', 'corm', 'var(--l-n100)', 'height:64px;max-width:100%');
+  animLock(sec.querySelector('[data-l="v"]'), m, 'v', 'corm', 'var(--n100)', 'height:120px;max-width:100%');
+  PATTERNS[m.id](sec.querySelector('.pattern'), m);
+}
+
+// ── паттерны ───────────────────────────────────────────────────────
+const GLOWS = ['var(--glow-cool)', 'var(--glow-warm)', 'var(--glow-green)'];
+function patSvg(box, W, H) {
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true' });
+  svg.style.aspectRatio = `${W} / ${H}`;
+  svg.innerHTML = `<defs><radialGradient id="gl-${box.parentNode.id}"><stop offset="0" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>`;
+  box.prepend(svg);
+  return svg;
+}
+const glowEl = (svg, r) => el('circle', { r, fill: `url(#gl-${svg.parentNode.parentNode.id})` });
+
+const PATTERNS = {
+  // рулон: колонны билетов торец к торцу ползут вверх, вырезы смыкаются в отверстия; один открыт
+  bilet(box, m) {
+    const W = 1200, H = 440, t = m.t, pitchX = 128, pitchY = (t.y1 - t.y0) + 3;
+    const R = Math.ceil(H / pitchY) + 1, tileH = R * pitchY, cols = Math.ceil(W / pitchX) + 1;
+    const svg = patSvg(box, W, H), sec = box.closest('section');
+    const closed = flat(m, { open: 0.07 });
+    const colG = [];
+    for (let c = 0; c < cols; c++) {
+      const g = el('g'); svg.appendChild(g);
+      const x = c * pitchX - 40 - t.x0, hero = c === 4;
+      for (let r = 0; r < 2 * R; r++) {
+        const y = r * pitchY - t.y0;
+        if (hero && r % R === 1) {
+          const gl = glowEl(svg, 120); gl.setAttribute('cx', x + 100); gl.setAttribute('cy', y + m.eye.cy); gl.style.color = 'var(--glow-cool)'; g.appendChild(gl);
+          animInto(g, m, { fill: 'var(--n100)', transform: `translate(${x} ${y})`, host: sec, phase: 0 });
+        } else g.appendChild(el('path', { d: closed, transform: `translate(${x} ${y})`, fill: 'var(--n850)' }));
+      }
+      colG.push({ g, speed: 14 + ((c * 7) % 5) * 3, off: (c * 53) % pitchY });
+    }
+    const set = (tt) => colG.forEach(C => C.g.setAttribute('transform', `translate(0 ${f(-((tt * C.speed + C.off) % tileH))})`));
+    set(0); loop(sec, set);
+  },
+  // амфитеатр: корешки рядами дугой смотрят на сцену; один просыпается
+  koreshok(box, m) {
+    const W = 1200, H = 440, sec = box.closest('section'), E = geom(m).eyeC;
+    const svg = patSvg(box, W, H);
+    const stage = el('rect', { x: 380, y: 0, width: 440, height: 6, fill: 'var(--n700)' }); svg.appendChild(stage);
+    const sc = 0.34, seats = [], C = [600, -380];
+    const closed = flat(m, { open: 0.07 });
+    for (let r = 0; r < 5; r++) {
+      const rad = 470 + r * 80, tot = 0.98, n = Math.floor(tot * rad / 56) + 1;
+      for (let i = 0; i < n; i++) {
+        const ang = Math.PI / 2 + (i / (n - 1) - 0.5) * tot;
+        const x = C[0] + Math.cos(ang) * rad, y = C[1] + Math.sin(ang) * rad;
+        const rot = (ang - Math.PI / 2) * 180 / Math.PI;
+        const tr = `translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${sc}) translate(-100 ${-E.cy})`;
+        const p = el('path', { d: closed, transform: tr, fill: 'var(--n850)' }); svg.appendChild(p);
+        if (y > 60 && y < H - 70) seats.push({ p, tr, x, y });
+      }
+    }
+    const gl = glowEl(svg, 70); gl.style.transition = 'opacity .8s'; gl.style.opacity = 0; svg.insertBefore(gl, stage.nextSibling);
+    const hero = animInto(svg, m, { fill: 'var(--n850)', host: sec, drive: DRIVE.still, follow: false, state: { open: 0.07, ly: -1 } });
+    hero.g.style.transition = 'fill .8s';
+    let cur = null, t0 = -99, k = 3;
+    const next = (tt) => {
+      if (cur) cur.p.style.visibility = '';
+      cur = seats[(k = (k + 11) % seats.length)]; t0 = tt;
+      cur.p.style.visibility = 'hidden'; hero.g.setAttribute('transform', cur.tr);
+      gl.setAttribute('cx', f(cur.x)); gl.setAttribute('cy', f(cur.y)); gl.style.color = GLOWS[k % 3];
+    };
+    next(0);
+    loop(sec, tt => {
+      if (tt - t0 > 4.4) next(tt);
+      const p = tt - t0, on = p > 0.4 && p < 3.9;
+      hero.st.open = on ? Math.min(1, (p - 0.4) / 0.3) * blink(tt, 2.2, 0.6) : 0.07;
+      hero.st.ly = -1; hero.st.lx = on ? Math.sin(p * 1.4) * 0.5 : 0;
+      hero.st.bob = on ? -5 * hop((p - 1.2) / 0.45) : 0;
+      hero.g.style.fill = on ? 'var(--n100)' : 'var(--n850)'; gl.style.opacity = on ? 1 : 0;
+      draw(hero);
+    });
+  },
+  // анфилада: сетка порталов, все глаза следят за курсором
+  portal(box, m) {
+    const W = 1200, H = 440, sec = box.closest('section');
+    const svg = patSvg(box, W, H), sc = 0.56, px = 138, py = 132;
+    const cols = Math.ceil(W / px) + 1, rows = 4;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = c * px + (r % 2 ? px / 2 : 0) - 40, y = r * py - 30;
+      const hero = r === 1 && c === 4;
+      const tr = `translate(${x} ${y}) scale(${sc})`;
+      animInto(svg, m, {
+        fill: hero ? 'var(--n100)' : 'var(--n850)', transform: tr, host: sec, phase: (c * 0.13 + r * 0.31),
+        center: () => { const R = rectOf(svg), k = R.width / W; return [R.left + (x + 100 * sc) * k, R.top + (y + 84 * sc) * k]; },
+      });
+    }
+  },
+};
+
+// ── рейтинг ────────────────────────────────────────────────────────
+function rank() {
+  const box = $('#rank');
+  for (const m of MARKS) {
+    const T = TXT[m.id];
+    const a = document.createElement('a');
+    a.className = 'rk' + (m.rank === 1 ? ' first' : ''); a.href = '#m-' + m.id;
+    a.innerHTML = `<div class="rk-top"><span class="rk-n">${m.rank}</span><span class="tagx">${T.tag}</span></div><div class="rk-mark"></div><div class="rk-name">${m.name}</div><div class="rk-line">${T.line}</div>`;
+    box.appendChild(a);
+    const svg = el('svg', { viewBox: vbs(padBB(m.bb, 6)), style: 'fill:var(--n100);overflow:visible' });
+    a.querySelector('.rk-mark').appendChild(svg);
+    animInto(svg, m, { host: box.closest('section'), phase: m.rank * 1.7 });
+  }
+}
+
+// ── надпись ────────────────────────────────────────────────────────
+function wordmark() {
+  const m = MARKS[0];
+  const hdr = (font, light) => `<div class="hdr${light ? ' light' : ''}">${svgLock(m, 'h', font, 36, light ? 'var(--l-n100)' : 'var(--n100)')}<nav><span>Афиша</span><span>Театр</span></nav><span class="grow"></span><span class="btnx">Купить</span></div>`;
+  $('#cmp').innerHTML = `
+    <div class="cmp-row"><span class="t-caption">Cormorant Garamond Medium — основной</span>${hdr('corm')}</div>
+    <div class="cmp-row"><span class="t-caption">Manrope Bold — сливается с меню и кнопкой</span>${hdr('manr')}</div>
+    <div class="cmp-row"><span class="t-caption">Cormorant, светлая тема</span>${hdr('corm', true)}</div>`;
+  const one = (font, h) => { const w = WM[font].one; return `<svg viewBox="0 ${f(-w.cap - 6)} ${f(w.w)} ${f(w.cap + 12)}" style="height:${h}px;max-width:100%;fill:var(--n100)"><path d="${w.d}"/></svg>`; };
+  $('#spec').innerHTML = `
+    <div><span class="t-caption">Cormorant Garamond 500 · .1em</span>${one('corm', 64)}</div>
+    <div><span class="t-caption">Manrope 700 · .16em — запасной</span>${one('manr', 64)}</div>
+    <div><span class="t-caption">Связки · Cormorant</span>${svgLock(m, 'h', 'corm', 44, 'var(--n100)')}${svgLock(m, '2', 'corm', 52, 'var(--n100)')}</div>
+    <div><span class="t-caption">Связки · Manrope</span>${svgLock(m, 'h', 'manr', 44, 'var(--n100)')}${svgLock(m, '2', 'manr', 52, 'var(--n100)')}</div>`;
+}
+
+// ── айдентика ──────────────────────────────────────────────────────
+function barcode(seed = 7) {
+  let x = 0, s = '', r = seed;
+  const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  while (x < 300) { const w = 1 + Math.floor(rnd() * 3.2); if (rnd() > 0.38) s += `<rect x="${x}" y="0" width="${w}" height="48"/>`; x += w + 1; }
+  return `<svg viewBox="0 0 300 48" preserveAspectRatio="none" style="fill:var(--premium-ink)">${s}</svg>`;
+}
+function perf(m) { // линия отрыва — круглые отверстия, как вырезы знака
+  let s = '';
+  for (let x = 5; x < 380; x += 10) s += `<circle cx="${x}" cy="5" r="2"/>`;
+  return `<svg viewBox="0 0 380 10" preserveAspectRatio="xMidYMid slice" style="fill:var(--l-n700)">${s}</svg>`;
+}
+function miniPattern(m) {
+  const t = m.t, px = (t.x1 - t.x0) + 26, py = (t.y1 - t.y0) + t.d + 8, ey = geom(m).eyeC.cy;
+  let s = '';
+  const closed = flat(m, { open: 0.07 });
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+    const x = c * px - t.x0 - 30, y = r * py - t.y0 - 40 + (c % 2 ? py / 2 : 0), hero = c === 1 && r === 1;
+    s += (hero ? `<circle cx="${x + 100}" cy="${f(y + ey)}" r="110" fill="url(#mg)"/>` : '') + `<path d="${hero ? flat(m) : closed}" transform="translate(${f(x)} ${f(y)})" fill="${hero ? 'var(--n100)' : 'var(--n850)'}"/>`;
+  }
+  return `<svg viewBox="0 0 ${4 * px - 60} ${3.4 * py}" preserveAspectRatio="xMidYMin slice"><defs><radialGradient id="mg"><stop offset="0" stop-color="var(--glow-cool)" stop-opacity=".5"/><stop offset="1" stop-color="var(--glow-cool)" stop-opacity="0"/></radialGradient></defs>${s}</svg>`;
+}
+let MOCK_ANIMS = [];
+function mocks(m) {
+  // убрать старые живые знаки макетов
+  for (const a of MOCK_ANIMS) { const i = ANIMS.indexOf(a); if (i >= 0) ANIMS.splice(i, 1); }
+  MOCK_ANIMS = [];
+  const stand = m.stand || m;
+  $('#mocks').innerHTML = `
+  <div class="mock w8"><span class="t-caption">Шапка сайта · обе темы</span><div class="area" style="flex-direction:column;align-items:stretch;gap:12px">
+    <div class="hdr">${svgLock(m, 'h', 'corm', 38, 'var(--n100)')}<nav><span>Афиша</span><span>Театр</span><span>Концерты</span></nav><span class="grow"></span><span class="srch">Поиск</span><span class="ico">☾</span></div>
+    <div class="hdr light">${svgLock(m, 'h', 'corm', 38, 'var(--l-n100)')}<nav><span>Афиша</span><span>Театр</span><span>Концерты</span></nav><span class="grow"></span><span class="srch">Поиск</span><span class="ico">☀</span></div>
+  </div></div>
+  <div class="mock"><span class="t-caption">Иконка, вкладка, аватар</span><div class="area" style="flex-direction:column;gap:14px">
+    <div style="display:flex;gap:14px;align-items:flex-end">
+      <div class="apps"><div class="appicon">${svgMark(m, 48, 'var(--n100)')}</div>Ticket to Show</div>
+      <div class="apps"><div class="appicon l">${svgMark(m, 48, 'var(--l-n100)')}</div>светлая</div>
+      <div class="apps"><div class="appicon s">${svgMark(m, 24, 'var(--n100)')}</div>24</div>
+    </div>
+    <div class="tab">${svgMark(m, 16, 'var(--n100)')}<span>Ticket to Show — афиша</span><span class="x">×</span></div>
+    <div class="tab l">${svgMark(m, 16, 'var(--l-n100)')}<span>Ticket to Show — афиша</span><span class="x">×</span></div>
+    <div style="display:flex;gap:12px;align-items:center"><div class="ava">${svgMark(m, 48, 'var(--n100)')}</div><div class="ava s">${svgMark(m, 22, 'var(--n100)')}</div></div>
+  </div></div>
+  <div class="mock"><span class="t-caption">Электронный билет · stone на ivory</span><div class="area">
+    <div class="eticket"><div class="et-top">${svgLock(m, 'h', 'corm', 30, 'var(--stone)')}<span class="et-no">№ 004 512</span></div>
+      <div class="et-title">ВИШНЁВЫЙ САД</div><div class="et-venue">Театр на набережной · Большая сцена</div>
+      <div class="et-grid"><div><span>Дата</span><b>14.11</b></div><div><span>Время</span><b>19:00</b></div><div><span>Ряд</span><b>7</b></div><div><span>Место</span><b>12</b></div></div>
+      <div class="et-perf">${perf(m)}</div><div class="bar">${barcode()}</div></div>
+  </div></div>
+  <div class="mock"><span class="t-caption">Термобилет · одна краска</span><div class="area">
+    <div class="thermal">${svgLock(m, 'h', 'corm', 26, 'var(--thermal)')}<div class="ln"></div>
+      <div class="ttl">ВИШНЁВЫЙ САД</div><div>Театр на набережной · Большая сцена</div>
+      <div class="row"><span>14.11 · 19:00</span><span>РЯД 7 · МЕСТО 12</span></div><div class="ln"></div>
+      <div style="height:34px">${barcode(13).replace('var(--premium-ink)', 'var(--thermal)')}</div></div>
+  </div></div>
+  <div class="mock"><span class="t-caption">Пост 4:5 · решение №34</span><div class="area">
+    <div class="post" style="--g1:color-mix(in srgb, var(--glow-warm) 38%, transparent)"><div class="glow"></div>
+      <div class="lg">${svgLock(m, 'h', 'corm', 26, 'var(--n100)')}</div>
+      <div class="ey">Спектакль</div><div class="tt">Вишнёвый сад</div><div class="mt">14 ноября, 19:00 · Театр на набережной</div></div>
+  </div></div>
+  <div class="mock"><span class="t-caption">Сторис 9:16 · паттерн</span><div class="area">
+    <div class="story"><div class="pat">${miniPattern(m)}</div><div class="fade"></div>
+      <div class="ey">Концерт</div><div class="tt">Ночь органа</div><div class="mt">21 ноября, 20:00</div>${svgLock(m, 'h', 'corm', 22, 'var(--n100)')}</div>
+  </div></div>
+  <div class="mock"><span class="t-caption">Письмо · светлая тема</span><div class="area">
+    <div class="mail"><div class="mh">${svgLock(m, 'h', 'corm', 32, 'var(--l-n100)')}</div>
+      <div class="mb"><div class="t-caption" style="color:var(--l-n500)">Заказ оплачен</div><div class="tt">Билеты у вас</div><p>Вишнёвый сад · 14 ноября, 19:00 · ряд 7, место 12</p></div></div>
+  </div></div>
+  <div class="mock"><span class="t-caption">Мерч · шопер, значок, стикер</span><div class="area">
+    <div class="tote">${svgMark(m, 84, 'var(--n100)', {}, 'm')}<svg viewBox="0 ${f(-WM.corm.one.cap - 4)} ${f(WM.corm.one.w)} ${f(WM.corm.one.cap + 8)}" style="width:128px;fill:var(--n100)"><path d="${WM.corm.one.d}"/></svg></div>
+    <div style="display:flex;flex-direction:column;gap:18px;align-items:center"><div class="pin">${svgMark(m, 52, 'var(--stone)')}</div>
+    <div class="sticker"><svg viewBox="${vbs(stand.bb)}" style="height:96px;fill:var(--n850)"><path d="${flat(stand)}"/></svg></div></div>
+  </div></div>
+  <div class="mock w8"><span class="t-caption">Футер сайта · «Рампа»</span><div class="area">
+    <div class="foothdr"><div class="rampa"></div>
+      <div class="fcols"><div>${svgLock(m, '2', 'corm', 46, 'var(--n100)')}</div>
+        <div><span class="t-caption">Документы</span><a>Оферта</a><a>Политика</a><a>Правила</a></div>
+        <div><span class="t-caption">Помощь</span><a>Возврат</a><a>Поддержка</a><a>Проверка билета</a></div>
+        <div><span class="t-caption">Соцсети</span><a>Telegram</a><a>ВКонтакте</a><a>Дзен</a></div></div>
+      <div class="fbot t-caption"><span>© Ticket to Show</span><span>Афиша Москвы</span></div></div>
+  </div></div>
+  <div class="mock"><span class="t-caption">Telegram и загрузка</span><div class="area" style="flex-direction:column">
+    <div class="chat"><div class="bub">Билеты на «Вишнёвый сад» уже в профиле</div><div class="bub me"><span class="em" data-em></span></div></div>
+    <div class="loader"><div class="lm" data-ld></div><span class="t-caption">Загрузка афиши</span></div>
+  </div></div>`;
+  const em = $('#mocks [data-em]'), ld = $('#mocks [data-ld]');
+  for (const [box, phase] of [[em, 0.3], [ld, 2.1]]) {
+    const svg = el('svg', { viewBox: vbs(padBB(m.bb, 4)), style: 'fill:var(--n100)' });
+    box.appendChild(svg);
+    MOCK_ANIMS.push(animInto(svg, m, { host: $('#identity'), phase }));
+  }
+}
+function chips() {
+  const box = $('#chips');
+  for (const m of MARKS) {
+    const b = document.createElement('button');
+    b.className = 'chip' + (m.rank === 1 ? ' on' : ''); b.type = 'button';
+    b.innerHTML = `${svgMark(m, 16, 'currentColor')}<span>${m.rank} · ${m.name}</span>`;
+    b.onclick = () => { box.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); mocks(m); };
+    box.appendChild(b);
+  }
+  mocks(MARKS[0]);
+}
+
+// ── цвет ───────────────────────────────────────────────────────────
+function swatches() {
+  const m = MARKS[0];
+  const S = [
+    ['Тёмная тема', '--n100 · #D6D6D2', 'var(--ink)', 'var(--n100)', 'var(--n500)', ''],
+    ['Светлая тема', '--n100 · #0D0D0D · решение №35', 'var(--white)', 'var(--l-n100)', 'var(--l-n500)', ''],
+    ['Билет, ivory', 'stone · #808174', 'var(--premium-bg)', 'var(--stone)', 'var(--l-n500)', ''],
+    ['SMM, свечение жанра', 'знак плоский, свет — за ним', 'var(--ink)', 'var(--n100)', 'var(--n500)', 'background-image:radial-gradient(50% 45% at 50% 45%, color-mix(in srgb, var(--glow-cool) 45%, transparent), transparent 70%)'],
+  ];
+  $('#swatches').innerHTML = S.map(([n, h, bg, fg, cap, extra]) => `<div class="sw" style="background:${bg};${extra}"><span class="t-caption" style="color:${cap}">${n}</span><div class="mm">${svgMark(m, 120, fg)}</div><span class="hex" style="color:${fg}">${h}</span></div>`).join('');
+}
+
+// ── запуск ─────────────────────────────────────────────────────────
+const hero = $('#hero');
+animLock(hero, MARKS[0], 'h', 'corm', 'var(--n100)', 'width:100%;height:auto;max-height:260px');
+rank();
+MARKS.forEach(markSection);
+wordmark();
+chips();
+swatches();
+$('#files').innerHTML = FILES.map(n => `<a href="svg/${n}" target="_blank" rel="noopener">${n}</a>`).join('');
+if (!RM) requestAnimationFrame(tick);
+})();
+
+</script>
+</body>
+</html>

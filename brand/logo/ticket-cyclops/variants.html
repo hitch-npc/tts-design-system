@@ -1,0 +1,149 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Варианты значка</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0D0D0D;--n100:#D6D6D2;--ivory:#F5F4EE;--accent:#0047FF}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#E8E7E1;color:var(--ink);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding:48px;width:1600px}
+h2{font-family:'Cormorant Garamond';font-weight:600;font-size:40px;margin-bottom:6px}
+.note{font-size:16px;color:#444;margin-bottom:22px;max-width:1150px;line-height:1.5}
+.gap{display:flex;gap:16px;margin-bottom:52px}
+.gap figure{background:var(--ivory);padding:18px;width:380px}
+.gap .sq{position:relative;width:344px;height:260px;background:var(--ink);color:var(--n100)}
+.gap .sq svg{position:absolute;inset:0;width:100%;height:100%}
+.gap figcaption{font-size:14px;line-height:1.45;margin-top:12px}
+.ln{position:absolute;left:0;right:0;height:0;border-top:1px dashed}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.card{background:var(--ivory);display:flex;flex-direction:column}
+.big{height:230px;display:flex;align-items:center;justify-content:center}
+.big svg{width:160px;height:160px}
+.ink{background:var(--ink);color:var(--n100)}.cob{background:var(--accent);color:#fff}.ivo{background:#FFF;color:var(--ink)}
+.meta{padding:14px 16px 16px}
+.meta b{font-family:'Cormorant Garamond';font-weight:600;font-size:24px;display:block;line-height:1.1}
+.meta p{font-size:13px;line-height:1.45;color:#444;margin-top:6px;min-height:57px}
+.sizes{display:flex;align-items:center;gap:14px;margin-top:10px}
+.av{border-radius:50%;background:var(--ink);color:var(--n100);display:flex;align-items:center;justify-content:center}
+.av svg{width:66%;height:66%}
+.fav{width:16px;height:16px;color:var(--ink)}
+.fav svg{width:16px;height:16px;display:block}
+.tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.55}
+.card{position:relative;transition:box-shadow .2s}
+.card.liked{box-shadow:0 0 0 3px var(--accent)}
+.rate{border-top:1px solid #0D0D0D14;padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.like{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;user-select:none}
+.like input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid #0D0D0D66;border-radius:2px;display:grid;place-content:center;cursor:pointer;margin:0}
+.like input:checked{background:var(--accent);border-color:var(--accent)}
+.like input:checked::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.like input:focus-visible,.pts button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pts{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.pts button{height:26px;border:1px solid #0D0D0D26;background:#fff;border-radius:2px;font:600 12px/1 'Manrope',sans-serif;color:#0D0D0D99;cursor:pointer;padding:0}
+.pts button:hover{border-color:var(--accent);color:#0D0D0D}
+.pts button.on{background:#EAF0FF;border-color:var(--accent);color:#0D0D0D}
+.pts button.top{background:var(--accent);border-color:var(--accent);color:#fff}
+body{padding-bottom:120px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--n100);padding:14px 48px;display:flex;align-items:center;gap:24px;font-size:14px;z-index:10}
+.bar .sum{flex:1;line-height:1.5}
+.bar .sum b{color:#fff;font-weight:600}
+.bar button{height:38px;padding:0 18px;border-radius:2px;font:700 11px/1 'Manrope',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.bar .cp{background:var(--accent);color:#fff;border:0}
+.bar .rs{background:none;color:var(--n100);border:1px solid #4A4A48;font-weight:600}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style></head><body>
+
+<h2>Откуда пустота снизу</h2>
+<p class="note">Знак стоит по центру и по рамке, и по массе: глаз вверху и зубцы внизу уравновешивают друг друга. Пустоту даёт сам оторванный край: сплошной билет заканчивается на 82 % высоты, ниже — полоса наполовину пустых треугольников (подсвечена). Глаз читает её как фон, и кажется, что под билетом зазор. Лечится формой: край мельче или волной, отрыв в другом месте, или ровный низ.</p>
+<div class="gap" id="gap"></div>
+
+<h2>Варианты значка</h2>
+<p class="note">Одна идея — билет с пробитым глазом, разные края, вырезы и формы глаза. Под каждым: аватарка 44 и 24 px, иконка вкладки 16 px.</p>
+<div class="grid" id="grid"></div>
+<div class="bar"><div class="sum" id="sum"></div><button type="button" class="rs">Сбросить</button><button type="button" class="cp">Скопировать оценки</button></div>
+
+<script>
+function circ(cx,cy,r){return 'M'+(cx-r)+' '+cy+'a'+r+' '+r+' 0 1 0 '+(2*r)+' 0a'+r+' '+r+' 0 1 0 '+(-2*r)+' 0Z'}
+var EYE=circ(50,38,13);
+var NOTCH='M20 10H80V42A8 8 0 0 0 80 58V90H20V58A8 8 0 0 0 20 42Z';
+var TEETH='M20 10H80V40A7 7 0 0 0 80 54V82L72.5 90L65 82L57.5 90L50 82L42.5 90L35 82L27.5 90L20 82V54A7 7 0 0 0 20 40Z';
+function dashH(y,x0,x1,seg,gap,h){var s='',x=x0;while(x<x1){var w=Math.min(seg,x1-x);s+='M'+x+' '+(y-h/2)+'h'+w+'v'+h+'h'+(-w)+'Z';x+=seg+gap}return s}
+function dashV(x,y0,y1,seg,gap,w){var s='',y=y0;while(y<y1){var h=Math.min(seg,y1-y);s+='M'+(x-w/2)+' '+y+'v'+h+'h'+w+'v'+(-h)+'Z';y+=seg+gap}return s}
+var V=[
+ {n:'Зубцы',t:'Текущий. Узнаётся, но полоса зубцов даёт зазор снизу и дробится на мелких размерах.',p:[[TEETH+EYE]]},
+ {n:'Мелкий отрыв',t:'Шесть неглубоких зубцов вместо четырёх. Пустоты почти нет, край читается как отрыв, а не как пасть.',p:[['M20 10H80V40A7 7 0 0 0 80 54V84L75 89L70 84L65 89L60 84L55 89L50 84L45 89L40 84L35 89L30 84L25 89L20 84V54A7 7 0 0 0 20 40Z'+EYE]]},
+ {n:'Волна',t:'Фестоны вместо зубцов — самый «милый», ближе к привидению. Хорош для персонажа и анимации.',p:[['M20 10H80V40A7 7 0 0 0 80 54V82A7.5 7.5 0 0 1 65 82A7.5 7.5 0 0 1 50 82A7.5 7.5 0 0 1 35 82A7.5 7.5 0 0 1 20 82V54A7 7 0 0 0 20 40Z'+EYE]]},
+ {n:'Ровный низ',t:'Классический билет с вырезами по бокам. Самый плотный силуэт, лучше всех держится на 16 px.',p:[[NOTCH+circ(50,40,13)]]},
+ {n:'Срезанные углы',t:'Углы вырезаны четвертью круга, как у старых театральных билетов. Строже, «дороже».',p:[['M30 10H70A10 10 0 0 0 80 20V80A10 10 0 0 0 70 90H30A10 10 0 0 0 20 80V20A10 10 0 0 0 30 10Z'+circ(50,42,13)]]},
+ {n:'Перфорация',t:'Ряд пробитых точек внизу — линия отрыва. Глаз и точки одного языка: всё пробито компостером.',p:[['M30 10H70A10 10 0 0 0 80 20V80A10 10 0 0 0 70 90H30A10 10 0 0 0 20 80V20A10 10 0 0 0 30 10Z'+circ(50,38,13)+circ(32,72,2.6)+circ(41,72,2.6)+circ(50,72,2.6)+circ(59,72,2.6)+circ(68,72,2.6)]]},
+ {n:'Корешок',t:'Пунктир отрыва с вырезами на концах: сверху билет с глазом, снизу корешок. Самый «билетный».',p:[['M20 10H80V62A8 8 0 0 0 80 78V90H20V78A8 8 0 0 0 20 62Z'+circ(50,37,13)+dashH(70,28,73,6,3.5,2.4)]]},
+ {n:'Горизонтальный',t:'Билет лёжа: глаз слева, пунктир и корешок справа. Ложится в строку с названием, но на аватарке мельче.',p:[['M8 26H92V42A8 8 0 0 0 92 58V74H8V58A8 8 0 0 0 8 42Z'+circ(37,50,13)+dashV(68,31,70,5,3.5,2.4)]]},
+ {n:'Глаз-миндаль',t:'Отверстие в форме глаза со зрачком — прямая связь с прежним знаком, но теперь это билет.',p:[[NOTCH+'M28 40Q50 18 72 40Q50 62 28 40Z'],[circ(50,40,7)]]},
+ {n:'Со зрачком',t:'Зубцы и зрачок, смотрящий вбок. Это уже персонаж: для анимации, стикеров, пустых состояний.',p:[[TEETH+EYE],[circ(53,40,5.5)]]},
+ {n:'Улыбка',t:'Отверстие-полукруг читается как улыбка. Самый дружелюбный, но глаз — главная идея — пропадает.',p:[[NOTCH+'M37 40A13 13 0 0 0 63 40Z']]},
+ {n:'Отрыв сбоку',t:'Оторван правый край, низ ровный. Динамика есть, пустоты снизу нет.',p:[['M20 10H76L82 17L76 24L82 31L76 38L82 45L76 52L82 59L76 66L82 73L76 80L82 87L79 90H20Z'+circ(48,40,13)]]},
+ {n:'Арка',t:'Верх — полукруг, как портал сцены, по бокам вырезы. Театр и билет сразу, глаз в «окне».',p:[['M20 90V45A30 30 0 0 1 80 45V56A8 8 0 0 0 80 72V90H20V72A8 8 0 0 0 20 56Z'+circ(50,46,13)]]},
+ {n:'В полёте',t:'Волна под наклоном: знак уже движется. Для заставки и персонажа, не для шапки.',p:[['M20 10H80V40A7 7 0 0 0 80 54V82A7.5 7.5 0 0 1 65 82A7.5 7.5 0 0 1 50 82A7.5 7.5 0 0 1 35 82A7.5 7.5 0 0 1 20 82V54A7 7 0 0 0 20 40Z'+EYE],[circ(53,40,5.5)]],rot:-12},
+ {n:'Квадрат',t:'Билет почти квадратный, вырезы по бокам, крупный глаз. Заполняет круг аватарки лучше всех.',p:[['M14 18H86V40A9 9 0 0 0 86 58V82H14V58A9 9 0 0 0 14 40Z'+circ(50,50,17)]]}
+];
+function measure(v){
+  var N=400,c=document.createElement('canvas');c.width=c.height=N;var x=c.getContext('2d');x.scale(4,4);
+  if(v.rot){x.translate(50,50);x.rotate(v.rot*Math.PI/180);x.translate(-50,-50)}
+  v.p.forEach(function(p,i){x.fill(new Path2D(p[0]),i===0?'evenodd':'nonzero')});
+  var d=x.getImageData(0,0,N,N).data,minx=N,miny=N,maxx=0,maxy=0,sx=0,sy=0,n=0;
+  for(var y=0;y<N;y++)for(var i=0;i<N;i++){if(d[(y*N+i)*4+3]>127){n++;sx+=i;sy+=y;if(i<minx)minx=i;if(i>maxx)maxx=i;if(y<miny)miny=y;if(y>maxy)maxy=y}}
+  return {bx:(minx+maxx+1)/8,by:(miny+maxy+1)/8,w:(maxx-minx+1)/4,h:(maxy-miny+1)/4,mx:sx/n/4,my:sy/n/4};
+}
+function svg(v,mode,over){
+  var m=v.m||(v.m=measure(v)),s=80/Math.max(m.w,m.h);
+  var cy = mode==='box'? m.by : .35*m.by+.65*m.my, cx=.5*m.bx+.5*m.mx;
+  var tr='translate('+(50-cx*s).toFixed(2)+' '+(50-cy*s).toFixed(2)+') scale('+s.toFixed(4)+')'+(v.rot?' rotate('+v.rot+' 50 50)':'');
+  return '<svg viewBox="0 0 100 100" fill="currentColor"><g transform="'+tr+'">'+v.p.map(function(p,i){return '<path d="'+p[0]+'"'+(i===0?' fill-rule="evenodd"':'')+'/>'}).join('')+(over||'')+'</g></svg>';
+}
+// пустота: до и после
+var BAND='<rect x="20" y="82" width="60" height="8" fill="#0047FF" opacity=".55"/>';
+var BAND2='<rect x="20" y="84" width="60" height="5" fill="#0047FF" opacity=".55"/>';
+document.getElementById('gap').innerHTML=
+ '<figure><div class="sq">'+svg(V[0],'mass',BAND)+'</div><figcaption><b>01 Зубцы.</b> Полоса отрыва — 10 % высоты знака, заполнена наполовину. Отсюда зазор.</figcaption></figure>'+
+ '<figure><div class="sq">'+svg(V[1],'mass',BAND2)+'</div><figcaption><b>02 Мелкий отрыв.</b> Полоса вдвое тоньше — зазор почти не виден, отрыв остаётся.</figcaption></figure>'+
+ '<figure><div class="sq">'+svg(V[6],'mass')+'</div><figcaption><b>07 Корешок.</b> Отрыв уходит внутрь билета пунктиром — низ сплошной, зазора нет.</figcaption></figure>';
+function rate(n){var b='';for(var k=1;k<=10;k++)b+='<button type="button" data-v="'+k+'" aria-label="'+k+' из 10">'+k+'</button>';
+ return '<div class="rate"><label class="like"><input type="checkbox" data-like="'+n+'"> Нравится</label><div class="pts" role="group" aria-label="Оценка варианта '+n+'">'+b+'</div></div>'}
+var bgs=['ink','ivo','cob'],h='';
+V.forEach(function(v,i){
+  var mk=svg(v);
+  h+='<div class="card" data-i="'+(i+1)+'"><div class="big '+bgs[i%3]+'">'+mk+'</div><div class="meta"><span class="tag">'+String(i+1).padStart(2,'0')+'</span><b>'+v.n+'</b><p>'+v.t+'</p>'+
+   '<div class="sizes"><div class="av" style="width:44px;height:44px">'+mk+'</div><div class="av" style="width:24px;height:24px">'+mk+'</div><div class="fav">'+mk+'</div></div></div>'+rate(i+1)+'</div>';
+});
+document.getElementById('grid').innerHTML=h;
+
+var KEY='tts-logo-variants-v1',ST={};
+try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+function paint(){
+  document.querySelectorAll('.card[data-i]').forEach(function(c){
+    var n=c.dataset.i,st=ST[n]||{};
+    c.classList.toggle('liked',!!st.like);
+    c.querySelector('[data-like]').checked=!!st.like;
+    c.querySelectorAll('.pts button').forEach(function(b){var v=+b.dataset.v;b.classList.toggle('on',!!st.score&&v<st.score);b.classList.toggle('top',v===st.score);b.setAttribute('aria-pressed',v===st.score)});
+  });
+  var list=V.map(function(v,i){var st=ST[i+1]||{};return {n:i+1,name:v.n,like:!!st.like,score:st.score||0}}).filter(function(r){return r.like||r.score});
+  list.sort(function(a,b){return b.score-a.score||a.n-b.n});
+  window.RESULT=list;
+  document.getElementById('sum').innerHTML=list.length?'Отмечено: <b>'+list.length+'</b> · '+list.map(function(r){return '<b>'+String(r.n).padStart(2,'0')+'</b> '+r.name+(r.score?' — '+r.score:'')}).join(' · '):'Отметьте варианты галочкой и поставьте оценку от 1 до 10.';
+}
+document.getElementById('grid').addEventListener('click',function(e){
+  var b=e.target.closest('.pts button');if(!b)return;
+  var n=b.closest('.card').dataset.i,v=+b.dataset.v,st=ST[n]||(ST[n]={});
+  st.score=st.score===v?0:v; if(st.score)st.like=true; save();paint();
+});
+document.getElementById('grid').addEventListener('change',function(e){
+  if(!e.target.dataset.like)return; var n=e.target.dataset.like,st=ST[n]||(ST[n]={});
+  st.like=e.target.checked; if(!st.like)st.score=0; save();paint();
+});
+document.querySelector('.bar .cp').addEventListener('click',function(){
+  var t=(window.RESULT||[]).map(function(r){return String(r.n).padStart(2,'0')+' '+r.name+': '+(r.score||'—')}).join('\n')||'Ничего не отмечено';
+  var btn=this; function ok(){btn.textContent='Скопировано';setTimeout(function(){btn.textContent='Скопировать оценки'},1600)}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){prompt('Скопируйте:',t)}); else prompt('Скопируйте:',t);
+});
+document.querySelector('.bar .rs').addEventListener('click',function(){ST={};save();paint();});
+paint();
+</script>
+</body></html>
