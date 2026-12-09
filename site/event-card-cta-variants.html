@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карточка афиши — варианты кнопки покупки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Oranienbaum&family=Forum&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link id="ds-theme" rel="stylesheet" href="../ds-core-r14.css">
+<style>
+body { margin: 0; background: var(--ink); color: var(--n100); font-family: var(--font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 48px var(--page-pad) 80px; }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+.top p { margin: 12px 0 0; max-width: 640px; color: var(--n300); font-size: 14px; line-height: 1.7; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.col { display: flex; flex-direction: column; gap: 16px; }
+.col > p { margin: 0; min-height: 70px; color: var(--n300); font-size: 13px; line-height: 1.7; }
+.ec.is-hover { border-color: var(--n600); transform: translateY(-2px); }
+
+/* Общее: цена и слово действия */
+.cta-p { font-family: var(--f-num); font-size: 1.25rem; line-height: 1; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.cta-p small { font-family: var(--font); font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--n500); transition: color var(--dur-base) var(--ease-out); }
+/* «Купить» крупнее кнопочного капса: 13px, 600, разрядка .08em — на заливке 9–11px с .16em рябил и резал глаз */
+.cta-l { display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+/* Стрелка выезжает справа под курсором; в покое места не занимает */
+.cta-arr { width: 0; height: 16px; margin-left: 0; opacity: 0; transform: translateX(-6px); flex: none;
+  transition: width var(--dur-slow) var(--ease-out), margin-left var(--dur-slow) var(--ease-out), opacity var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
+@media (hover: hover) {
+  .ec:hover .cta-arr, .ec.is-hover .cta-arr { width: 16px; margin-left: 8px; opacity: 1; transform: none; }
+}
+
+/* B — цена в кнопке */
+.cta-b { border-top: 0; padding-top: 4px; display: block; }
+.cta-buy { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 48px; padding: 8px 16px; border: 1px solid var(--accent); border-radius: var(--r-sm);
+  color: var(--n100); text-decoration: none;
+  transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
+@media (hover: hover) {
+  .ec:hover .cta-buy, .ec.is-hover .cta-buy { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .ec:hover .cta-buy small, .ec.is-hover .cta-buy small { color: color-mix(in srgb, var(--on-accent) 72%, transparent); }
+  .ec .cta-buy:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+}
+.cta-buy:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.ec .cta-buy.is-sold { border-color: var(--n800); color: var(--n300); background: transparent; }
+.ec .cta-buy.is-sold small { color: var(--n500); }
+
+/* C — полоса */
+.cta-c { position: relative; z-index: 2; color: inherit; text-decoration: none; margin: 0 -16px -16px; padding: 16px; align-items: center;
+  transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out); }
+@media (hover: hover) { .ec:hover .cta-c { background: var(--accent-ghost); border-top-color: var(--accent); } }
+
+@media (prefers-reduced-motion: reduce) { .cta-arr, .cta-buy, .cta-c, .cta-p small { transition: none; } }
+
+/* Подробно о B */
+.bx { margin-top: 72px; border-top: 1px solid var(--n800); padding-top: 32px; }
+.bx > p { margin: 12px 0 32px; max-width: 700px; color: var(--n300); font-size: 14px; line-height: 1.7; }
+.bx-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; align-items: start; }
+.bx-row .t-caption { display: block; margin-bottom: 12px; }
+.bx-phone { max-width: 172px; }
+.bx-phone .event-card-body { padding: 12px; }
+.bx-phone .event-card-title { font-size: 1.05rem; }
+.bx-phone .cta-buy { padding: 8px 10px; gap: 8px; }
+.bx-phone .cta-p { font-size: 1.05rem; }
+.bx-phone .cta-l { font-size: 12px; letter-spacing: .06em; }
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><span class="t-eyebrow">Карточка афиши</span><h1 class="t-h1" style="margin:8px 0 0">Кнопка покупки: варианты</h1>
+      <p>На карточке — «Купить» вместо «Билеты». Кобальтовая заливка и стрелка появляются только под курсором; на телефоне наведения нет, кнопка остаётся контурной. Наведите курсор на карточку.</p></div>
+    <button class="btn btn-ghost btn-sm" type="button" id="theme">Светлая тема</button>
+  </div>
+  <div class="grid"><section class="col"><span class="t-eyebrow">Сейчас</span><p>Заливная кобальтовая кнопка «Билеты» на каждой карточке.</p><article class="event-card ec card-cool ">
+  <div class="event-card-cover"><div class="cover-blob cover-blob-1"></div><div class="cover-blob cover-blob-2"></div><div class="cover-date"><div class="t-caption">31 окт – 26 дек</div></div></div>
+  <div class="event-card-body">
+    <div class="event-card-meta">Спектакль<span class="event-card-age">16+</span></div>
+    <a class="event-card-title ec-link" href="#">Мастер и Маргарита</a>
+    <div class="event-card-sub">Театр на Таганке</div>
+    <div class="event-card-footer"><div><span class="event-card-price-label">от</span><span class="event-card-price">2 800 ₽</span></div><a class="btn btn-primary btn-sm" href="#">Билеты</a></div>
+  </div>
+</article><article class="event-card ec card-warm ">
+  <div class="event-card-cover"><div class="cover-blob cover-blob-1"></div><div class="cover-blob cover-blob-2"></div><div class="cover-tag"><span class="tag tag-orange">Мало мест</span></div><div class="cover-date"><div class="t-caption">1 ноя – 31 янв</div></div></div>
+  <div class="event-card-body">
+    <div class="event-card-meta">Спектакль<span class="event-card-age">12+</span></div>
+    <a class="event-card-title ec-link" href="#">Вишнёвый сад</a>
+    <div class="event-card-sub">Театр Вахтангова</div>
+    <div class="event-card-footer"><div><span class="event-card-price-label">от</span><span class="event-card-price">2 200 ₽</span></div><a class="btn btn-primary btn-sm" href="#">Билеты</a></div>
+  </div>
+</article></section><section class="col"><span class="t-eyebrow">B · Цена в кнопке</span><p>Цена и «Купить» — одна кнопка на всю ширину. В покое кобальт только в рамке; под курсором на карточке — заливка и стрелка.</p><article class="event-card ec card-cool ">
+  <div class="event-card-cover"><div class="cover-blob cover-blob-1"></div><div class="cover-blob cover-blob-2"></div><div class="cover-date"><div class="t-caption">31 окт – 26 дек</div></div></div>
+  <div class="event-card-body">
+    <div class="event-card-meta">Спектакль<span class="event-card-age">16+</span></div>
+    <a class="event-card-title ec-link" href="#">Мастер и Маргарита</a>
+    <div class="event-card-sub">Театр на Таганке</div>
+    <div class="event-card-footer cta-b"><a class="cta-buy" href="#"><span class="cta-p"><small>от</small>2 800 ₽</span><span class="cta-l">Купить<svg class="cta-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</article><article class="event-card ec card-warm ">
+  <div class="event-card-cover"><div class="cover-blob cover-blob-1"></div><div class="cover-blob cover-blob-2"></div><div class="cover-tag"><span class="tag tag-orange">Мало мест</span></div><div class="cover-date"><div class="t-caption">1 ноя – 31 янв</div></div></div>
+  <div class="event-card-body">
+    <div class="event-card-meta">Спектакль<span class="event-card-age">12+</span></div>
+    <a class="event-card-title ec-link" href="#">Вишнёвый сад</a>
+    <div class="event-card-sub">Театр Вахтангова</div>
+    <div class="event-card-footer cta-b"><a class="cta-buy" href="#"><span class="cta-p"><small>от</small>2 200 ₽</span><span class="cta-l">Купить<svg class="cta-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</article></section><section class="col"><span class="t-eyebrow">C · Полоса</span><p>Подвал карточки и есть кнопка: цена слева, «Купить» справа. Под курсором — фон --accent-ghost, кобальтовая линия сверху и стрелка.</p><article class="event-card ec card-cool ">
+  <div class="event-card-cover"><div class="cover-blob cover-blob-1"></div><div class="cover-blob cover-blob-2"></div><div class="cover-date"><div class="t-caption">31 окт – 26 дек</div></div></div>
+  <div class="event-card-body">
+    <div class="event-card-meta">Спектакль<span class="event-card-age">16+</span></div>
+    <a class="event-card-title ec-link" href="#">Мастер и Маргарита</a>
+    <div class="event-card-sub">Театр на Таганке</div>
+    <a class="event-card-footer cta-c" href="#"><span class="cta-p"><small>от</small>2 800 ₽</span><span class="cta-l">Купить<svg class="cta-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+</article><article class="event-card ec card-warm ">
+  <div class="event-card-cover"><div class="cover-blob cover-blob-1"></div><div class="cover-blob cover-blob-2"></div><div class="cover-tag"><span class="tag tag-orange">Мало мест</span></div><div class="cover-date"><div class="t-caption">1 ноя – 31 янв</div></div></div>
+  <div class="event-card-body">
+    <div class="event-card-meta">Спектакль<span class="event-card-age">12+</span></div>
+    <a class="event-card-title ec-link" href="#">Вишнёвый сад</a>
+    <div class="event-card-sub">Театр Вахтангова</div>
+    <a class="event-card-footer cta-c" href="#"><span class="cta-p"><small>от</small>2 200 ₽</span><span class="cta-l">Купить<svg class="cta-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+</article></section></div>
+  <section class="bx"><span class="t-eyebrow">Вариант B подробно</span><h2 class="t-h2" style="margin:8px 0 0">Цена внутри кнопки</h2>
+    <p>«Сколько стоит» и «купить» — один объект, цена не висит между площадкой и кнопкой. Линии над подвалом нет — карточку закрывает кнопка. «Купить» — 13px, 600, разрядка .08em: мелкий капс с широкой разрядкой на кобальте рябил. Под курсором на карточке — заливка кобальтом и стрелка справа; на самой кнопке заливка темнее. Нет билетов — серая рамка и «Сообщить».</p>
+    <div class="bx-row"><div class=""><span class="t-caption">Покой</span><article class="event-card ec card-cool ">
+  <div class="event-card-cover"><div class="cover-blob cover-blob-1"></div><div class="cover-blob cover-blob-2"></div><div class="cover-date"><div class="t-caption">31 окт – 26 дек</div></div></div>
+  <div class="event-card-body">
+    <div class="event-card-meta">Спектакль<span class="event-card-age">16+</span></div>
+    <a class="event-card-title ec-link" href="#">Мастер и Маргарита</a>
+    <div class="event-card-sub">Театр на Таганке</div>
+    <div class="event-card-footer cta-b"><a class="cta-buy" href="#"><span class="cta-p"><small>от</small>2 800 ₽</span><span class="cta-l">Купить<svg class="cta-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</article></div><div class=""><span class="t-caption">Под курсором</span><article class="event-card ec card-cool is-hover">
+  <div class="event-card-cover"><div class="cover-blob cover-blob-1"></div><div class="cover-blob cover-blob-2"></div><div class="cover-date"><div class="t-caption">31 окт – 26 дек</div></div></div>
+  <div class="event-card-body">
+    <div class="event-card-meta">Спектакль<span class="event-card-age">16+</span></div>
+    <a class="event-card-title ec-link" href="#">Мастер и Маргарита</a>
+    <div class="event-card-sub">Театр на Таганке</div>
+    <div class="event-card-footer cta-b"><a class="cta-buy" href="#"><span class="cta-p"><small>от</small>2 800 ₽</span><span class="cta-l">Купить<svg class="cta-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</article></div><div class=""><span class="t-caption">Мало мест</span><article class="event-card ec card-warm ">
+  <div class="event-card-cover"><div class="cover-blob cover-blob-1"></div><div class="cover-blob cover-blob-2"></div><div class="cover-tag"><span class="tag tag-orange">Мало мест</span></div><div class="cover-date"><div class="t-caption">1 ноя – 31 янв</div></div></div>
+  <div class="event-card-body">
+    <div class="event-card-meta">Спектакль<span class="event-card-age">12+</span></div>
+    <a class="event-card-title ec-link" href="#">Вишнёвый сад</a>
+    <div class="event-card-sub">Театр Вахтангова</div>
+    <div class="event-card-footer cta-b"><a class="cta-buy" href="#"><span class="cta-p"><small>от</small>2 200 ₽</span><span class="cta-l">Купить<svg class="cta-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</article></div><div class=""><span class="t-caption">Продано</span><article class="event-card ec card-green ">
+  <div class="event-card-cover"><div class="cover-blob cover-blob-1"></div><div class="cover-blob cover-blob-2"></div><div class="cover-date"><div class="t-caption">3 ноя – 29 янв</div></div></div>
+  <div class="event-card-body">
+    <div class="event-card-meta">Спектакль<span class="event-card-age">12+</span></div>
+    <a class="event-card-title ec-link" href="#">Алые паруса</a>
+    <div class="event-card-sub">МДМ</div>
+    <div class="event-card-footer cta-b"><a class="cta-buy is-sold" href="#"><span class="cta-p"><small>Билетов нет</small></span><span class="cta-l">Сообщить<svg class="cta-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</article></div><div class="bx-phone"><span class="t-caption">Телефон, 2 колонки</span><article class="event-card ec card-cool ">
+  <div class="event-card-cover"><div class="cover-blob cover-blob-1"></div><div class="cover-blob cover-blob-2"></div><div class="cover-date"><div class="t-caption">31 окт – 26 дек</div></div></div>
+  <div class="event-card-body">
+    <div class="event-card-meta">Спектакль<span class="event-card-age">16+</span></div>
+    <a class="event-card-title ec-link" href="#">Мастер и Маргарита</a>
+    <div class="event-card-sub">Театр на Таганке</div>
+    <div class="event-card-footer cta-b"><a class="cta-buy" href="#"><span class="cta-p"><small>от</small>2 800 ₽</span><span class="cta-l">Купить<svg class="cta-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
+</article></div></div></section>
+</div>
+<script>
+document.getElementById('theme').addEventListener('click', e => {
+  const l = document.getElementById('ds-theme'), toLight = !l.href.includes('light');
+  l.href = toLight ? '../ds-core-r14-light.css' : '../ds-core-r14.css';
+  e.currentTarget.textContent = toLight ? 'Тёмная тема' : 'Светлая тема';
+});
+</script>
+</body>
+</html>
