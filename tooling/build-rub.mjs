@@ -85,12 +85,14 @@ function patchBundle(raw) {
     let buf = Buffer.from(data, 'base64');
     if (comp === 'true') buf = gunzipSync(buf);
     let html = buf.toString('utf8');
+    const orig = html;
     if (html.includes('<script type="__bundler/template">')) html = patchBundle(html.replace(new RegExp(STYLE_RE.source, 'g'), '')); // вложенная сборка (схема зала): её страница пересобирается скриптом после загрузки; хвост от прежних запусков убираем
     else if (STYLE_RE.test(html)) html = html.replace(STYLE_RE, () => STYLE);
     else {
       const m = /<head[^>]*>/i.exec(html);
       html = m ? html.slice(0, m.index + m[0].length) + '\n' + STYLE + html.slice(m.index + m[0].length) : STYLE + '\n' + html;
     }
+    if (html === orig) return all; // содержимое не менялось — не пережимаем: gzip разных версий Node даёт разные байты, CI видел бы ложное расхождение
     let enc = Buffer.from(html, 'utf8');
     if (comp === 'true') enc = gzipSync(enc, { level: 9 });
     return pre + enc.toString('base64') + post;
